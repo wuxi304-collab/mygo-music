@@ -188,7 +188,7 @@ func (a *app) npCover(c *ui.Context, tr *music.Track, art *artwork, size float32
 		ty = clamp1(py/size*2 - 1)
 	}
 	swing := clamp1(at.X/size) * 16
-	if c.Preferences().ReduceMotion {
+	if a.reducedMotion(c) {
 		tx, ty, swing = 0, 0, 0
 	}
 	tilt := ui.Animation{Spring: ui.SpringOptions{Duration: 500 * time.Millisecond, Bounce: 0.2}}

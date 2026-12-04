@@ -1,5 +1,7 @@
 # musme Design & Experience — UI Regression
 
+> **2026-11-28 current status:** The D0–D5 record below is historical. Final current sources, UI regressions `-count=5`, Windows build, 80-row/79-hash headless matrix, supplied brand/icon provenance, settled four-scenario performance and exercised packaged Home/Vault/Lab paths passed. The final artifact is 30,258,688 bytes / `bfd5e14d…a615bc`; native smoke used PID 53320, captured nine clean windows, and verified PID absence after cleanup. Lab stage style selector/toggle remains incomplete, and current native Stage/full DPI/focus/resize/hardware/listening gates remain unmeasured. The current scoped evidence is under `musme_design_experience_kit/musme_design_kit/design-evidence/`; old root paths and historical binary claims below do not describe the final package.
+
 **Status:** D0–D5 implementation and evidence recorded. Design acceptance is **PARTIAL** only for the explicitly unmeasured hardware/platform gates; no measured regression failed.
 **Rule:** A green build or unit suite is not a visual acceptance result. Runtime claims below name the actual view, input and observed state.
 

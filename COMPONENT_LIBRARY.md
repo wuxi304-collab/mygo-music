@@ -10,12 +10,12 @@
 |---:|---|---|---|---|
 | 1 | Sidebar | `ui_main.go` `sidebar`, `compactSidebar` | IMPLEMENTED | selected, hover, focus, compact-with-tooltip; width from tokens (alias pending) |
 | 2 | NavItem | `ui_main.go` `navItem` | IMPLEMENTED | selected, hover, focus, disabled by source capability; 40 px target |
-| 3 | Breadcrumb | — | NOT_IMPLEMENTED | back/forward history exists; no trail |
-| 4 | AlbumCard | `ui_album.go` `albumCard`; duplicate `coverCardWithOptions` | IMPLEMENTED | hover lift, play affordance, context menu, open page; duplication is a P1 debt |
+| 3 | Breadcrumb | `ui_main.go` `breadcrumbItems`, `breadcrumb` | VERIFIED | album, artist and playlist trails from loaded metadata; parent link returns Home; `TestAlbumBreadcrumbReturnsToLibrary` |
+| 4 | AlbumCard | `ui_album.go` `albumCard`; shared `ui_pages.go` `coverCardShell` | IMPLEMENTED | hover lift, play affordance, context menu, open page; shared artwork shell keeps album-specific navigation and actions |
 | 5 | ArtistCard | `ui_search.go` `artistCard` | IMPLEMENTED | cover, name, open page; hover and focus native |
 | 6 | TrackRow | `ui_pages.go` `trackRow` | IMPLEMENTED | current, hover, selected (accent tint), unavailable, like, context menu, album link |
 | 7 | PlaylistTile | `ui_pages.go` `playlistCard` | IMPLEMENTED | uses shared cover card; play affordance; owner and count |
-| 8 | PlayerDock | `ui_player.go` `playerBar` | IMPLEMENTED | cover, title, artist, like, transport, seek, quality, lyrics, queue, volume; compact window reserves control widths |
+| 8 | PlayerDock | `ui_player.go` `playerBar` | IMPLEMENTED | cover, title, artist, like, transport, seek, Playback Details, lyrics, queue, volume; every control keeps its 40 DIP target at 880 px, the details entry is icon-only until a quality is measured, and an empty queue disables previous/play/next |
 | 9 | WaveSeekBar | `ui_player.go` `scrubber` | PARTIAL | real drag preview/commit, keyboard, live FFT smoke; **no stored waveform**, so the plain bar is the honest fallback |
 | 10 | TransportButton | `ui_player.go` `transport` | IMPLEMENTED | shuffle/prev/play/next/repeat; play icon crossfade; 40 px targets |
 | 11 | QueueDrawer | `ui_queue.go` `queueDrawerView` | IMPLEMENTED | modal, per-build keys, stable focus, real jump/next/remove/move/clear, current-row protection |
@@ -24,7 +24,7 @@
 | 14 | ArtworkPicker | `ui_gallery.go`, enrichment gallery | PARTIAL | real gallery images, favorites and import; no per-track artwork candidate picker |
 | 15 | LyricsPicker | `ui_lyrics_workbench.go`, review queue | PARTIAL | import, preview, apply/discard, session draft; no multi-candidate lyric browser |
 | 16 | GalleryViewer | `ui_gallery.go` | IMPLEMENTED | full-bleed image view, credit, favorite/exclude, keyboard close |
-| 17 | SegmentedControl | `ui_kit.go` `segmented` | IMPLEMENTED | sliding capsule, keyboard, focus, disabled where used; still has literal colours to tokenise |
+| 17 | SegmentedControl | `ui_kit.go` `segmented` | IMPLEMENTED | sliding capsule, keyboard, focus, disabled where used; track/capsule/divider/shadow colours come from `paletteFor` |
 | 18 | ContextMenu | native `ui.Menu`, `ui_songmenu.go` | IMPLEMENTED | capability-gated actions, no dead entries |
 | 19 | Skeleton | `ui_skeleton.go` | IMPLEMENTED | page, track and playlist skeletons; shimmer respects reduced motion where wired |
 | 20 | Toast | `ui.Context.Toast`, `a.toast` | IMPLEMENTED | single line, cleared after paint; no stacked history |
@@ -43,12 +43,9 @@
 
 ## Known debt
 
-1. Two album-card implementations. Consolidation changes hover/menu behaviour, so it needs its own commit and tests.
-2. `segmented` hard-codes its track/capsule/divider colours instead of taking them from the palette.
-3. Breadcrumb absent means deep pages rely on back/forward only.
-4. WaveSeekBar cannot become a waveform until the player stores or precomputes real peaks; drawing random bars is forbidden.
-5. ArtworkPicker and LyricsPicker need a candidate model before they can move from PARTIAL.
-6. Not every list uses a skeleton; some error paths show an empty state immediately.
+1. WaveSeekBar cannot become a waveform until the player stores or precomputes real peaks; drawing random bars is forbidden.
+2. ArtworkPicker and LyricsPicker need a candidate model before they can move from PARTIAL.
+3. Not every list uses a skeleton; some error paths show an empty state immediately.
 
 ## Verification approach
 

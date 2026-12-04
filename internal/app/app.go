@@ -8,6 +8,7 @@ import (
 	"runtime/debug"
 	"slices"
 	"sync/atomic"
+	"time"
 
 	"github.com/egoist/mygo"
 	"github.com/egoist/mygo/ui"
@@ -57,6 +58,7 @@ type route struct {
 type app struct {
 	win   *mygo.Window
 	notch *notch
+	desk  *desktopLyrics
 	tray  *mygo.Tray // the icon in the menu bar or notification area, while it shows
 	art   *artCache
 	pl    *player.Player
@@ -73,6 +75,9 @@ type app struct {
 	allLibs []*library     // every plugin, on or off; libs are those on
 
 	wasBehind bool // the window wasn't at the front as last built
+
+	windowHidden    bool // the main window is hidden
+	windowMinimized bool // the main window is minimized
 
 	captions  captionState    // the episode playing's captions, and the model they take
 	installer pluginInstaller // installing and updating plugins
@@ -122,41 +127,48 @@ type app struct {
 	settingsUnderTop  bool // the settings' page has scrolled under its top edge
 
 	suggestions suggestState // what the search field's query may be after
+	lyricSearch lyricSearchState
+	profiles    artistProfileCache
 	lens        lensState
 	vault       vaultState
+	enrichment  enrichmentState
 
-	nowPlaying  bool
-	npOpen      bool    // Now Playing as it last showed: open or not
-	npT         float32 // how far open Now Playing last showed, 0 to 1
-	npShift     float32 // how far down it last showed, pulled
-	npPull      float32 // how far the pointer has pulled it down
-	npHeld      bool    // whether the pointer presses on it, to pull it
-	npStill     bool    // whether it comes and goes in place, sliding or fading, rather than out of the bar's cover
-	npFrom      ui.Rect // the player bar's cover, which it grows out of
-	npPane      int     // paneLyrics, paneQueue, paneStage, paneComments or paneShow
-	lyricScroll ui.ScrollState
-	lyricGlide  lyricGlide
-	lyricAt     int
-	lyricTrack  string
-	lyricTools  bool
-	lyricDraft  lyricDraftState
-	queueList   ui.ListState
-	queueAt     int // the row of the queue pane last scrolled to, -1 while it is hidden
-	queueOpen   bool
-	queueDrawer ui.ListState
-	queueShown  int
-	comments    commentState
-	tabCount    rollState // the count on the comments' tab, as it rolls
+	nowPlaying     bool
+	npOpen         bool    // Now Playing as it last showed: open or not
+	npT            float32 // how far open Now Playing last showed, 0 to 1
+	npShift        float32 // how far down it last showed, pulled
+	npPull         float32 // how far the pointer has pulled it down
+	npHeld         bool    // whether the pointer presses on it, to pull it
+	npStill        bool    // whether it comes and goes in place, sliding or fading, rather than out of the bar's cover
+	npFrom         ui.Rect // the player bar's cover, which it grows out of
+	npPane         int     // paneLyrics, paneQueue, paneStage, paneComments or paneShow
+	lyricScroll    ui.ScrollState
+	lyricGlide     lyricGlide
+	lyricAt        int
+	lyricTrack     string
+	lyricTools     bool
+	lyricDraft     lyricDraftState
+	lyricWorkbench lyricWorkbenchState
+	queueList      ui.ListState
+	queueAt        int // the row of the queue pane last scrolled to, -1 while it is hidden
+	queueOpen      bool
+	queueDrawer    ui.ListState
+	queueShown     int
+	comments       commentState
+	tabCount       rollState // the count on the comments' tab, as it rolls
 
 	radioStarting string // the radio asked for its first songs, or ""
 	stationAt     int    // which of a few stations their switch has chosen
 
-	volume         float64
-	volumeOpen     bool // the volume popover of the player bar shows
-	signalOpen     bool // measured playback details show
-	homeSignalOpen bool // Listening Home's Signal popover shows
-	signalList     ui.ListState
-	mutedFrom      float64
+	volume          float64
+	volumeOpen      bool // the volume popover of the player bar shows
+	signalOpen      bool // measured playback details show
+	homeSignalOpen  bool // Listening Home's Signal popover shows
+	homeInsightOpen bool // Listening Home's library audit details are expanded
+	labAdvanced     bool
+	homeShelf       string
+	signalList      ui.ListState
+	mutedFrom       float64
 
 	rowBars barState
 	// underTop and underBottom say whether the page has content under its
@@ -165,6 +177,10 @@ type app struct {
 	barScrub              scrubState
 	npScrub               scrubState
 	backdropCache         backdropCache // the backdrop of Now Playing, as last painted
+	portraitKey           string        // the artist whose portraits are rotating
+	portraitIdx           int           // which of them shows
+	portraitAt            time.Time     // when it began showing
+	portraitFade          time.Time     // when the fade to it began
 	npArt                 *artwork      // the cover whose colors Now Playing shows
 	npCoverState          coverState    // the cover of Now Playing, as it is tilted and flicked
 	wallState             wallState     // the wall of the queue's covers, as it is dragged
@@ -199,6 +215,9 @@ func (a *app) post(fn func()) {
 	a.win.Update(func() {
 		fn()
 		a.redraw()
+		if a.desk != nil {
+			a.desk.sync()
+		}
 	})
 }
 
@@ -208,6 +227,9 @@ func (a *app) redraw() {
 	}
 	if a.notch != nil && a.notch.win != nil {
 		a.notch.win.Invalidate()
+	}
+	if a.desk != nil && a.desk.win != nil {
+		a.desk.win.Invalidate()
 	}
 	if a.settingsWin != nil {
 		a.settingsWin.Invalidate()
@@ -263,8 +285,13 @@ func (a *app) makeSources() {
 	}
 	a.route = route{page: pageHome, src: a.library.id}
 	a.local.OnChange(func() {
-		a.post(func() { a.libraryChanged(builtIn) })
+		a.post(func() {
+			a.lyricSearch = lyricSearchState{gen: a.lyricSearch.gen + 1}
+			a.libraryChanged(builtIn)
+			a.collectNewLocalTracks()
+		})
 	})
+	a.local.WatchFolders(a.local.Folders())
 }
 
 // enabledChanged lists the plugins that are on. There's always one: with all of
@@ -367,10 +394,7 @@ func Run() error {
 		a.pl.Quality = func() string { return a.settings.Quality }
 		a.pl.Normalize = func() bool { return a.settings.Normalize }
 		a.pl.Cache = newSongCache(a.settings.CacheMB)
-		a.pl.Changed = func() {
-			a.keepSession()
-			a.syncCaptions()
-		}
+		a.pl.Changed = a.playbackChanged
 		a.volume = a.settings.Volume
 		a.pl.SetVolume(a.volume)
 		a.win = mygo.NewWindow(mygo.WindowOptions{
@@ -397,14 +421,35 @@ func Run() error {
 		if runtime.GOOS == "darwin" {
 			a.notch = newNotch(a)
 		}
+		// Desktop lyrics are a window of their own, over other apps, made
+		// even while off: turning them on finds it ready.
+		a.desk = newDesktopLyrics(a)
+		a.desk.sync()
 		// From the menu bar alone, the Dock icon shows while the window
 		// does.
 		a.syncDock()
-		a.win.OnShow(a.syncDock)
+		a.win.OnShow(func() {
+			a.windowHidden = false
+			a.scheduleEnrichmentIdle(enrichmentIdleDelay)
+			a.resumeAutomaticEnrichment()
+			a.syncDock()
+		})
 		a.win.OnHide(func() {
+			a.windowHidden = true
+			a.pauseEnrichmentIdle(T("Idle maintenance paused while the window is hidden"))
 			a.closeLens()
 			a.queueOpen = false
 			a.syncDock()
+		})
+		a.win.OnMinimize(func() {
+			a.windowMinimized = true
+			a.pauseEnrichmentIdle(T("Idle maintenance paused while the window is hidden"))
+		})
+		a.win.OnRestore(func() {
+			a.windowMinimized = false
+			a.scheduleEnrichmentIdle(enrichmentIdleDelay)
+			a.resumeAutomaticEnrichment()
+			a.redraw()
 		})
 		// Hidden, it draws nothing for a while: what the heap took for
 		// the pages it showed goes back to the system, which Go would
@@ -437,11 +482,23 @@ func Run() error {
 				mygo.App.Quit()
 			}
 		})
+		a.watchEnrichmentNetwork()
+		a.prepareEnrichmentGallery()
+		if a.settings.EnrichmentEnabled {
+			a.prepareEnrichment()
+		}
 	})
 	mygo.App.OnBeforeQuit(func(*mygo.QuitEvent) {
 		a.quitting = true
+		a.enrichment.galleryGen++
+		if a.enrichment.networkOff != nil {
+			a.enrichment.networkOff()
+			a.enrichment.networkOff = nil
+		}
 		a.closeLens()
 		a.cancelVault()
+		a.cancelEnrichment("")
+		a.cancelEnrichmentIdle()
 		a.queueOpen = false
 		a.settings.Volume = a.volume
 		a.settings.save()
@@ -452,6 +509,9 @@ func Run() error {
 	mygo.App.OnWillQuit(func(*mygo.QuitEvent) {
 		if a.tray != nil {
 			a.tray.Destroy()
+		}
+		if a.local != nil {
+			a.local.Close()
 		}
 		a.closeSources()
 	})
@@ -473,4 +533,28 @@ func Run() error {
 		a.openLink(link)
 	})
 	return mygo.App.Run()
+}
+
+// playbackChanged keeps the session, captions and background work in step with
+// what the player does now. It is a method so a test can drive the same path.
+func (a *app) playbackChanged() {
+	a.keepSession()
+	a.syncCaptions()
+	if a.desk != nil {
+		// The floating words follow what the player does: a new song, a
+		// pause, or lyrics arriving after the window is already up.
+		a.post(func() {
+			if a.desk != nil {
+				a.desk.sync()
+			}
+		})
+	}
+	if a.pl.Playing() || a.pl.Loading() {
+		a.cancelEnrichment(T("Paused for playback"))
+	} else {
+		a.applyCachedLyrics()
+		a.startEnrichmentMedia()
+		a.scheduleEnrichmentIdle(enrichmentIdleDelay)
+		a.resumeAutomaticEnrichment()
+	}
 }

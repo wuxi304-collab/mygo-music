@@ -1,0 +1,57 @@
+{
+  "started_utc": "2026-11-28T02:17:54.062407+00:00",
+  "artifact_root": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128",
+  "library": "C:\\Users\\wuxi3\\Desktop\\music",
+  "run_id": "d5-settled-final-20261128",
+  "python": "3.13.13 (tags/v3.13.13:01104ce, Apr  7 2026, 19:25:48) [MSC v.1944 64 bit (AMD64)]",
+  "psutil": "7.2.2",
+  "platform": "nt",
+  "host_scaling_note": "supplied environment: 125%; measured per window below",
+  "measurement_dpi_awareness": "per-monitor-v2",
+  "comparison_mode": "current-only",
+  "experiment_order": [
+    {
+      "build": "current",
+      "scenario": "cold",
+      "duration_s": 30.0
+    },
+    {
+      "build": "current",
+      "scenario": "warm",
+      "duration_s": 20.0
+    },
+    {
+      "build": "current",
+      "scenario": "idle",
+      "duration_s": 25.0
+    },
+    {
+      "build": "current",
+      "scenario": "playback",
+      "duration_s": 90.0
+    }
+  ],
+  "active_p95_limit_ms": 16.7,
+  "idle_bound_fps": 3.0,
+  "idle_settle_quiet_s": 2.0,
+  "idle_max_after_visible_s": 60.0,
+  "library_before": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\library\\before.json",
+  "library_after": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\library\\after.json",
+  "library_comparison": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\library\\comparison.json",
+  "summary_json": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\summary.json",
+  "binaries": [
+    {
+      "label": "current",
+      "path": "C:\\Users\\wuxi3\\Desktop\\musme\\build\\windows-amd64\\musme.exe",
+      "size": 30258688,
+      "sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+      "expected_size": 30258688,
+      "expected_sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+      "verified": true
+    }
+  ],
+  "before_manifest_ok": true,
+  "after_manifest_ok": true,
+  "finished_utc": "2026-11-28T02:21:26.313438+00:00",
+  "library_identical": true
+}

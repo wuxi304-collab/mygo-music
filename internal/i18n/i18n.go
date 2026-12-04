@@ -15,6 +15,11 @@ const (
 	System  = "system"
 	English = "en"
 	Chinese = "zh-CN"
+
+	// Pseudo is the language a layout test speaks: English, accented and
+	// widened like a longer language, so a frame shows where a label would be
+	// cut. Listeners cannot choose it; it is not in Languages.
+	Pseudo = "qps"
 )
 
 // Languages are those the listener can choose, each named in itself.
@@ -48,7 +53,7 @@ var language atomic.Pointer[string]
 // SetLanguage switches the language of what T returns from now on. A language
 // the app doesn't have is English.
 func SetLanguage(code string) {
-	if code != Chinese {
+	if code != Chinese && code != Pseudo {
 		code = English
 	}
 	language.Store(&code)
@@ -64,22 +69,66 @@ func Language() string {
 
 // T returns the text in the listener's language.
 func T(text string) string {
-	if Language() == Chinese {
+	switch Language() {
+	case Chinese:
 		if zh, ok := zhCN[text]; ok {
 			return zh
 		}
+	case Pseudo:
+		return pseudoText(text)
 	}
 	return text
+}
+
+// pseudoText widens English the way a longer language would, with accents to
+// show glyph coverage and a tail of dots to show the room it takes: about a
+// third more than the English, enough for a cut label to be obvious.
+func pseudoText(s string) string {
+	var b strings.Builder
+	b.WriteByte('[')
+	for _, r := range s {
+		switch r {
+		case 'a':
+			r = 'á'
+		case 'e':
+			r = 'é'
+		case 'i':
+			r = 'í'
+		case 'o':
+			r = 'ó'
+		case 'u':
+			r = 'ú'
+		case 'A':
+			r = 'Á'
+		case 'E':
+			r = 'É'
+		case 'I':
+			r = 'Í'
+		case 'O':
+			r = 'Ó'
+		case 'U':
+			r = 'Ú'
+		}
+		b.WriteRune(r)
+	}
+	b.WriteByte(']')
+	for i := 0; i < max(2, len(s)/4); i++ {
+		b.WriteString("·")
+	}
+	return b.String()
 }
 
 // TC is T of a text that reads differently by what it's about, as Save is one
 // word for keeping a name and another for adding an album to the library. The
 // catalog has it as "text|context", and English reads the text.
 func TC(text, context string) string {
-	if Language() == Chinese {
+	switch Language() {
+	case Chinese:
 		if zh, ok := zhCN[text+"|"+context]; ok {
 			return zh
 		}
+	case Pseudo:
+		return pseudoText(text)
 	}
 	return text
 }

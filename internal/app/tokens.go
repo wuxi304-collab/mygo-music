@@ -35,6 +35,7 @@ const (
 	sidebarCompact   = 64
 	layoutNarrow     = 960
 	playerBarH       = 92
+	trackRowH        = 52
 	contentMaxWidth  = 1400
 	pagePaddingWide  = 32
 	pagePaddingTight = 20

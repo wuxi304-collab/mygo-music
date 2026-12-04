@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-28",
+  "source": "user-supplied finest resource kit; copied without redrawing",
+  "files": [
+    {
+      "path": "internal/app/assets/app-icon.ico",
+      "size_bytes": 31758,
+      "sha256": "47eeb7292b4cbf8e1707aed8ce5265accff1d04e8badfdc4f466b3e8f6fe132f"
+    },
+    {
+      "path": "internal/app/assets/app-icon.png",
+      "size_bytes": 17836,
+      "sha256": "d58192bbce4c9a9f90c999f109ad4b389cc19232b36c4a8c5ab14839507e2178"
+    },
+    {
+      "path": "internal/app/assets/app-icon.svg",
+      "size_bytes": 274,
+      "sha256": "7a303ba74b852c0b421d4f2de58e928826fe26a12428ca315b50e2a208748966"
+    },
+    {
+      "path": "internal/app/assets/brand-mark.svg",
+      "size_bytes": 270,
+      "sha256": "c7d4719aa1dfe19895e192a69e74aa9718ebb9f7cc77b2b04f70e8c4b36a5e89"
+    },
+    {
+      "path": "internal/app/assets/cover-placeholder.svg",
+      "size_bytes": 757,
+      "sha256": "762114ba8cb9204552a267bc1608f380512b984d9148a899866bc1966ce196f4"
+    },
+    {
+      "path": "internal/app/assets/header-wave-dark.svg",
+      "size_bytes": 1547,
+      "sha256": "825c51a4f80ea4e0e5b5c8ddb1c43a07ee240ea07f6c332c76f05fc3c631968c"
+    },
+    {
+      "path": "internal/app/assets/header-wave-light.svg",
+      "size_bytes": 1547,
+      "sha256": "593e6b4c88162b722ebc70eb61c95b0a43e8494ddddca90865ac1a5edeeb8d53"
+    },
+    {
+      "path": "internal/app/assets/icon-cover.svg",
+      "size_bytes": 279,
+      "sha256": "b79ac4ab3b7ab9354d0fde713e57e9774133dcd07ee3e06cb10d785600844067"
+    },
+    {
+      "path": "internal/app/assets/icon-device.svg",
+      "size_bytes": 243,
+      "sha256": "3a64e925b8b6dfdbea0be8926c1f931c478bb2c4aa0b2e9e8728edb07ccf2f58"
+    },
+    {
+      "path": "internal/app/assets/icon-flow.svg",
+      "size_bytes": 243,
+      "sha256": "2070aa9fdfe1f63b38d5f73d53369a38557a04ec9e49947f37edd1d698605ecd"
+    },
+    {
+      "path": "internal/app/assets/icon-lab.svg",
+      "size_bytes": 258,
+      "sha256": "07c61b2c6886bb0dfa665db60aa7ed0152c400efc2c52de794bad3e2fd0c54b2"
+    },
+    {
+      "path": "internal/app/assets/icon-lens.svg",
+      "size_bytes": 247,
+      "sha256": "df0a5613e9475e4ccf95787a1fb97c2c415836d5e5a71e7a3ddb321337ac79a5"
+    },
+    {
+      "path": "internal/app/assets/icon-lyrics.svg",
+      "size_bytes": 249,
+      "sha256": "3469433e595b36a8bef6c508803ed4ec5d2bfd96a5b383eff0e623cdbb338303"
+    },
+    {
+      "path": "internal/app/assets/icon-pulse.svg",
+      "size_bytes": 202,
+      "sha256": "b4400750af655fd5d59988c377973ce2e6bb70721e4157f63b4202a636115aea"
+    },
+    {
+      "path": "internal/app/assets/icon-quality.svg",
+      "size_bytes": 207,
+      "sha256": "ea6d39b5113547767154f5a57c8fd7ccae758bce0eafac605be4645b1b9a5a6d"
+    },
+    {
+      "path": "internal/app/assets/icon-queue.svg",
+      "size_bytes": 217,
+      "sha256": "c767577db28d9e27765516940defb2af9849f4cdb16592d11c97ee493796b31d"
+    },
+    {
+      "path": "internal/app/assets/icon-shield.svg",
+      "size_bytes": 247,
+      "sha256": "7d3f2404c9506141dbeb4d2392860de3807b0349a4386dd8dc57e68c14487ac2"
+    },
+    {
+      "path": "internal/app/assets/icon-signal.svg",
+      "size_bytes": 340,
+      "sha256": "619d4871b6551851f87f208c1283930be9ee9892b3acae8555b85c1924fcfa3e"
+    },
+    {
+      "path": "internal/app/assets/icon-vault.svg",
+      "size_bytes": 228,
+      "sha256": "c884ceeabcc11cdb5ac52edeecccf04e2c310565392a125b02ce3574140a7a96"
+    },
+    {
+      "path": "internal/app/assets/wordmark.png",
+      "size_bytes": 8518,
+      "sha256": "789fb7d6d3a17f8eed1ddbc0d83a58de3d1f0438a7fece5b881b829c662a3570"
+    },
+    {
+      "path": "internal/app/assets/wordmark.svg",
+      "size_bytes": 329,
+      "sha256": "c8f626cc052f9217520f50736950194240c50dac0d59f4e042b6364c7c95cb2d"
+    }
+  ],
+  "unmatched_generic_icons": [
+    "transport",
+    "search",
+    "Home",
+    "Album",
+    "Artist",
+    "Playlist",
+    "Radio",
+    "Podcast",
+    "Chart",
+    "Calendar",
+    "Heart",
+    "Star",
+    "Folder",
+    "Back/Forward",
+    "Note",
+    "Trash",
+    "Thumb",
+    "Comment",
+    "Plus",
+    "Check",
+    "X",
+    "More",
+    "UpDown",
+    "Plug",
+    "Laptop",
+    "Settings",
+    "Globe",
+    "Terminal",
+    "SignOut",
+    "Refresh"
+  ],
+  "limits": [
+    "The supplied ICO and MyGo-generated executable icons use different scaling; exact decoded-pixel identity is false and disclosed",
+    "Exact executable provenance is established against MyGo rendering of the supplied app-icon.png for all seven embedded sizes",
+    "macOS Icon Composer runtime rendering was not exercised"
+  ]
+}

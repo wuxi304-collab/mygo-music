@@ -95,6 +95,9 @@ func (a *app) stage(c *ui.Context, tr *music.Track, accent ui.Color) {
 	pl := a.pl
 	lines, loaded := pl.Lyrics()
 	lines = a.lyricsForDisplay(lines)
+	if preview := a.lyricWorkbench.previewLines(); preview != nil {
+		lines = preview
+	}
 	w, h := c.Size()
 	f := min(64, max(36, w*0.045)) * float32(lyricsReadingSize(a.settings.LyricsSize)) / 30
 	box := ui.Box(c.Key("stage")).Grow(1)
@@ -106,7 +109,7 @@ func (a *app) stage(c *ui.Context, tr *music.Track, accent ui.Color) {
 		box.Children(func() {
 			quietUnder(ui.Column(c).Absolute().Top(0).Left(0).Right(0).Bottom(0).Center(), dim).Children(func() {
 				if !loaded {
-					stageSkeleton(c, npShimmer(c), f, w)
+					stageSkeleton(c, a.npShimmer(c), f, w)
 					return
 				}
 				ui.Text(c, T("No lyrics. Enjoy the music.")).FontSize(28).FontWeight(800).TextColor(white.Alpha(0.4))
@@ -120,12 +123,9 @@ func (a *app) stage(c *ui.Context, tr *music.Track, accent ui.Color) {
 	// Under a hot comment there is nothing to move: the quiet asks for
 	// the frame where it ends.
 	if pl.Playing() && !a.reducedMotion(c) && !(quiet && dim > 0.98) {
-		// Tilt shows a part of a line a little before it is sung.
-		lead := 80 * time.Millisecond
-		if a.settings.StageStyle == "tilt" {
-			lead = tiltLead
-		}
-		stageNextFrame(c, lines, cur, pos, lead)
+		// The mode registry says how early its renderer needs the next frame;
+		// Tilt shows part of a line before its first word is sung.
+		stageNextFrame(c, lines, cur, pos, selectedCinemaMode(a.settings.StageStyle).lookahead)
 	}
 
 	// Japanese lyrics are drawn in a Japanese font, kanji and kana alike;
@@ -177,7 +177,7 @@ func stageNextFrame(c *ui.Context, lines []lyrics.Line, cur int, pos, lead time.
 	}
 	next, drifting := time.Duration(-1), false
 	for i := max(cur-1, 0); i <= min(cur+1, len(lines)-1); i++ {
-		for _, w := range lines[i].Words {
+		for _, w := range stageWords(&lines[i]) {
 			start, end := w.Start-lead, max(w.End, w.Start+150*time.Millisecond)
 			switch {
 			case pos >= start && pos < max(start+700*time.Millisecond, end+900*time.Millisecond):
@@ -198,19 +198,41 @@ func stageNextFrame(c *ui.Context, lines []lyrics.Line, cur int, pos, lead time.
 	c.After(wait)
 }
 
+// stageWords keeps source word timings, or treats an untimed line as one
+// whole visual unit timed only by its line.
+func stageWords(l *lyrics.Line) []lyrics.Word {
+	if len(l.Words) > 0 || l.Text == "" {
+		return l.Words
+	}
+	return []lyrics.Word{{Text: l.Text, Start: l.At, End: l.End}}
+}
+
 // stageLine shows the words of l as they are at pos, the whole line at
 // opacity fade.
 func (a *app) stageLine(c *ui.Context, l *lyrics.Line, pos time.Duration, f, w, h, fade float32, accent ui.Color) {
+	shown := *l
+	shown.Words = stageWords(l)
 	switch a.settings.StageStyle {
 	case "partita":
-		a.partitaLine(c, l, pos, f, h, fade, accent)
+		a.partitaLine(c, &shown, pos, f, w, h, fade, accent)
 		return
 	case "tilt":
-		tiltLine(c, l, pos, w, fade, accent, a.settings.StageSparks)
+		tiltLine(c, &shown, pos, w, fade, accent, a.sparksEnabled(c))
 		return
 	}
 	seed := float64(l.At / time.Millisecond)
-	shapes := stageShapes(c, l, f)
+	widest := float32(0)
+	for _, word := range shown.Words {
+		width, _ := c.MeasureText(0, ui.Span{Text: word.Text, Size: f, Weight: 800})
+		widest = max(widest, width)
+	}
+	// Leave room for the largest word's swell, lean and sideways drift.
+	fits := false
+	if room := w*0.8 - 64; widest*1.85 > room && room > 0 {
+		f *= room / (widest * 1.85)
+		fits = true
+	}
+	shapes := stageShapes(c, &shown, f)
 	// Where the line sits: to one side or the middle, a little up or down.
 	justify := []ui.Align{ui.Start, ui.Center, ui.End}[int(seed)%3]
 	if a.settings.LyricsAlign == "center" {
@@ -218,12 +240,17 @@ func (a *app) stageLine(c *ui.Context, l *lyrics.Line, pos time.Duration, f, w, 
 	} else if a.settings.LyricsAlign == "start" {
 		justify = ui.Start
 	}
+	if fits {
+		// An oversized word grows around its center; centering keeps that
+		// growth inside the stage at every alignment.
+		justify = ui.Center
+	}
 	lift := []float32{-0.14, 0, 0.12}[int(seed*2)%3] * h
 
 	ui.Row(c.Key(l.At)).Absolute().Top(0).Left(0).Right(0).Bottom(0).Padding(0, w*0.1).
 		Wrap().Justify(justify).AlignContent(ui.Center).AlignItems(ui.Center).Translate(0, lift).
 		Opacity(fade).PassThrough().Children(func() {
-		for i, word := range l.Words {
+		for i, word := range shown.Words {
 			a.stageWord(c.Key(i), word, shapes[i], pos, f, accent)
 		}
 	})

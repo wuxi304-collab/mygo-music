@@ -192,6 +192,26 @@ func (p *Player) PlayQueue(tracks []music.Track, start int) {
 	p.playQueue(tracks, start, forward)
 }
 
+// PlayQueueAt plays tracks from start, beginning at from in the first one.
+// It is for a choice with its own position, such as a line of lyrics.
+func (p *Player) PlayQueueAt(tracks []music.Track, start int, from time.Duration) {
+	if len(tracks) == 0 {
+		return
+	}
+	p.endRadio()
+	start = min(start, len(tracks)-1)
+	p.queue = append([]music.Track(nil), tracks...)
+	p.order = make([]int, len(p.queue))
+	for i := range p.order {
+		p.order[i] = i
+	}
+	if p.shuffle {
+		p.shuffleOrder(start)
+		start = 0
+	}
+	p.loadSkipping(max(start, 0), 0, forward, true, from)
+}
+
 // PlayTrack replaces the queue with tracks and plays the one at i, the
 // listener's pick: one that can't play stays, saying why, rather than another
 // playing in its place.

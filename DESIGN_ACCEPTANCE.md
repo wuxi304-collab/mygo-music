@@ -1,5 +1,7 @@
 # musme Design & Experience — D5 Acceptance
 
+> **2026-11-28 supersession:** The dated D5 acceptance below retains its original `52a95db` scope. Final uncommitted remediation was rebuilt as 30,258,688 bytes / SHA-256 `bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc` and repackaged with supplied brand/icons. Final four-scenario performance passed (worst active p95 9.0 ms); dedicated settled idle passed with 0 unique frames in the final 10 s; playback advanced 91.80 s with 93/93 device-open/playing samples and 0 underruns; 830 library files / 8,972,990,824 bytes were unchanged. Current native smoke passed the exercised Home/Vault/Lab paths, but the Lab stage selector/toggle remains incomplete. The current native 125% Stage is **NOT_TESTED**; the historical Stage PASS below does not transfer to the final binary. Audible playback, GPU, physical 150%/200%, hot-plug, complete focus/resize, hidden/minimized native behavior and physical gestures remain **NOT_TESTED**. Current authoritative records are `musme_design_experience_kit/musme_design_kit/design-evidence/{DESIGN_ACCEPTANCE.md,README.md,UI_REGRESSION.md,PERFORMANCE_PROFILE.md}` and `d5/{current-performance,native-smoke-20261128,target-review-20261128,asset-review-20261128}/`. Overall remains **PARTIAL / BLOCKED**; no installation over 1.0.1 or publication occurred.
+
 - **Date:** 2026-11-27
 - **Version:** `1.0.3-dev` (Design & Experience dev; not a stable `1.1.0` release)
 - **Branch:** `musme/design-experience`

@@ -109,7 +109,7 @@ func TestD5SettingsRoundTrip(t *testing.T) {
 	s.Appearance, s.Language = "dark", i18n.English
 	s.Smoke, s.Fog, s.StageSparks = true, true, true
 	s.LyricsSize, s.LyricsAlign, s.LyricsTranslationOnly = 38, "center", true
-	s.LyricOffset, s.AudioDevice, s.Volume = -250, "output-1", 0.37
+	s.LyricOffset, s.AudioDevice, s.Volume, s.Quality = -250, "output-1", 0.37, "lossless"
 	if err := s.save(); err != nil {
 		t.Fatal(err)
 	}
@@ -120,7 +120,7 @@ func TestD5SettingsRoundTrip(t *testing.T) {
 	if loaded.LyricsSize != 38 || loaded.LyricsAlign != "center" || !loaded.LyricsTranslationOnly || loaded.LyricOffset != -250 {
 		t.Fatalf("lyric settings did not survive restart: %+v", loaded)
 	}
-	if loaded.AudioDevice != "output-1" || loaded.Volume != 0.37 || loaded.Quality != "high" {
+	if loaded.AudioDevice != "output-1" || loaded.Volume != 0.37 || loaded.Quality != "lossless" {
 		t.Fatalf("playback settings changed during Lab persistence: %+v", loaded)
 	}
 }

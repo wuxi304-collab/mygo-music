@@ -12,19 +12,8 @@ import (
 	"musme/internal/lyrics"
 )
 
-// The stage sets its lyrics in one of the styles of Folia's visualizers
-// (github.com/chthollyphile/folia-major): Flow, its classic (ui_stage.go);
-// Steps, which stacks a line in staggered rows, each springing in as it is
-// sung; and Tilt, which breaks a line into a few large lines, one of them
-// leaning, its characters swelling as they are sung.
-var stageStyles = []struct{ id, label string }{
-	{"", N("Flow")},
-	{"partita", N("Steps")},
-	{"tilt", N("Tilt")},
-}
-
-// stageStyleButton names the stage's style, and opens the menu of the
-// others.
+// stageStyleButton names the Stage's Cinema mode, and opens the menu of the
+// others. The ordered registry lives in ui_cinema.go.
 func (a *app) stageStyleButton(c *ui.Context) {
 	label := stageStyles[0].label
 	for _, s := range stageStyles {
@@ -45,9 +34,8 @@ func (a *app) stageStyleButton(c *ui.Context) {
 	})
 	b.Menu(func(m *ui.Menu) {
 		for _, s := range stageStyles {
-			if m.Item(T(s.label)).Checked(a.settings.StageStyle == s.id).Chosen() && a.settings.StageStyle != s.id {
-				a.settings.StageStyle = s.id
-				a.settings.save()
+			if m.Item(T(s.label)).Checked(a.settings.StageStyle == s.id).Chosen() {
+				a.chooseCinemaMode(s.id)
 			}
 		}
 		m.Separator()
@@ -191,7 +179,7 @@ func partitaRows(l *lyrics.Line, h float32) []partitaRow {
 // middle, each sliding in from the side of its guide as its first word is
 // due, the words in it springing in as classic's do. The whole line is at
 // opacity fade, swelling a little as it goes.
-func (a *app) partitaLine(c *ui.Context, l *lyrics.Line, pos time.Duration, f, h, fade float32, accent ui.Color) {
+func (a *app) partitaLine(c *ui.Context, l *lyrics.Line, pos time.Duration, f, w, h, fade float32, accent ui.Color) {
 	const lookahead = 80 * time.Millisecond
 	rows := partitaRows(l, h)
 	if wordsLength(l.Words) > 40 {
@@ -199,6 +187,19 @@ func (a *app) partitaLine(c *ui.Context, l *lyrics.Line, pos time.Duration, f, h
 	}
 	f *= 0.8
 	grow := 1 + 0.05*(1-fade)
+	widest := float32(0)
+	for _, row := range rows {
+		width := float32(16)
+		for _, word := range l.Words[row.from:row.to] {
+			tw, _ := c.MeasureText(0, ui.Span{Text: word.Text, Size: f, Weight: 800})
+			width += tw*1.4 + f*0.3
+		}
+		widest = max(widest, width*row.scale*grow)
+	}
+	// Rows also slide sideways; keep their widest grown state inside the stage.
+	if room := w*0.85 - 160; widest > room && room > 0 {
+		f *= room / widest
+	}
 	ui.Column(c.Key(l.At)).Absolute().Top(0).Left(0).Right(0).Bottom(0).Center().
 		Opacity(fade).Scale(grow, grow).PassThrough().Children(func() {
 		for ri, row := range rows {
@@ -374,7 +375,14 @@ func tiltLine(c *ui.Context, l *lyrics.Line, pos time.Duration, w, fade float32,
 		}
 		text = strings.TrimSpace(text)
 		tw, _ := c.MeasureText(0, ui.Span{Text: text, Size: size, Weight: weight})
-		return tw + float32(utf8.RuneCountInString(text))*size*spacing
+		growth := float32(1.15)
+		if p.lean {
+			growth = 1.18
+		}
+		if p.tail {
+			growth *= 1.18
+		}
+		return (tw + float32(utf8.RuneCountInString(text))*size*spacing) * growth
 	}
 	widest := func(parts []tiltPart) float32 {
 		m := float32(0)
@@ -385,7 +393,7 @@ func tiltLine(c *ui.Context, l *lyrics.Line, pos time.Duration, w, fade float32,
 	}
 	parts := tiltParts(l, func(parts []tiltPart) bool { return widest(parts) <= avail })
 	if m := widest(parts); m > avail {
-		size *= max(0.5, avail/m)
+		size *= avail / m
 	}
 
 	ui.Column(c.Key(l.At)).Absolute().Top(0).Left(0).Right(0).Bottom(0).Center().Gap(14).

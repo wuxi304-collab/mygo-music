@@ -1,6 +1,7 @@
 package app
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
@@ -26,24 +27,27 @@ func TestSignalQualityUsesOnlySourceDeclaration(t *testing.T) {
 	}
 }
 
-// Before decoding, Signal distinguishes unavailable measurements from zero.
+// Before decoding, Playback Details distinguishes unavailable measurements from zero.
 func TestSignalUnknownBeforeDecoding(t *testing.T) {
 	m := player.Metrics{
 		DeviceName:   "Speakers",
 		DeviceFormat: player.AudioFormat{Rate: 48000, Channels: 2, Bits: 16},
 	}
 	rows := signalFields(m, &music.Stream{Type: "flac"}, "fake", false)
-	for _, name := range []string{"Decoded PCM", "Resampling", "Output API", "Negotiated format", "Device", "Device selection", "Decoded frames", "Underruns", "Measured peak", "Output error"} {
+	for _, name := range []string{"Decoded PCM", "Negotiated format", "Device", "Output error"} {
 		if got := signalValue(rows, name); got != T("Unknown") {
 			t.Errorf("%s = %q, want Unknown", name, got)
 		}
 	}
-	if got := signalValue(rows, "Source container"); got != "flac" {
-		t.Errorf("source container = %q, want flac", got)
+	if got := signalValue(rows, "Source container"); got != "FLAC" {
+		t.Errorf("format = %q, want FLAC", got)
+	}
+	if got := signalValue(rows, "Declared bitrate"); got != T("Unknown") {
+		t.Errorf("bitrate = %q, want Unknown", got)
 	}
 }
 
-// Decoded measurements describe this playback, including endpoint conversion and measured silence.
+// Playback Details keeps customer facts and turns output failures into a simple issue.
 func TestSignalMeasuredPlayback(t *testing.T) {
 	m := player.Metrics{
 		Track: "Northern Lights", Playing: true, DecodedFrames: 48000,
@@ -55,17 +59,14 @@ func TestSignalMeasuredPlayback(t *testing.T) {
 	rows := signalFields(m, st, "fake", false)
 	want := map[string]string{
 		"Status":            T("Playing"),
+		"Track":             "Northern Lights",
+		"Source":            "fake",
+		"Source container":  "FLAC",
 		"Declared quality":  T("Lossless"),
 		"Declared bitrate":  "1411 kb/s",
-		"Decoded PCM":       "48 kHz · 2 ch · float32",
-		"Resampling":        Tf("Endpoint conversion: %s → %s", "48 kHz", "44.1 kHz"),
-		"Negotiated format": "44.1 kHz · 16-bit integer · 2 ch",
+		"Decoded PCM":       Tf("%d channels", 2),
+		"Negotiated format": "44.1 kHz",
 		"Device":            "Speakers",
-		"Device selection":  T("Selected output"),
-		"Exclusive mode":    T("Not supported"),
-		"Decoded frames":    "48000",
-		"Underruns":         "0",
-		"Measured peak":     T("0% (measured silence)"),
 		"Output error":      T("None"),
 	}
 	for name, value := range want {
@@ -73,25 +74,54 @@ func TestSignalMeasuredPlayback(t *testing.T) {
 			t.Errorf("%s = %q, want %q", name, got, value)
 		}
 	}
-	if got := signalValue(rows, "Output API"); got == T("Unknown") {
-		t.Error("decoded local playback has no output API")
+	for _, row := range rows {
+		switch row.title() {
+		case "Source container", "Decoded PCM", "DSP / PEQ", "Resampling", "Output API", "Negotiated format", "Device selection", "Exclusive mode", "Decoded frames", "Underruns", "Measured peak", "Output error":
+			t.Errorf("technical field %q is visible", row.title())
+		}
 	}
-	m.Peak = 0.5
-	if got := signalValue(signalFields(m, st, "fake", false), "Measured peak"); got != "50.0% · -6.0 dBFS" {
-		t.Errorf("measured peak = %q", got)
+	raw := "runtime error: negotiated integer-float conversion failed"
+	m.DeviceErr = raw
+	issue := findSignalField(signalFields(m, st, "fake", false), T("Output error"))
+	if issue.title() != "Issue" || issue.value != T("Playback needs attention") || !issue.warn || strings.Contains(issue.value, raw) {
+		t.Fatalf("raw output failure reached Playback Details: %+v", issue)
+	}
+	m.DeviceErr, m.Underruns = "", 1
+	issue = findSignalField(signalFields(m, st, "fake", false), T("Output error"))
+	if issue.value != T("Playback was interrupted") || !issue.warn {
+		t.Fatalf("playback interruption is not explained: %+v", issue)
 	}
 }
 
-// A remote source's transport metrics are not local PCM or endpoint evidence.
+// A remote source's transport metrics are not presented as local output facts.
 func TestSignalRemoteDoesNotClaimLocalOutput(t *testing.T) {
 	m := player.Metrics{Track: "Remote Song", Playing: true, DecodedFrames: 48000, SampleRate: 48000, Channels: 2}
 	rows := signalFields(m, &music.Stream{Type: "flac"}, "remote", true)
-	if got := signalValue(rows, "Output API"); got != T("Remote source") {
-		t.Errorf("output API = %q, want Remote source", got)
-	}
-	for _, name := range []string{"Decoded PCM", "Resampling", "Negotiated format", "Device", "Device selection", "Decoded frames", "Underruns", "Measured peak", "Output error"} {
+	for _, name := range []string{"Decoded PCM", "Negotiated format", "Device", "Output error"} {
 		if got := signalValue(rows, name); got != T("Unknown") {
 			t.Errorf("remote %s = %q, want Unknown", name, got)
+		}
+	}
+	if got := signalValue(rows, "Source"); got != "remote" {
+		t.Errorf("remote source = %q", got)
+	}
+}
+
+// The player's declared-quality badge stays reachable at minimum width in both themes.
+func TestQualityBadgeFitsNarrowWindows(t *testing.T) {
+	for _, appearance := range []string{"light", "dark"} {
+		a := newTestApp()
+		a.settings.Appearance = appearance
+		a.pl.Cue([]music.Track{song("7", "Narrow Player")})
+		tt := ui.NewTester(a.view, 880, 700)
+		tt.Frame()
+		d5Geometry(t, tt, 880, 700, "Show Playback Details")
+		if err := tt.Click("Show Playback Details"); err != nil {
+			t.Fatal(err)
+		}
+		tt.Frame()
+		if !a.signalOpen {
+			t.Fatal("quality badge did not open Signal")
 		}
 	}
 }
@@ -104,20 +134,24 @@ func TestSignalPopoversAreExclusive(t *testing.T) {
 	a.volume = 0.63
 	tt := ui.NewTester(a.view, 1200, 800)
 	tt.Frame()
-	if err := tt.Click("Signal"); err != nil {
+	badge, ok := tt.AccessByRole(ui.RoleButton, "Show Playback Details")
+	if !ok || badge.Description != T("Unknown") {
+		t.Fatalf("player quality badge=%+v, present=%v", badge, ok)
+	}
+	if err := tt.Click("Playback Details"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
 	if !a.homeSignalOpen || a.signalOpen || a.volumeOpen {
 		t.Fatalf("home=%v player=%v volume=%v", a.homeSignalOpen, a.signalOpen, a.volumeOpen)
 	}
-	for _, label := range []string{"Status", "Track", "Decoded PCM"} {
+	for _, label := range []string{"Status", "Track", "Format"} {
 		r, ok := tt.Find(label)
 		if !ok || r.H <= 0 || r.Y+r.H > 800.5 {
 			t.Errorf("Signal field %q is not visible: %v, present=%v", label, r, ok)
 		}
 	}
-	if err := tt.Click("Open Signal"); err != nil {
+	if err := tt.Click("Show Playback Details"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()
@@ -131,7 +165,7 @@ func TestSignalPopoversAreExclusive(t *testing.T) {
 	if a.homeSignalOpen || a.signalOpen || !a.volumeOpen || a.volume != 0.63 {
 		t.Fatalf("home=%v player=%v volume=%v level=%v", a.homeSignalOpen, a.signalOpen, a.volumeOpen, a.volume)
 	}
-	if err := tt.Click("Open Signal"); err != nil {
+	if err := tt.Click("Show Playback Details"); err != nil {
 		t.Fatal(err)
 	}
 	settled(tt)
@@ -145,7 +179,7 @@ func TestSignalPopoversAreExclusive(t *testing.T) {
 	if a.signalOpen || a.homeSignalOpen || a.settingsPage != "playback" {
 		t.Fatalf("output route: home=%v player=%v settings=%q", a.homeSignalOpen, a.signalOpen, a.settingsPage)
 	}
-	if err := tt.Click("Open Signal"); err != nil {
+	if err := tt.Click("Show Playback Details"); err != nil {
 		t.Fatal(err)
 	}
 	tt.Frame()

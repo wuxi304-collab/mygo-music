@@ -13,7 +13,22 @@ import (
 	"slices"
 	"testing"
 	"time"
+
+	"musme/internal/music"
 )
+
+// Vault keeps an explicit instrumental separate from missing or unknown words.
+func TestVaultLyricsInstrumentalIsExplicit(t *testing.T) {
+	if got := vaultLyricsState(&music.Lyrics{Instrumental: true}, nil); got != "instrumental" {
+		t.Fatalf("explicit instrumental: %q", got)
+	}
+	if got := vaultLyricsState(&music.Lyrics{}, nil); got != "unknown" {
+		t.Fatalf("empty lyrics: %q", got)
+	}
+	if got := vaultLyricsState(&music.Lyrics{Reason: "no lyrics beside the file or in its tags"}, nil); got != "missing" {
+		t.Fatalf("missing lyrics: %q", got)
+	}
+}
 
 func vaultSource(t *testing.T, entries []entry) *Source {
 	t.Helper()

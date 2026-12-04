@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/egoist/mygo/ui"
 )
@@ -139,22 +140,22 @@ func (a *app) labFeatureGroups(c *ui.Context) []labGroup {
 	}
 
 	// These are status rows, not experiments: security mechanisms cannot be
-	// switched off here, and Stable Track ID describes an established
+	// switched off here, and Track Identity describes an established
 	// identity rather than offering a migration the listener could decline.
 	extensions := []labFeature{
-		feature("plugin-verification", T("Plugin Source Verification"), T("Installed plugin files are checked before use."), iconShield, []string{T("Recommended")}, labBadgePolicy, func() {
+		feature("plugin-verification", T("Plugin File Checks"), T("Installed plugin files are checked before use."), iconShield, []string{T("Recommended")}, labBadgePolicy, func() {
 			enabled := true
-			ui.Switch(c.Key("plugin-verification"), &enabled).Label(T("Plugin Source Verification")).Disabled(true).
+			ui.Switch(c.Key("plugin-verification"), &enabled).Label(T("Plugin File Checks")).Disabled(true).
 				Description(T("Always On"))
 		}),
-		feature("stable-track-id", T("Stable Track ID"), T("Track files keep their identity across scans and moves."), iconShield, nil, labBadgePolicy, func() {
+		feature("stable-track-id", T("Track Identity"), T("Track files keep their identity across scans and moves."), iconShield, nil, labBadgePolicy, func() {
 			enabled := false
-			ui.Switch(c.Key("stable-track-id"), &enabled).Label(T("Stable Track ID")).Disabled(true).
+			ui.Switch(c.Key("stable-track-id"), &enabled).Label(T("Track Identity")).Disabled(true).
 				Description(T("Managed automatically"))
 		}),
-		feature("secret-storage", T("Credential Protection"), T("Plugin credentials stay encrypted in the system secret store."), iconShield, nil, labBadgePolicy, func() {
+		feature("secret-storage", T("Account Security"), T("Plugin sign-in details are protected in your system's secure storage."), iconShield, nil, labBadgePolicy, func() {
 			enabled := true
-			ui.Switch(c.Key("secret-storage"), &enabled).Label(T("Credential Protection")).Disabled(true).
+			ui.Switch(c.Key("secret-storage"), &enabled).Label(T("Account Security")).Disabled(true).
 				Description(T("Always On"))
 		}),
 	}
@@ -210,6 +211,7 @@ func (a *app) labSettings(c *ui.Context, p palette) {
 			}
 			preview.Children(func() {
 				a.labPreview(c, p)
+				a.labTypeAndEffects(c, p)
 				reset := ui.Button(c.Key("reset-lab"), T("Restore Lab Defaults")).AlignSelf(ui.End)
 				if reset.Clicked() {
 					resetLabSettings(&a.settings)
@@ -319,10 +321,99 @@ func pForBadge(c *ui.Context, kind labBadgeKind) (fg, bg ui.Color) {
 	case labBadgePolicy:
 		return p.success, p.success.Alpha(0.11)
 	default:
-		return p.accent, p.selection
+		return p.onSelection, p.selection
 	}
 }
 
+// labTypeAndEffects shows the numbers the app's type and motion are built
+// from, at their real sizes, beside the ink desktop lyrics choose over a
+// wallpaper. It is a specimen: it reads the same tokens the views use, so a
+// change to them shows here without another list to keep in step.
+func (a *app) labTypeAndEffects(c *ui.Context, p palette) {
+	card := ui.Column(c.Key("lab-type-effects")).Radius(16).Background(p.surface).Border(1, p.hairline).Clip().
+		Role(ui.RoleRegion).Label(T("Type and Motion"))
+	card.Children(func() {
+		ui.Row(c).Padding(13, 16).Gap(8).AlignItems(ui.Center).Children(func() {
+			ui.Icon(c, iconLens).Size(15, 15).TextColor(p.muted)
+			ui.Text(c, T("Type and Motion")).FontSize(typeCaption).FontWeight(weightBold).Grow(1)
+			labBadge(c, T("Tokens"), labBadgeBeta)
+		})
+		ui.Box(c).Height(1).Background(p.hairline)
+		ui.Column(c).Padding(14, 16, 15).Gap(11).Children(func() {
+			ui.Text(c, T("Type scale")).FontSize(typeMicro).FontWeight(weightBold).TextColor(p.faint).LetterSpacing(0.4)
+			for _, row := range []struct {
+				name, sample string
+				size         float32
+				weight       int
+			}{
+				{T("Page title"), T("Music for the long way home"), typePageTitle, weightBold},
+				{T("Section"), T("Recently played"), typeSection, weightBold},
+				{T("Body"), T("A song, its artist and its album"), typeBody, weightRegular},
+				{T("Caption"), T("Added yesterday · 3:49"), typeCaption, weightRegular},
+				{T("Micro"), T("HIGH QUALITY · FLAC"), typeMicro, weightSemibold},
+				{T("Lyrics"), T("Wind moves through the old streets"), float32(lyricsReadingSize(a.settings.LyricsSize)), 800},
+			} {
+				ui.Row(c).Gap(10).AlignItems(ui.End).Children(func() {
+					ui.Text(c, row.sample).FontSize(row.size).FontWeight(row.weight).TextColor(p.text).
+						SingleLine().Shrink(1).MinWidth(0)
+					ui.Textf(c, "%g", row.size).FontSize(9).FontFeatures("tnum").TextColor(p.faint).Shrink(0)
+				})
+			}
+			ui.Box(c).Height(1).Background(p.hairline).Margin(0, 0, 1, 0)
+
+			ui.Text(c, T("Motion")).FontSize(typeMicro).FontWeight(weightBold).TextColor(p.faint).LetterSpacing(0.4)
+			for _, row := range []struct {
+				name string
+				at   time.Duration
+			}{
+				{T("Hover"), motionHoverDuration},
+				{T("Selection"), motionSelectDuration},
+				{T("Drawer"), motionDrawerDuration},
+				{T("Stage transition"), motionStageDuration},
+				{T("Photo crossfade"), motionPhotoDuration},
+			} {
+				ui.Row(c).Gap(9).AlignItems(ui.Center).Children(func() {
+					ui.Text(c, row.name).FontSize(typeMicro).TextColor(p.muted).Width(112).Shrink(0)
+					ui.Box(c).Grow(1).Height(3).Radius(1.5).Background(p.hover).Children(func() {
+						ui.Box(c).Height(3).Radius(1.5).Background(p.accent.Alpha(0.8)).
+							Width(float32(row.at/time.Millisecond) / 8)
+					})
+					ui.Textf(c, "%d ms", row.at/time.Millisecond).FontSize(9).FontFeatures("tnum").TextColor(p.faint).Width(44).TextAlign(ui.End)
+				})
+			}
+			ui.Box(c).Height(1).Background(p.hairline).Margin(0, 0, 1, 0)
+
+			ui.Text(c, T("Lyric ink over wallpaper")).FontSize(typeMicro).FontWeight(weightBold).TextColor(p.faint).LetterSpacing(0.4)
+			ui.Row(c).Gap(7).Children(func() {
+				for _, swatch := range []struct {
+					name string
+					lum  float64
+				}{
+					{T("Dark"), 0.03},
+					{T("Mixed"), 0.42},
+					{T("Light"), 0.92},
+				} {
+					ink := inkOn(bandLook{Lum: swatch.lum, Known: true}, "")
+					ui.Column(c).Grow(1).Basis(0).Gap(4).Children(func() {
+						v := uint8(26 + int(200*clampUnit(swatch.lum)))
+						box := ui.Box(c).Height(46).Radius(radiusControl).Background(ui.RGB(v, v, v)).
+							Border(1, p.hairline).Center()
+						box.Children(func() {
+							ui.Text(c, "Aa").FontSize(17).FontWeight(750).TextColor(ink.Ink).
+								TextShadow(0, 1, 3, ink.Halo)
+						})
+						ui.Text(c, swatch.name).FontSize(9).TextColor(p.faint).TextAlign(ui.Center)
+					})
+				}
+			})
+			ui.Text(c, T("Automatic ink follows the wallpaper under the words; a plate appears only when neither ink stands out.")).
+				FontSize(typeMicro).TextColor(p.muted).LineHeight(1.45)
+		})
+	})
+}
+
+// labPreview draws the stage demo: the words and the scene the Lab's
+// experiments change, without asking for frames.
 func (a *app) labPreview(c *ui.Context, p palette) {
 	preview := ui.Column(c.Key("lab-preview")).Role(ui.RoleRegion).Label(T("Demo Preview")).Gap(12)
 	style := ui.Local(preview, "demo-stage-style", func() int { return 0 })
@@ -419,7 +510,7 @@ func (a *app) labPreview(c *ui.Context, p palette) {
 						b := ui.ButtonBase(c.Key(fmt.Sprintf("demo-stage-style-%d", i))).Padding(6, 12).Radius(999).Label(label).Tooltip(T("Demo Preview"))
 						bg, fg := p.hover, p.muted
 						if *style == i {
-							bg, fg = p.selection, p.accent
+							bg, fg = p.selection, p.onSelection
 						} else if b.Hovered() {
 							fg = p.text
 						}

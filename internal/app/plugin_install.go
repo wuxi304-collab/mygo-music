@@ -690,7 +690,11 @@ func (a *app) pluginMenu(c *ui.Context, lib *library, p palette) {
 		}
 		m.Separator()
 		last := len(a.libs) == 1 && a.libs[0] == lib
-		if m.Item(T("Remove…")).Disabled(last || a.installer.updating[lib.id]).Chosen() {
+		removeLabel := T("Remove…")
+		if last {
+			removeLabel = T("Remove… — last enabled source")
+		}
+		if m.Item(removeLabel).Disabled(last || a.installer.updating[lib.id]).Chosen() {
 			confirmRemovePlugin(a, lib.name(), func() { a.removePlugin(lib) })
 		}
 	})

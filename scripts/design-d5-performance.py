@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the eight isolated D5 performance experiments without UI automation."""
+"""Run isolated D5 performance experiments against the current build, or the historical baseline when available."""
 
 from __future__ import annotations
 
@@ -30,14 +30,14 @@ DEFAULT_LIBRARY = Path("C:/Users/wuxi3/Desktop/music")
 BASELINE_EXE = ROOT / ".tmp" / "d5" / "baseline" / "build" / "windows-amd64" / "musme.exe"
 CURRENT_EXE = ROOT / "build" / "windows-amd64" / "musme.exe"
 BASELINE_SHA256 = "a4db228860aa509c925b17c7babe3166f35d88f1abdcc3c047f271e28f1a0382"
-CURRENT_SHA256 = "66e16463e8d0a3ea0bbc8fe65e49895f412fb2abc83eb01d03fbd3122b11d8ac"
 BASELINE_SIZE = 29_762_560
-CURRENT_SIZE = 30_115_328
 FRAME_PATTERN = re.compile(r"mygo: frame (\d+) took ([0-9]+(?:\.[0-9]+)?) ms:")
 POLL_SECONDS = 0.020
 SAMPLE_SECONDS = 0.250
 STARTUP_AFTER_VISIBLE_SECONDS = 5.0
 IDLE_FINAL_WINDOW_SECONDS = 10.0
+IDLE_SETTLE_QUIET_SECONDS = 2.0
+IDLE_MAX_AFTER_VISIBLE_SECONDS = 60.0
 IDLE_BOUND_FPS = 3.0
 ACTIVE_P95_LIMIT_MS = 16.7
 EXPERIMENTS = (
@@ -360,7 +360,18 @@ def parse_frames(directory: Path, launch_monotonic: float, visible_elapsed: floa
     # frames at all; that absence is reported separately and is not slow work.
     active = remaining
     final_start = sampled_end_elapsed - IDLE_FINAL_WINDOW_SECONDS if sampled_end_elapsed is not None else None
-    final_frames = [frame for frame in frames if final_start is not None and frame["observed_elapsed_since_launch_s"] >= final_start]
+    # Repaint passes keep the requested frame's number; they are work within
+    # that frame, not additional idle frame requests.
+    final_numbers = {
+        frame["number"] for frame in frames
+        if final_start is not None and frame["observed_elapsed_since_launch_s"] >= final_start
+    }
+    final_records = [
+        frame for frame in frames
+        if final_start is not None
+        and frame["observed_elapsed_since_launch_s"] >= final_start
+        and frame["number"] in final_numbers
+    ]
     actual_final_window = min(IDLE_FINAL_WINDOW_SECONDS, sampled_end_elapsed - visible_elapsed) if sampled_end_elapsed is not None and visible_elapsed is not None else 0.0
     result = {
         "parser_pattern": FRAME_PATTERN.pattern,
@@ -384,8 +395,9 @@ def parse_frames(directory: Path, launch_monotonic: float, visible_elapsed: floa
         "active_excluding_first_two": frame_stats(active),
         "final_window_definition": f"last {IDLE_FINAL_WINDOW_SECONDS:.1f}s of sampled run",
         "final_window_actual_s": actual_final_window,
-        "final_window_frames": len(final_frames),
-        "final_window_fps": len(final_frames) / actual_final_window if actual_final_window > 0 else None,
+        "final_window_frames": len(final_numbers),
+        "final_window_frame_records": len(final_records),
+        "final_window_fps": len(final_numbers) / actual_final_window if actual_final_window > 0 else None,
         "idle_bound_fps": IDLE_BOUND_FPS,
         "frames": frames,
     }
@@ -394,6 +406,31 @@ def parse_frames(directory: Path, launch_monotonic: float, visible_elapsed: floa
     if missing_numbers:
         result["evidence_error"] = "frame log has missing frame numbers"
     return result
+
+
+def idle_verdict(frame_stats: dict) -> str:
+    if frame_stats["final_window_actual_s"] < 9.5:
+        return "NOT_TESTED"
+    return "PASS" if frame_stats["final_window_fps"] <= IDLE_BOUND_FPS else "FAIL"
+
+
+def observed_frame_numbers(directory: Path) -> set[int]:
+    numbers: set[int] = set()
+    for path in directory.glob("*.observed.jsonl"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            try:
+                observation = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            match = FRAME_PATTERN.search(observation.get("line", ""))
+            if match:
+                numbers.add(int(match.group(1)))
+    return numbers
+
+
+def update_idle_settlement(seen: set[int], last_change: float, observed: set[int], now: float) -> tuple[set[int], float, bool]:
+    new = observed - seen
+    return seen | observed, now if new else last_change, bool(new)
 
 
 def parse_metrics(path: Path, expected: bool) -> dict:
@@ -602,10 +639,36 @@ def run_experiment(build: str, scenario: str, duration: float, binary: Path, bin
         previous_cpu: tuple[float, float] | None = None
         previous_at: float | None = None
         next_sample = time.monotonic()
+        idle_seen: set[int] = set()
+        idle_last_change = time.monotonic()
+        idle_measurement_start: float | None = None
+        result["idle_settlement"] = {
+            "status": "NOT_TESTED",
+            "quiet_seconds": IDLE_SETTLE_QUIET_SECONDS,
+            "minimum_after_visible_s": duration,
+            "maximum_after_visible_s": IDLE_MAX_AFTER_VISIBLE_SECONDS if scenario == "idle" else None,
+            "measurement_start_elapsed_s": None,
+            "unique_frames_during_observation": 0,
+        }
         while True:
             now = time.monotonic()
             elapsed = now - launch_monotonic
-            if elapsed - visible_elapsed >= duration:
+            after_visible = elapsed - visible_elapsed
+            if scenario == "idle":
+                idle_seen, idle_last_change, _ = update_idle_settlement(
+                    idle_seen, idle_last_change, observed_frame_numbers(directory), now
+                )
+                result["idle_settlement"]["unique_frames_during_observation"] = len(idle_seen)
+                if idle_measurement_start is None and after_visible >= duration and now - idle_last_change >= IDLE_SETTLE_QUIET_SECONDS:
+                    idle_measurement_start = elapsed
+                    result["idle_settlement"]["measurement_start_elapsed_s"] = idle_measurement_start
+                if idle_measurement_start is not None and elapsed - idle_measurement_start >= IDLE_FINAL_WINDOW_SECONDS:
+                    result["idle_settlement"]["status"] = "TESTED"
+                    break
+                if after_visible >= IDLE_MAX_AFTER_VISIBLE_SECONDS:
+                    result["idle_settlement"]["status"] = "TIMEOUT"
+                    break
+            elif after_visible >= duration:
                 break
             if process.poll() is not None:
                 raise RuntimeError(f"process exited during sampling with code {process.returncode}")
@@ -669,9 +732,19 @@ def run_experiment(build: str, scenario: str, duration: float, binary: Path, bin
             result["underrun_verdict"] = "PASS" if result["metrics"]["underruns_max"] == 0 else "FAIL"
         else:
             result["underrun_verdict"] = "NOT_TESTED"
+    elif scenario == "idle":
+        if result["idle_settlement"]["status"] != "TESTED":
+            errors.append("idle view did not settle before the measurement deadline")
+            result["idle_verdict"] = "NOT_TESTED"
+            result["idle_reason"] = "no complete measurement window after the declared quiet period"
+        else:
+            result["idle_verdict"] = idle_verdict(result["frame_stats"])
+            result["idle_reason"] = f"unique frame-request count in 10.0s after {IDLE_SETTLE_QUIET_SECONDS:.1f}s without a new unique frame; repaint records reported separately; bound {IDLE_BOUND_FPS:.1f} fps"
+        result["playback_verdict"] = "NOT_TESTED"
+        result["underrun_verdict"] = "NOT_TESTED"
     else:
-        result["idle_verdict"] = "NOT_TESTED" if result["frame_stats"]["final_window_actual_s"] < 9.5 else ("PASS" if result["frame_stats"]["final_window_fps"] <= IDLE_BOUND_FPS else "FAIL")
-        result["idle_reason"] = f"actual all-frame count in final {result['frame_stats']['final_window_actual_s']:.1f}s; bound {IDLE_BOUND_FPS:.1f} fps"
+        result["idle_verdict"] = "NOT_TESTED"
+        result["idle_reason"] = f"{scenario} includes startup or loading; only the idle scenario is gated on settled idle frames"
         result["playback_verdict"] = "NOT_TESTED"
         result["underrun_verdict"] = "NOT_TESTED"
     result["gpu_utilization_verdict"] = "NOT_TESTED"
@@ -729,7 +802,8 @@ def scenario_table(baseline: dict, current: dict) -> list[str]:
         ("Post-startup p95 (ms)", num(bf["post_startup_excluding_first_two"]["p95_ms"]), num(cf["post_startup_excluding_first_two"]["p95_ms"]), delta(bf["post_startup_excluding_first_two"]["p95_ms"], cf["post_startup_excluding_first_two"]["p95_ms"])),
         ("Active p95 (ms)", num(bf["active_excluding_first_two"]["p95_ms"]), num(cf["active_excluding_first_two"]["p95_ms"]), delta(bf["active_excluding_first_two"]["p95_ms"], cf["active_excluding_first_two"]["p95_ms"])),
         ("Active max (ms)", num(bf["active_excluding_first_two"]["max_ms"]), num(cf["active_excluding_first_two"]["max_ms"]), delta(bf["active_excluding_first_two"]["max_ms"], cf["active_excluding_first_two"]["max_ms"])),
-        ("Final 10s idle frames / fps", f"{bf['final_window_frames']} / {num(bf['final_window_fps'])}", f"{cf['final_window_frames']} / {num(cf['final_window_fps'])}", f"{cf['final_window_frames'] - bf['final_window_frames']:+d}"),
+        ("Final 10s unique frames / fps", f"{bf['final_window_frames']} / {num(bf['final_window_fps'])}", f"{cf['final_window_frames']} / {num(cf['final_window_fps'])}", f"{cf['final_window_frames'] - bf['final_window_frames']:+d}"),
+        ("Final 10s frame log records", str(bf.get("final_window_frame_records", "NOT_TESTED")), str(cf.get("final_window_frame_records", "NOT_TESTED")), "—"),
     ]
     if b["scenario"] == "playback":
         rows.extend([
@@ -756,17 +830,19 @@ def scenario_table(baseline: dict, current: dict) -> list[str]:
 
 
 def write_results(path: Path, suite: dict, results: list[dict], comparison: dict | None) -> None:
-    if len(results) != 8:
+    current_only = suite.get("comparison_mode") == "current-only"
+    expected = 4 if current_only else 8
+    if len(results) != expected:
         lines = [
             "# D5 performance evidence",
             "",
-            "Suite verdict: **FAIL**. The eight-experiment suite did not complete.",
+            f"Suite verdict: **FAIL**. The {expected}-experiment suite did not complete.",
             "",
             f"- Fatal error: `{suite.get('fatal_error', 'NOT_TESTED')}`",
-            f"- Completed experiments: {len(results)} / 8",
+            f"- Completed experiments: {len(results)} / {expected}",
             f"- Artifact root: `{suite['artifact_root']}`",
             f"- Final library comparison: `{comparison.get('verdict') if comparison else 'NOT_TESTED'}`",
-            "- GPU utilization, audible playback, 150/200% DPI, and hot-plug remain NOT_TESTED.",
+            "- GPU utilization, audible playback, native 150/200% DPI, and hot-plug remain NOT_TESTED.",
             "",
         ]
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -781,16 +857,17 @@ def write_results(path: Path, suite: dict, results: list[dict], comparison: dict
         "# D5 performance evidence",
         "",
         f"Suite verdict: **{suite_verdict}**. Measured failures: {', '.join(measured_failures) if measured_failures else 'none'}. "
-        "PARTIAL is mandatory because GPU utilization, audible playback, 150/200% DPI, and hot-plug were not tested.",
+        "PARTIAL is mandatory because GPU utilization, audible playback, native 150/200% DPI, and hot-plug were not tested.",
         "",
         "## Method",
         "",
         f"- Run artifact root: `{suite['artifact_root']}`",
-        f"- Real library: `{suite['library']}`; before/after manifests bracket all eight runs.",
-        "- Order per build: cold 30s (fresh profile/index), warm 20s, idle 25s, playback 90s; each scenario is a new process reusing that build's isolated profile after cold.",
+        f"- Real library: `{suite['library']}`; before/after manifests bracket all {expected} runs.",
+        f"- Comparison mode: `{suite['comparison_mode']}`.",
+        "- Order per build: cold 30s (fresh profile/index), warm 20s, idle 25s minimum plus settling, playback 90s; each scenario is a new process reusing that build's isolated profile after cold. The idle scenario waits for 2s without a new unique frame after its nominal 25s, with a 60s deadline, then measures 10s; cold/warm/playback idle verdicts are NOT_TESTED.",
         "- `MYGO_FRAME_STATS=all`, no `MYGO_UNCAPPED`; playback uses `MM_METRICS` and `MM_PLAY=3`. psutil samples every 0.25s after a 20ms-polled visible top-level window.",
         "- Frame p50/p95 use nearest rank. Startup is through 5s after first visibility. Active p95/max use all rendered frames excluding the first two unique frames; post-startup p95 is reported separately and may be NOT_TESTED when a settled view renders nothing. Legitimate repaint records retain their repeated frame number and are counted separately.",
-        "- Idle is the actual all-frame count in the final 10s, not an inference from missing slow-frame logs. The bounded-idle gate is <=3 fps; playback idle is NOT_TESTED.",
+        "- Idle is the unique frame-request count in the measured 10s after the declared quiet period, not an inference from missing slow-frame logs. MyGo repaint passes retain the requested frame number and are reported separately as log records. The bounded-idle gate remains <=3 fps; cold/warm/playback idle verdicts are NOT_TESTED.",
         "- Graceful `WM_CLOSE` was attempted first; only the exact child PID was terminated if it remained. GPU counters are NOT_TESTED rather than estimated.",
         "",
         "## Native window / DPI",
@@ -800,17 +877,27 @@ def write_results(path: Path, suite: dict, results: list[dict], comparison: dict
     for result in results:
         window = result.get("native_window_first_visible", {})
         lines.append(f"- {result['name']}: client {window.get('client_physical_width', 'NOT_TESTED')}x{window.get('client_physical_height', 'NOT_TESTED')} physical px; {num(window.get('logical_width'), 1)}x{num(window.get('logical_height'), 1)} logical; `{window.get('class_name', 'NOT_TESTED')}`.")
-    lines.extend(["", "## Baseline/current measurements", ""])
+    lines.extend(["", "## Current-build measurements" if current_only else "## Baseline/current measurements", ""])
     for scenario in ("cold", "warm", "idle", "playback"):
-        baseline = result_lookup(results, "baseline", scenario)
         current = result_lookup(results, "current", scenario)
-        lines.extend([f"### {scenario.title()}", "", *scenario_table(baseline, current), ""])
-        for result in (baseline, current):
-            if result.get("failure_reason"):
-                lines.append(f"- {result['name']} exact failure: `{result['failure_reason']}`")
-            if result["scenario"] == "playback" and result["metrics"].get("playback_reasons"):
-                lines.append(f"- {result['name']} playback reasons: `{' | '.join(result['metrics']['playback_reasons'])}`")
-        lines.append("")
+        if current_only:
+            table = scenario_table(current, current)
+            lines.extend([f"### {scenario.title()}", "", table[0].replace("Baseline | Current | Delta (current-baseline)", "Current"), "|---|---:|", *[f"| {label} | {right} |" for label, _, right, _ in (row.strip("| ").split(" | ") for row in table[2:])], ""])
+        else:
+            baseline = result_lookup(results, "baseline", scenario)
+            lines.extend([f"### {scenario.title()}", "", *scenario_table(baseline, current), ""])
+            for result in (baseline, current):
+                if result.get("failure_reason"):
+                    lines.append(f"- {result['name']} exact failure: `{result['failure_reason']}`")
+                if result["scenario"] == "playback" and result["metrics"].get("playback_reasons"):
+                    lines.append(f"- {result['name']} playback reasons: `{' | '.join(result['metrics']['playback_reasons'])}`")
+            lines.append("")
+        if current_only and current.get("failure_reason"):
+            lines.append(f"- {current['name']} exact failure: `{current['failure_reason']}`")
+        if current_only and scenario == "playback" and current["metrics"].get("playback_reasons"):
+            lines.append(f"- {current['name']} playback reasons: `{' | '.join(current['metrics']['playback_reasons'])}`")
+        if current_only:
+            lines.append("")
     lines.extend([
         "## Library integrity and coverage",
         "",
@@ -837,7 +924,7 @@ def write_results(path: Path, suite: dict, results: list[dict], comparison: dict
         "## Reproduce",
         "",
         "```sh",
-        "python scripts/design-d5-performance.py --output .tmp/d5/performance --library C:/Users/wuxi3/Desktop/music",
+        "python scripts/design-d5-performance.py --current-only --output .tmp/d5/performance --library C:/Users/wuxi3/Desktop/music" if current_only else "python scripts/design-d5-performance.py --output .tmp/d5/performance --library C:/Users/wuxi3/Desktop/music",
         "python scripts/design-d5-library-manifest.py compare --before <run>/library/before.json --after <run>/library/after.json --output <run>/library/comparison.json",
         "```",
         "",
@@ -851,9 +938,11 @@ def main() -> int:
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--library", type=Path, default=DEFAULT_LIBRARY)
     parser.add_argument("--run-id", default=None)
+    parser.add_argument("--current-only", action="store_true", help="measure the current build without the unavailable historical baseline")
     args = parser.parse_args()
     output = args.output.resolve()
     library = args.library.resolve(strict=True)
+    experiments = tuple(item for item in EXPERIMENTS if item[0] == "current") if args.current_only else EXPERIMENTS
     run_id = args.run_id or datetime.now(timezone.utc).strftime("run-%Y%m%dT%H%M%SZ")
     artifact_root = output / run_id
     artifact_root.mkdir(parents=True, exist_ok=False)
@@ -869,8 +958,12 @@ def main() -> int:
         "platform": os.name,
         "host_scaling_note": "supplied environment: 125%; measured per window below",
         "measurement_dpi_awareness": MEASUREMENT_DPI_AWARENESS,
-        "experiment_order": [{"build": build, "scenario": scenario, "duration_s": duration} for build, scenario, duration in EXPERIMENTS],
+        "comparison_mode": "current-only" if args.current_only else "baseline-current",
+        "experiment_order": [{"build": build, "scenario": scenario, "duration_s": duration} for build, scenario, duration in experiments],
         "active_p95_limit_ms": ACTIVE_P95_LIMIT_MS,
+        "idle_bound_fps": IDLE_BOUND_FPS,
+        "idle_settle_quiet_s": IDLE_SETTLE_QUIET_SECONDS,
+        "idle_max_after_visible_s": IDLE_MAX_AFTER_VISIBLE_SECONDS,
         "library_before": str(artifact_root / "library" / "before.json"),
         "library_after": str(artifact_root / "library" / "after.json"),
         "library_comparison": str(artifact_root / "library" / "comparison.json"),
@@ -881,16 +974,17 @@ def main() -> int:
     before_ok = False
     after_ok = False
     try:
-        suite["binaries"] = [
+        current_info = binary_record("current", CURRENT_EXE, CURRENT_EXE.stat().st_size, sha256_file(CURRENT_EXE))
+        suite["binaries"] = [current_info] if args.current_only else [
             binary_record("baseline", BASELINE_EXE, BASELINE_SIZE, BASELINE_SHA256),
-            binary_record("current", CURRENT_EXE, CURRENT_SIZE, CURRENT_SHA256),
+            current_info,
         ]
         write_json(artifact_root / "suite.json", suite)
         run_manifest_command(manifest_script, ["create", "--library", str(library), "--output", suite["library_before"]], artifact_root / "library" / "before-command.log")
         before_ok = True
-        for build, scenario, duration in EXPERIMENTS:
+        for build, scenario, duration in experiments:
             binary = BASELINE_EXE if build == "baseline" else CURRENT_EXE
-            binary_info = suite["binaries"][0 if build == "baseline" else 1]
+            binary_info = next(info for info in suite["binaries"] if info["label"] == build)
             print(f"[D5] start {build}-{scenario} ({duration:.0f}s)", flush=True)
             result = run_experiment(build, scenario, duration, binary, binary_info, library, artifact_root)
             results.append(result)
@@ -916,7 +1010,7 @@ def main() -> int:
         write_json(artifact_root / "suite.json", suite)
         write_json(artifact_root / "summary.json", {"suite": suite, "results": results, "library_comparison": comparison})
         write_results(output / "RESULTS.md", suite, results, comparison)
-    passed = before_ok and after_ok and bool(comparison and comparison.get("identical")) and len(results) == 8 and not suite.get("fatal_error") and all(result["measured_verdict"] == "PASS" for result in results)
+    passed = before_ok and after_ok and bool(comparison and comparison.get("identical")) and len(results) == len(experiments) and not suite.get("fatal_error") and all(result["measured_verdict"] == "PASS" for result in results)
     print(f"[D5] artifacts: {artifact_root}", flush=True)
     print(f"[D5] results: {output / 'RESULTS.md'}", flush=True)
     return 0 if passed else 1

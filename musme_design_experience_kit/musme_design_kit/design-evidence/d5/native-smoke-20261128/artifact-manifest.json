@@ -1,0 +1,85 @@
+{
+  "run_id": "native-smoke-final-20261128",
+  "binary_sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+  "excluded": [
+    "profile directories and diagnostic coordinate/failure captures",
+    "artifact-manifest.json (self)"
+  ],
+  "files": [
+    {
+      "path": "01-home.png",
+      "size_bytes": 347831,
+      "sha256": "508e153de459c9c40b06153eeabcea7717bfa9f35614ecbdac9b441e57c15c34"
+    },
+    {
+      "path": "02-home-preaudit-mouse-event.png",
+      "size_bytes": 194165,
+      "sha256": "4a4169d5822317f083ad1b010319b33eb82b204c2cad8f505102ee7bfa52aace"
+    },
+    {
+      "path": "16-vault-relative.png",
+      "size_bytes": 104927,
+      "sha256": "34b2bb6ef3aa9315abb8103630cbb8c49939d5fe973708c41808e6ab6cb9a424"
+    },
+    {
+      "path": "17-vault-total-filter.png",
+      "size_bytes": 106642,
+      "sha256": "ffc11203046e25bcb6087486c593f7a2077cb6d9b76d76dd71ae4a9356dc9497"
+    },
+    {
+      "path": "18-vault-track-list.png",
+      "size_bytes": 119782,
+      "sha256": "d676ce811cf6d44dccb3eb4772dbfb0dae72aefaf25c3243d7941d1185990e1b"
+    },
+    {
+      "path": "20-home-audit-details.png",
+      "size_bytes": 181234,
+      "sha256": "74f8e16c4d0df81449b455d6c72e9f304f52792d0a2034177447ea79ec0945f4"
+    },
+    {
+      "path": "21-lyrics-lab-open.png",
+      "size_bytes": 366753,
+      "sha256": "309c6919dbd674674aaea6ee8aed64fafa66cfefcde6631fb693d7bb31960d26"
+    },
+    {
+      "path": "40-lab-advanced-open.png",
+      "size_bytes": 88383,
+      "sha256": "e902040ca36316366ec7fbb7fe3520528e87393f29c6fb861ece37564f9d2c73"
+    },
+    {
+      "path": "52-lab-stage-toggle-check.png",
+      "size_bytes": 91658,
+      "sha256": "4c0c91b55ffda0f0580c442a907fb1a3f70e83b2edcdaedbcafe4fa2f2333122"
+    },
+    {
+      "path": "cleanup.json",
+      "size_bytes": 119,
+      "sha256": "0adecbe5c4a4a0432bfc11659685fc0bcd9440c859096b91df546699d9930c8e"
+    },
+    {
+      "path": "process.json",
+      "size_bytes": 221,
+      "sha256": "62ba640d909959b0e80cd44dd1a585762824ac668c117a1d13def9ea6c837edd"
+    },
+    {
+      "path": "smoke.json",
+      "size_bytes": 4507,
+      "sha256": "5e2b3c0673844b6ccb2f12b3949dc97a0b173db57fd3c1cc7d680423beb18baa"
+    },
+    {
+      "path": "smoke.py",
+      "size_bytes": 10550,
+      "sha256": "e6343434ea58484b018e7db16d3b3120b4b9ff2c0bf69b3c5f906037a806c750"
+    },
+    {
+      "path": "stderr.log",
+      "size_bytes": 21920,
+      "sha256": "979676841a2a945847c7a6b85d6a28666f92b0b14d7e29a63d09c13a2247ce7d"
+    },
+    {
+      "path": "stdout.log",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

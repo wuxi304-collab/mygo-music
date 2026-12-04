@@ -1,6 +1,7 @@
 package app
 
 import (
+	"strings"
 	"testing"
 	"time"
 
@@ -51,9 +52,13 @@ func TestTurnOffUpdateChecks(t *testing.T) {
 	if checks {
 		t.Fatal("checks for updates still")
 	}
-	toggle("Download and Install Automatically", "Download new versions in the background, to take effect the next time the app opens")
+	toggle("Download and Install Automatically", "Enable automatic update checks before enabling automatic downloads")
 	if downloads {
 		t.Fatal("turned on installing updates without checking for them")
+	}
+	download, ok := tt.AccessByRole(ui.RoleSwitch, "Download and Install Automatically")
+	if !ok || !strings.Contains(download.Description, "automatic update checks") {
+		t.Fatalf("disabled downloads do not explain why: %+v present=%v", download, ok)
 	}
 	// It does turn on while the updater checks.
 	checks = true

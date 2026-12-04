@@ -266,14 +266,11 @@ func (a *app) problem(lib *library, err error, msg string) string {
 			lib.askedSetup = true
 			a.openPlugins()
 		}
-		if lib.setupReason != "" {
-			return lib.setupReason
-		}
 		return Tf("%s needs setting up first", lib.name())
 	case errors.Is(err, music.ErrUnsupported):
 		return msg
 	}
-	return msg + ": " + err.Error()
+	return Tf("%s Please try again.", msg)
 }
 
 // actionFailed says that something the listener did didn't work, taking them

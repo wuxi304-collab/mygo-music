@@ -128,6 +128,10 @@ func (a *app) trayMenu() *mygo.Menu {
 		{Label: T("Previous"), Click: run(func() { a.pl.Prev() })},
 		{Label: T("Like/Unlike"), Click: run(a.likeCurrent)},
 		mygo.Separator(),
+		{Label: T("Desktop Lyrics"), Type: mygo.MenuItemCheckbox, Checked: a.settings.DesktopLyrics, Click: run(func() {
+			a.setDesktopLyrics(!a.settings.DesktopLyrics)
+		})},
+		mygo.Separator(),
 		{Label: T("Settings…"), Click: run(front(a.openSettings))},
 		{Label: T("Check for Updates…"), Click: run(front(checkForUpdates))},
 		mygo.Separator(),

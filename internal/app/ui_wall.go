@@ -236,7 +236,7 @@ func (a *app) wall(c *ui.Context, y, w, h, top, foot, frost float32) {
 		ws.shown = plane.DragOffset()
 		at := addPoint(ws.shown, ws.pan)
 		// The rows sway while the song plays, and settle while it is paused.
-		swaying := pl.Playing() && !c.Preferences().ReduceMotion
+		swaying := pl.Playing() && !a.reducedMotion(c)
 		now := c.Now()
 		if swaying {
 			_, turn := rowSwayTarget(0, now)
@@ -272,6 +272,8 @@ func (a *app) wall(c *ui.Context, y, w, h, top, foot, frost float32) {
 				if swaying {
 					to, _ := rowSwayTarget(r, now)
 					row.AnimatePose(ui.Pose{X: to}, ui.Animation{Duration: wallSwayHalf, Ease: ui.EaseInOut})
+				} else if a.reducedMotion(c) {
+					row.AnimatePose(ui.Pose{}, ui.Animation{Duration: time.Millisecond})
 				} else {
 					row.AnimatePose(ui.Pose{}, ui.Animation{Spring: ui.SpringOptions{Duration: 1200 * time.Millisecond}})
 				}

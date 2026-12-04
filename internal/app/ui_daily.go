@@ -27,7 +27,7 @@ func (a *app) featureCard(c *ui.Context, sec *music.Section, pageID string, at i
 	}
 	w, _ := c.Size()
 	inner := w - navWidth(c) - 2*pagePad
-	still := c.Preferences().ReduceMotion
+	still := a.reducedMotion(c)
 	art := a.art.get(sized(songs[0].Album.ImageURL, 600), true)
 	card := ui.ButtonBase(c.Key("daily")).Height(dailyHeight).Radius(dailyRadius).FocusRing(false).Label(sec.Title).TextColor(white)
 	hovered := card.Hovered()
@@ -38,7 +38,10 @@ func (a *app) featureCard(c *ui.Context, sec *music.Section, pageID string, at i
 	fade := ui.Animation{Duration: 600 * time.Millisecond}
 	deep, rich, glow = card.AnimateColor("deep", deep, fade), card.AnimateColor("rich", rich, fade), card.AnimateColor("glow", glow, fade)
 	card.Background(deep)
-	lift := card.AnimateTo("lift", b2f(hovered), ui.Snappy)
+	lift := b2f(hovered)
+	if !still {
+		lift = card.AnimateTo("lift", lift, ui.Snappy)
+	}
 	card.Shadow(0, 14+8*lift, 34+12*lift, -14, a.pal.cardShade)
 	// A sheen sweeps across once as the pointer comes in.
 	sweep := float32(0)
@@ -58,6 +61,9 @@ func (a *app) featureCard(c *ui.Context, sec *music.Section, pageID string, at i
 		out = 0.6
 	}
 	out = card.AnimateTo("out", out, ui.Animation{Spring: ui.SpringOptions{Duration: 700 * time.Millisecond, Bounce: 0.25}})
+	if still {
+		out = card.Jump("out", out)
+	}
 	turn := 0.0
 	switch {
 	case still:
@@ -339,7 +345,7 @@ func (a *app) dailyPlayButton(c *ui.Context, songs []music.Track, ours, playing 
 	}
 	b.Label(label)
 	b.Children(func() {
-		if playing && !b.Hovered() {
+		if playing && !b.Hovered() && !a.reducedMotion(c) {
 			accent := a.pal.accent
 			ui.Box(c).Size(14, 13).Draw(func(p *ui.Painter, r ui.Rect) {
 				lv, live := a.pl.Levels()

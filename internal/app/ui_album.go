@@ -15,15 +15,25 @@ type albumData struct {
 	loading bool
 	saving  bool
 	err     string
+	ready   []func([]music.Track)
 }
 
-func (a *app) loadAlbum(lib *library, id string) {
+func (a *app) loadAlbum(lib *library, id string, ready ...func([]music.Track)) {
 	d := lib.albums[id]
 	if d == nil {
 		d = &albumData{}
 		lib.albums[id] = d
 	}
-	if d.album != nil || d.loading {
+	if d.album != nil {
+		for _, fn := range ready {
+			fn(d.album.Tracks)
+		}
+		return
+	}
+	if len(ready) > 0 {
+		d.ready = append(d.ready, ready...)
+	}
+	if d.loading {
 		return
 	}
 	d.loading, d.err = true, ""
@@ -33,11 +43,66 @@ func (a *app) loadAlbum(lib *library, id string) {
 			d.loading = false
 			if err != nil {
 				d.err = a.problem(lib, err, T("Couldn't load this album"))
+				if len(d.ready) > 0 {
+					a.actionFailed(lib, err, T("Couldn't load this album"))
+				}
+				d.ready = nil
 				return
 			}
 			d.album = al
+			callbacks := d.ready
+			d.ready = nil
+			for _, fn := range callbacks {
+				fn(al.Tracks)
+			}
 		})
 	}()
+}
+
+func (a *app) playAlbum(lib *library, al *music.Album) {
+	a.loadAlbum(lib, al.ID, func(tracks []music.Track) {
+		a.pl.PlayQueue(tracks, firstPlayable(tracks))
+	})
+}
+
+func (a *app) queueAlbum(lib *library, al *music.Album, next bool) {
+	a.loadAlbum(lib, al.ID, func(tracks []music.Track) {
+		if next {
+			a.pl.PlayNext(tracks)
+			a.toast = T("Playing next")
+			return
+		}
+		if a.pl.Enqueue(tracks) > 0 {
+			a.toast = T("Added to queue")
+		}
+	})
+}
+
+func (a *app) albumMenu(lib *library, al *music.Album) func(*ui.Menu) {
+	return func(m *ui.Menu) {
+		if m.Item(T("Play Album")).Chosen() {
+			a.playAlbum(lib, al)
+		}
+		if m.Item(T("Play Album Next")).Chosen() {
+			a.queueAlbum(lib, al, true)
+		}
+		if m.Item(T("Add Album to Queue")).Chosen() {
+			a.queueAlbum(lib, al, false)
+		}
+		if lib.can("saveAlbum") {
+			m.Separator()
+			label := T("Save Album")
+			if al.Saved {
+				label = T("Unsave Album")
+			}
+			if m.Item(label).Chosen() {
+				a.toggleCardAlbumSaved(lib, al)
+			}
+		}
+		if m.Item(T("Open Album")).Chosen() && lib.can("album") {
+			a.openPage(route{page: pageAlbum, src: lib.id, id: al.ID})
+		}
+	}
 }
 
 func (a *app) albumPage(c *ui.Context) {
@@ -62,16 +127,17 @@ func (a *app) albumPage(c *ui.Context) {
 
 func (a *app) albumHeader(c *ui.Context, d *albumData) {
 	p := a.pal
+	lib := a.library
 	al := &d.album.Album
 	tracks := d.album.Tracks
-	ui.Row(c).Gap(28).AlignItems(ui.End).Padding(0, 0, 26, 0).Children(func() {
-		ui.Box(c).Size(212, 212).Radius(14).Shadow(0, 18, 40, -10, p.cardShade).Children(func() {
-			a.coverFill(c, al.ImageURL, 600, 14)
+	ui.Row(c).Gap(space6).AlignItems(ui.End).Padding(0, 0, 26, 0).Children(func() {
+		ui.Box(c).Size(212, 212).Radius(radiusHero).Shadow(0, 18, 40, -10, p.cardShade).Children(func() {
+			a.coverFill(c, al.ImageURL, 600, radiusHero)
 		})
-		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).Children(func() {
-			ui.Text(c, T("Album")).FontSize(12).FontWeight(600).TextColor(p.accent)
-			ui.Text(c, al.Name).FontSize(30).FontWeight(800).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
-			ui.RichText(c).FontSize(13).TextColor(p.muted).Children(func() {
+		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(space2).Children(func() {
+			ui.Text(c, T("Album")).FontSize(typeCaption).FontWeight(weightSemibold).LetterSpacing(0.6).TextColor(p.accent)
+			ui.Text(c, al.Name).FontSize(typePageTitle).FontWeight(weightBold).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
+			ui.RichText(c).FontSize(typeCaption).TextColor(p.muted).Children(func() {
 				for i, ar := range al.Artists {
 					if i > 0 {
 						ui.Text(c, ", ")
@@ -92,15 +158,15 @@ func (a *app) albumHeader(c *ui.Context, d *albumData) {
 				}
 				ui.Text(c, sep+strings.Join(meta, " · "))
 			})
-			ui.Row(c).Gap(10).Margin(10, 0, 0, 0).Children(func() {
+			ui.Row(c).Gap(10).Margin(space3, 0, 0, 0).Children(func() {
 				a.playButtons(c, tracks)
-				if a.can("saveAlbum") {
+				if lib.can("saveAlbum") {
 					icon, label := iconPlus, TC("Save", "library")
 					if al.Saved {
 						icon, label = iconCheck, T("Saved")
 					}
 					if pillButton(c.Key("save"), icon, label, p.hover.Over(p.bg), p.text).Clicked() {
-						a.toggleAlbumSaved(a.library, d)
+						a.toggleAlbumSaved(lib, d)
 					}
 				}
 			})
@@ -111,25 +177,45 @@ func (a *app) albumHeader(c *ui.Context, d *albumData) {
 // toggleAlbumSaved saves an album or lets it go, at once in the app and then
 // with its source, going back if it refuses.
 func (a *app) toggleAlbumSaved(lib *library, d *albumData) {
+	a.setAlbumSaved(lib, &d.album.Album, !d.album.Album.Saved, d)
+}
+
+func (a *app) toggleCardAlbumSaved(lib *library, al *music.Album) {
+	d := lib.albums[al.ID]
+	if d == nil {
+		d = &albumData{}
+		lib.albums[al.ID] = d
+	}
+	a.setAlbumSaved(lib, al, !al.Saved, d)
+}
+
+func (a *app) setAlbumSaved(lib *library, al *music.Album, save bool, d *albumData) {
 	if lib.signedOut() {
 		a.promptSignIn(lib)
 		return
 	}
-	if d.saving {
+	if d.saving || !lib.can("saveAlbum") {
 		return
 	}
-	al := &d.album.Album
-	save := !al.Saved
+	was := al.Saved
 	al.Saved, d.saving = save, true
 	id := al.ID
+	a.updateAlbumSaved(lib, id, save)
 	go func() {
 		err := lib.src.SaveAlbum(id, save)
 		a.post(func() {
 			d.saving = false
 			if err != nil {
-				al.Saved = !save
+				if d.album != nil {
+					d.album.Album.Saved = was
+				}
+				al.Saved = was
+				a.updateAlbumSaved(lib, id, was)
 				a.actionFailed(lib, err, T("That didn't work. Try again later."))
 				return
+			}
+			if d.album != nil {
+				d.album.Album.Saved = save
 			}
 			// Their page lists it, or doesn't, once it loads anew.
 			lib.savedAlbums, lib.savedAlbumsPaged = nil, paged{}
@@ -138,6 +224,42 @@ func (a *app) toggleAlbumSaved(lib *library, d *albumData) {
 			}
 		})
 	}()
+}
+
+// updateAlbumSaved keeps every cached card and its open album page in sync.
+func (a *app) updateAlbumSaved(lib *library, id string, saved bool) {
+	update := func(albums []music.Album) {
+		for i := range albums {
+			if albums[i].ID == id {
+				albums[i].Saved = saved
+			}
+		}
+	}
+	sections := func(list []music.Section) {
+		for i := range list {
+			update(list[i].Albums)
+		}
+	}
+	if d := lib.albums[id]; d != nil && d.album != nil {
+		d.album.Album.Saved = saved
+	}
+	for _, d := range lib.artists {
+		if d.page != nil {
+			update(d.page.Albums)
+		}
+	}
+	for _, d := range lib.browses {
+		if d.page != nil {
+			sections(d.page.Sections)
+		}
+	}
+	for _, d := range lib.searches {
+		update(d.res.Albums)
+	}
+	update(lib.savedAlbums)
+	if lib == a.library && a.home != nil {
+		sections(a.home.Sections)
+	}
 }
 
 // loadSavedAlbums loads the next page of the albums the listener saved.
@@ -174,11 +296,16 @@ func (a *app) savedAlbumsPage(c *ui.Context) {
 	})
 }
 
+type albumIdentity struct {
+	source string
+	id     string
+}
+
 // albumGrid shows albums as cards, each opening its page.
 func (a *app) albumGrid(c *ui.Context, albums []music.Album) {
 	ui.Grid(c).Columns(a.columns(c, 156)).GapX(20).GapY(28).Children(func() {
 		for i := range albums {
-			a.albumCard(c.Key(albums[i].ID), &albums[i])
+			a.albumCard(c.Key(albumIdentity{a.library.id, albums[i].ID}), &albums[i])
 		}
 	})
 }
@@ -192,34 +319,35 @@ func artistNames(artists []music.Artist) string {
 	return strings.Join(names, ", ")
 }
 
-// albumCard is an album's cover, lifting under the pointer, over its name
-// and the year it came out.
+// albumCard is an album's cover, lifting under the pointer, with playback and
+// source-supported library actions without opening its page.
 func (a *app) albumCard(c *ui.Context, al *music.Album) {
+	item := *al
+	al = &item
+	lib := a.library
 	p := a.pal
-	card := ui.ButtonBase(c).Column().Gap(10).AlignItems(ui.Stretch).FocusRing(false).Label(al.Name)
-	hovered := card.Hovered()
-	card.Children(func() {
-		art := ui.Box(c).AspectRatio(1).Radius(10)
-		lift := ui.Pose{}
-		if hovered {
-			lift = ui.Pose{Y: -3}
-			art.Shadow(0, 12, 28, -6, p.cardShade)
-		} else {
-			art.Shadow(0, 2, 8, -2, p.cardShade)
+	var play func()
+	var menu func(*ui.Menu)
+	titleTrailing := func() {}
+	if lib.can("album") {
+		play = func() { a.playAlbum(lib, al) }
+		menu = a.albumMenu(lib, al)
+		titleTrailing = func() {
+			more := iconButton(c.Key("more"), iconMore, 16, p.muted, T("More"))
+			more.Menu(a.albumMenu(lib, al)).Shrink(0).Margin(0, 0, 0, -4)
 		}
-		art.AnimatePose(lift, motionSelect)
-		art.Children(func() { a.coverFill(c, al.ImageURL, 400, 10) })
-		ui.Text(c, al.Name).FontSize(13).FontWeight(500).MaxLines(2).LineHeight(1.35)
-		var meta []string
-		if a.route.page != pageArtist && len(al.Artists) > 0 {
-			meta = append(meta, artistNames(al.Artists))
-		}
-		if len(al.Released) >= 4 {
-			meta = append(meta, al.Released[:4])
-		}
-		ui.Text(c, strings.Join(meta, " · ")).FontSize(12).TextColor(p.muted).SingleLine().Margin(-6, 0, 0, 0)
-	})
-	if card.Clicked() && a.can("album") {
-		a.open(route{page: pageAlbum, id: al.ID})
+	}
+	var meta []string
+	if a.route.page != pageArtist && len(al.Artists) > 0 {
+		meta = append(meta, artistNames(al.Artists))
+	}
+	if len(al.Released) >= 4 {
+		meta = append(meta, al.Released[:4])
+	}
+	if a.coverCardShell(c, coverCardContent{
+		name: al.Name, cover: al.ImageURL, subtitle: strings.Join(meta, " · "), subtitleAlways: true, gap: 8,
+		play: play, menu: menu, titleTrailing: titleTrailing,
+	}) && lib.can("album") {
+		a.openPage(route{page: pageAlbum, src: lib.id, id: al.ID})
 	}
 }

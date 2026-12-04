@@ -72,6 +72,7 @@ func newClaim(gone map[string]*entry) *claim { return &claim{gone: gone} }
 // make gives e an ID of its own, for a track nothing known of before.
 func (c *claim) make(e *entry) {
 	e.ID = newTrackID()
+	e.UUID = newUUID()
 	if c != nil {
 		c.created++
 	}

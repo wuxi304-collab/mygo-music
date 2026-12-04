@@ -1,0 +1,5808 @@
+{
+  "schema": 1,
+  "created_utc": "2026-11-26T23:38:46.280537+00:00",
+  "library_root": "C:\\Users\\wuxi3\\Desktop\\music",
+  "file_count": 828,
+  "regular_file_count": 828,
+  "total_bytes": 8909986330,
+  "file_set_sha256": "85a32e11c04d3f89990af44d2e671cb2618753fc64b57c3911733f1ba318ec30",
+  "content_sha256": "7c0eb36c1a4dd5dc4aacdf869eee3bdbdd08d798586bde2e3ac62c4ac950af1f",
+  "entries": [
+    {
+      "relative_path": ".workbuddy-ai/audit.jsonl",
+      "kind": "file",
+      "size": 46150,
+      "mtime_ns": 1795609551922655200,
+      "sha256": "850730893a9c2a5d4e88fbfc4391f0e91fcec8cc7876837c9404cfe547bb5779"
+    },
+    {
+      "relative_path": ".workbuddy-ai/audit_report.html",
+      "kind": "file",
+      "size": 143301,
+      "mtime_ns": 1795611009508070200,
+      "sha256": "7a7e1019a5a558275ec8a4463c4f6473aea8642666bb912bdb88e2f9beb88cc5"
+    },
+    {
+      "relative_path": ".workbuddy-ai/backup_verification.json",
+      "kind": "file",
+      "size": 341,
+      "mtime_ns": 1795608557709240300,
+      "sha256": "63b523d3f7282e0e2b7797ed85496097a95eab68b8f3a3955553103e0d84e43e"
+    },
+    {
+      "relative_path": ".workbuddy-ai/compilation_review.json",
+      "kind": "file",
+      "size": 12933,
+      "mtime_ns": 1795608817331574300,
+      "sha256": "7b6370bfa94a2faace23072c99b3e8d104b0b67d649147ac61a41e4047bbcb15"
+    },
+    {
+      "relative_path": ".workbuddy-ai/cover_audit.json",
+      "kind": "file",
+      "size": 101087,
+      "mtime_ns": 1795609551912244900,
+      "sha256": "3e7e06330bd1902000bbcd7823f863a5b8e58b8143ae1ec6e6b2b27c3fcdc5a3"
+    },
+    {
+      "relative_path": ".workbuddy-ai/duplicates.json",
+      "kind": "file",
+      "size": 12554,
+      "mtime_ns": 1795608725990164000,
+      "sha256": "432e614b43c026883e28fd060805a1caeb0798cc55a0545caaf145d27d90f685"
+    },
+    {
+      "relative_path": ".workbuddy-ai/library.json",
+      "kind": "file",
+      "size": 907802,
+      "mtime_ns": 1795608490084189800,
+      "sha256": "e71a05797ee77ac186e5367d51dfdb2c9b27799d38e658e1acef75f14870eabb"
+    },
+    {
+      "relative_path": ".workbuddy-ai/lyrics_status.json",
+      "kind": "file",
+      "size": 70156,
+      "mtime_ns": 1795609431558264400,
+      "sha256": "aa70de8b9b95d38e0760928c59b92b1c044cbf7bd6eca0439a1180204ba05b48"
+    },
+    {
+      "relative_path": ".workbuddy-ai/manifest.json",
+      "kind": "file",
+      "size": 131032,
+      "mtime_ns": 1795608490090288200,
+      "sha256": "ddbb3c52855495cfdefcade3ab609d793ca0e8bfe080cff6c61047e1bdcb1d3e"
+    },
+    {
+      "relative_path": ".workbuddy-ai/memory/2026-11-25.md",
+      "kind": "file",
+      "size": 9409,
+      "mtime_ns": 1795615121325200000,
+      "sha256": "91e8814b7929d606fa4ba90ed2a4cb08fa3e3ffc3c8376835c9a61f86d0c49a5"
+    },
+    {
+      "relative_path": ".workbuddy-ai/memory/2026-11-26.md",
+      "kind": "file",
+      "size": 3021,
+      "mtime_ns": 1795695722806713000,
+      "sha256": "e4f223f8911fbd128aa92b8988c0ce47262b8103217469140ce6a565b6757662"
+    },
+    {
+      "relative_path": ".workbuddy-ai/memory/MEMORY.md",
+      "kind": "file",
+      "size": 2274,
+      "mtime_ns": 1795695722840101600,
+      "sha256": "637371cd4db417539081b10d57fc083ce1301462f49339c44da77f28cfbc9d1d"
+    },
+    {
+      "relative_path": ".workbuddy-ai/metadata_audit.json",
+      "kind": "file",
+      "size": 85150,
+      "mtime_ns": 1795609551919987800,
+      "sha256": "73ec1dd03de332f0e2c15f2c2e0096ed3d49d6ce43d39368bb69d44dacfa9de1"
+    },
+    {
+      "relative_path": ".workbuddy-ai/metadata_sources.json",
+      "kind": "file",
+      "size": 70853,
+      "mtime_ns": 1795609471762956600,
+      "sha256": "b8488cb5698ac8e64f8b8b1f67b0ca02db2f7a36248755a0768153d8e99a100e"
+    },
+    {
+      "relative_path": ".workbuddy-ai/pending_review.json",
+      "kind": "file",
+      "size": 21576,
+      "mtime_ns": 1795609602130187700,
+      "sha256": "02be70a97cc845ea2180168d0e914d5f1c12ae01b3883c764964bbc703c91c73"
+    },
+    {
+      "relative_path": ".workbuddy-ai/quality_report.json",
+      "kind": "file",
+      "size": 717500,
+      "mtime_ns": 1795608781895319900,
+      "sha256": "227b80f787e79e1e9168e9b0168dcb61ca5f2fb3a9ca3d8c9add5c49895b4b11"
+    },
+    {
+      "relative_path": ".workbuddy-ai/replaygain.json",
+      "kind": "file",
+      "size": 44221,
+      "mtime_ns": 1795609551915852200,
+      "sha256": "eb2cfb70a97d72db83609ca134addc76508f615b196af30da2c64ea8f7f4b1b8"
+    },
+    {
+      "relative_path": ".workbuddy-ai/rollback_manifest.json",
+      "kind": "file",
+      "size": 59327,
+      "mtime_ns": 1795609564688186400,
+      "sha256": "54f7678b38cc21b6a9ae919c9c0e7b42d0c57f292ac5ea7773c78d7f643240ae"
+    },
+    {
+      "relative_path": "2Cellos - Viva La Vida.flac",
+      "kind": "file",
+      "size": 39853517,
+      "mtime_ns": 1795609532313848400,
+      "sha256": "daeb8ba78b0e9cd40ade3893c368f5144d1f993d3cb7f511bbd7e0727e67dfab"
+    },
+    {
+      "relative_path": "2Cellos - Viva La Vida.jpg",
+      "kind": "file",
+      "size": 271179,
+      "mtime_ns": 1795591020784774900,
+      "sha256": "1b591954576188d5b7d5fb9da5cfb03131341c150008e81832fd90f327ec4345"
+    },
+    {
+      "relative_path": "2Cellos - Viva La Vida.lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591020787777600,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "77 Bombay Street - Karaoke Girl.flac",
+      "kind": "file",
+      "size": 39475845,
+      "mtime_ns": 1795609532323768600,
+      "sha256": "cc13abb63da0006feebf8cc2d33aea8db2ea512bb6d1d564461742a87e8a8aa9"
+    },
+    {
+      "relative_path": "77 Bombay Street - Karaoke Girl.jpg",
+      "kind": "file",
+      "size": 777668,
+      "mtime_ns": 1795591020853363000,
+      "sha256": "f735c23bd7e71da1fd1a303355ae8d13f376c03edab496e8291e874f6b591fe1"
+    },
+    {
+      "relative_path": "77 Bombay Street - Karaoke Girl.lrc",
+      "kind": "file",
+      "size": 1931,
+      "mtime_ns": 1795591020859363200,
+      "sha256": "19deafbe2ccc0ad6d6d082e40b7238d0f2aab319eb05fc763c5b4b0e02234214"
+    },
+    {
+      "relative_path": "AJR - Burn the House Down.jpg",
+      "kind": "file",
+      "size": 219924,
+      "mtime_ns": 1795591020903982400,
+      "sha256": "44fb1d3520b840bf4ebbae2a543e1c160ba3c4de82d5213470d5cfcfd94dc2bc"
+    },
+    {
+      "relative_path": "AJR - Burn the House Down.lrc",
+      "kind": "file",
+      "size": 2453,
+      "mtime_ns": 1795591020910035900,
+      "sha256": "6d7f94ee5f5b1e1b566bdf2cd6e3273f891ebf0ba4b62a41467a0f8fce784c3c"
+    },
+    {
+      "relative_path": "AJR - Burn the House Down.mp3",
+      "kind": "file",
+      "size": 8732292,
+      "mtime_ns": 1795609532349981800,
+      "sha256": "6eb4efaf74ffe8b951734df705fed0fde140234010924bd7a4e330f638fb4d14"
+    },
+    {
+      "relative_path": "AViVA - PSYCHO.flac",
+      "kind": "file",
+      "size": 26411905,
+      "mtime_ns": 1795609532380580000,
+      "sha256": "8c0f28a52db10625d323cc06af2cce93b138a3e903ec9b07da3469a19b84764d"
+    },
+    {
+      "relative_path": "AViVA - PSYCHO.jpg",
+      "kind": "file",
+      "size": 772116,
+      "mtime_ns": 1795591020950126000,
+      "sha256": "f07319354ce32af772ef4fc494a1d7af4f19594d81c12fc868196507cd5e9f3f"
+    },
+    {
+      "relative_path": "AViVA - PSYCHO.lrc",
+      "kind": "file",
+      "size": 2805,
+      "mtime_ns": 1795591020955135200,
+      "sha256": "f565934c8e2d989822a4edf2ec5a83b1fde170802c4b5d84225927094688f3d0"
+    },
+    {
+      "relative_path": "Alan Walker - Faded.flac",
+      "kind": "file",
+      "size": 27442440,
+      "mtime_ns": 1795609532403871400,
+      "sha256": "1197cb0e6a00451ed73843a0db733a1485bcedae6c7da1bd3a713bad2202cc57"
+    },
+    {
+      "relative_path": "Alan Walker - Faded.jpg",
+      "kind": "file",
+      "size": 163259,
+      "mtime_ns": 1795591020995006000,
+      "sha256": "00570570a60da86e1aa042aa1acb47c41917b49d51d7535657112f92bf82b36d"
+    },
+    {
+      "relative_path": "Alan Walker - Faded.lrc",
+      "kind": "file",
+      "size": 1439,
+      "mtime_ns": 1795591021001865700,
+      "sha256": "ab8e0f3e563a6e8c68db103d7f799e7f4b6f1dbdee76681fe1ae1b6d65f1ce7e"
+    },
+    {
+      "relative_path": "Alexandre Desplat - The Heroic Weather-Conditions of the Universe, Part 1- A Veiled Mist.flac",
+      "kind": "file",
+      "size": 17062231,
+      "mtime_ns": 1795609532440355700,
+      "sha256": "ff9c739b3e1c6c2f48258c5358334f438f5fb054cf87e43c52ccbef07fda82cb"
+    },
+    {
+      "relative_path": "Alexandre Desplat - The Heroic Weather-Conditions of the Universe, Part 1- A Veiled Mist.jpg",
+      "kind": "file",
+      "size": 158051,
+      "mtime_ns": 1795591021031416900,
+      "sha256": "7d5b58abac785a2a52faf7e485c3fce502d921edaa4ec02639b960bdef8db253"
+    },
+    {
+      "relative_path": "Alexandre Desplat - The Heroic Weather-Conditions of the Universe, Part 1- A Veiled Mist.lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591021091991400,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "Alfie Templeman, Coach Party - My Best Friend.flac",
+      "kind": "file",
+      "size": 31510441,
+      "mtime_ns": 1795609532474010200,
+      "sha256": "125828e5f7bba26adbc85770b7c1e3b6cea4134b03e1c5835dd4a68fc1a1b5f5"
+    },
+    {
+      "relative_path": "Alfie Templeman, Coach Party - My Best Friend.jpg",
+      "kind": "file",
+      "size": 1371747,
+      "mtime_ns": 1795591021108993300,
+      "sha256": "f3307814e04fb5bb168052609fde6096ad44e6468fe49f8d26747d9e1fd99524"
+    },
+    {
+      "relative_path": "Alfie Templeman, Coach Party - My Best Friend.lrc",
+      "kind": "file",
+      "size": 1645,
+      "mtime_ns": 1795591021113992000,
+      "sha256": "5589839afd9800af565575ff371e78170e26777fe19e82606644c08883a3cf24"
+    },
+    {
+      "relative_path": "Ana Alcaide - Como La Luna Y El Sol.flac",
+      "kind": "file",
+      "size": 66343874,
+      "mtime_ns": 1795609532571762900,
+      "sha256": "271f9e5abba289d158019866167a92cf4b80d3d973374a06123ffeb99f29d4a6"
+    },
+    {
+      "relative_path": "Ana Alcaide - Como La Luna Y El Sol.jpg",
+      "kind": "file",
+      "size": 156476,
+      "mtime_ns": 1795591021166790100,
+      "sha256": "f57dcc1dca0dcd79dca415fc261a12f95cb9f9b709bb9dfc25f4c9a4c8defe87"
+    },
+    {
+      "relative_path": "Ana Alcaide - Como La Luna Y El Sol.lrc",
+      "kind": "file",
+      "size": 421,
+      "mtime_ns": 1795591021171790400,
+      "sha256": "75ec34af020e6191e2b055604661f6702f28e7d5028b033bcfaf3829086033b1"
+    },
+    {
+      "relative_path": "Andrea Bocelli, Sarah Brightman - Time To Say Goodbye (Con Te Partirò).flac",
+      "kind": "file",
+      "size": 88576854,
+      "mtime_ns": 1795609532700453900,
+      "sha256": "7849dc20151042d6e1398bddb3780ee00ea254a9a1f02d34076cbe37094b6f0a"
+    },
+    {
+      "relative_path": "Andrea Bocelli, Sarah Brightman - Time To Say Goodbye (Con Te Partirò).jpg",
+      "kind": "file",
+      "size": 51014,
+      "mtime_ns": 1795591021276306700,
+      "sha256": "b2daa193702eaa2a790757821786c35c00132b3fe29f72e960f209aea1914602"
+    },
+    {
+      "relative_path": "Andrea Bocelli, Sarah Brightman - Time To Say Goodbye (Con Te Partirò).lrc",
+      "kind": "file",
+      "size": 1233,
+      "mtime_ns": 1795591021283333600,
+      "sha256": "5e2d7514f6b4598fd926632745efe196320bee729107d151668639f21a60f987"
+    },
+    {
+      "relative_path": "Aqua - Barbie Girl.flac",
+      "kind": "file",
+      "size": 26250189,
+      "mtime_ns": 1795609532742496300,
+      "sha256": "114df0361a57156a678de50ae171459c6d387777523109d5f18475000611cf5b"
+    },
+    {
+      "relative_path": "Aqua - Barbie Girl.jpg",
+      "kind": "file",
+      "size": 90683,
+      "mtime_ns": 1795591021380525500,
+      "sha256": "15a27bf0103aa8783929368d710cd27839679db25583205ceac6a102a448bfb5"
+    },
+    {
+      "relative_path": "Aqua - Barbie Girl.lrc",
+      "kind": "file",
+      "size": 2938,
+      "mtime_ns": 1795591021388014700,
+      "sha256": "8ce29be433802098e17a79f248d12e37489cd8ffcb7dcbfad750efc613a78fc7"
+    },
+    {
+      "relative_path": "Ava Max - Salt.flac",
+      "kind": "file",
+      "size": 39747969,
+      "mtime_ns": 1795609532804035300,
+      "sha256": "90df93dc2dad2359235570e1b33ab598c0ff2c607e46333de01c4b02a860e317"
+    },
+    {
+      "relative_path": "Ava Max - Salt.jpg",
+      "kind": "file",
+      "size": 130868,
+      "mtime_ns": 1795591021430661100,
+      "sha256": "7211569440cbbcc1562470301fb5f74f7242e39ba2857776f310bcbe5b3c76ad"
+    },
+    {
+      "relative_path": "Ava Max - Salt.lrc",
+      "kind": "file",
+      "size": 2339,
+      "mtime_ns": 1795591021436170900,
+      "sha256": "fbc6e3b3b95068dee334582dc72bc2794bb5b7e6cb3f548540f84ca5012fe32b"
+    },
+    {
+      "relative_path": "AxR - One Step Ahead.flac",
+      "kind": "file",
+      "size": 16506929,
+      "mtime_ns": 1795609532825747300,
+      "sha256": "681e4f69c1a6aee13aa9921c52d3a86a9c1df876b0b3f71b950ff6c285057fa2"
+    },
+    {
+      "relative_path": "AxR - One Step Ahead.jpg",
+      "kind": "file",
+      "size": 679985,
+      "mtime_ns": 1795591021525921600,
+      "sha256": "ca91c701d7db911d4037d4177d4e47b51d109f32454833c2bde6ff101eda052c"
+    },
+    {
+      "relative_path": "Baha Men - Who Let The Dogs Out.flac",
+      "kind": "file",
+      "size": 25770837,
+      "mtime_ns": 1795609532884446700,
+      "sha256": "c543b2d8dd7092925e0be9590f4a125bd3035e9fdf9354943a6370c34eb18c69"
+    },
+    {
+      "relative_path": "Baha Men - Who Let The Dogs Out.jpg",
+      "kind": "file",
+      "size": 121533,
+      "mtime_ns": 1795591021531930500,
+      "sha256": "7e1c82ca1aab58739bef5c1dcf3dbf262d57e8b7050de53fb2ea65c9d793f92c"
+    },
+    {
+      "relative_path": "Baha Men - Who Let The Dogs Out.lrc",
+      "kind": "file",
+      "size": 3621,
+      "mtime_ns": 1795591021538931500,
+      "sha256": "de445996966c47ca6c0d1c9ca77f677b2e050a9657752c45d2c4e15e02d15362"
+    },
+    {
+      "relative_path": "Beyond - 光辉岁月 (Live).flac",
+      "kind": "file",
+      "size": 43612340,
+      "mtime_ns": 1795609532998391200,
+      "sha256": "eca744dea691b99212d369e19e57711803ed9a5f0b62cd79120c2592cc698324"
+    },
+    {
+      "relative_path": "Beyond - 光辉岁月 (Live).jpg",
+      "kind": "file",
+      "size": 969898,
+      "mtime_ns": 1795591021593428100,
+      "sha256": "391c499d73086584d7b1aecfb18522a1ea7dff3b9310a1ad2256b37cf1bcaf9c"
+    },
+    {
+      "relative_path": "Beyond - 光辉岁月 (Live).lrc",
+      "kind": "file",
+      "size": 1518,
+      "mtime_ns": 1795591021601943900,
+      "sha256": "ca80ae29dd91a250e5bbd7b61f712e19e61439f1b90f27271751cc4d50eec997"
+    },
+    {
+      "relative_path": "Beyond - 冷雨夜.flac",
+      "kind": "file",
+      "size": 32680756,
+      "mtime_ns": 1795609533040599700,
+      "sha256": "20c425771c4621a99b0321d5ccba7e52c533107a67aec48b7b0a33deaed9f012"
+    },
+    {
+      "relative_path": "Beyond - 冷雨夜.jpg",
+      "kind": "file",
+      "size": 1688276,
+      "mtime_ns": 1795591021734305100,
+      "sha256": "d42523ec2c340b773131a3184d3a0108d1faaccc6ad4a3500f84a92838a4b395"
+    },
+    {
+      "relative_path": "Beyond - 冷雨夜.lrc",
+      "kind": "file",
+      "size": 1666,
+      "mtime_ns": 1795591021740304200,
+      "sha256": "dad8fad382ae9d029a8598faaf20e0e6c0ba0db70d1b131611c5bb6a7ff80f25"
+    },
+    {
+      "relative_path": "Beyond - 喜欢你.flac",
+      "kind": "file",
+      "size": 33215700,
+      "mtime_ns": 1795609533085883500,
+      "sha256": "a2234ed5fbc935468f8fe75afe0613c45107fc9051f2030fc14e47bc752a3a1d"
+    },
+    {
+      "relative_path": "Beyond - 喜欢你.jpg",
+      "kind": "file",
+      "size": 1688276,
+      "mtime_ns": 1795591021785854600,
+      "sha256": "d42523ec2c340b773131a3184d3a0108d1faaccc6ad4a3500f84a92838a4b395"
+    },
+    {
+      "relative_path": "Beyond - 喜欢你.lrc",
+      "kind": "file",
+      "size": 1104,
+      "mtime_ns": 1795591021790864000,
+      "sha256": "d3e5844d2e58ceaef9408a315ae31a58d24cc49da64c1c6fdad58cb5e3b94eab"
+    },
+    {
+      "relative_path": "Beyond - 海阔天空.jpg",
+      "kind": "file",
+      "size": 11110,
+      "mtime_ns": 1795591032100909600,
+      "sha256": "28f52f9318e2354d7658c8ae481f907654d117d6c23c1564bc1f76b957d84bde"
+    },
+    {
+      "relative_path": "Beyond - 海阔天空.lrc",
+      "kind": "file",
+      "size": 1489,
+      "mtime_ns": 1795591032106901400,
+      "sha256": "e0ba430130af84d8af0701a2dae567ff0946171edf7a428422c1b1246d2e4cbf"
+    },
+    {
+      "relative_path": "Beyond - 海阔天空.m4a",
+      "kind": "file",
+      "size": 5301267,
+      "mtime_ns": 1795609533100515700,
+      "sha256": "77698c9066e61c89f67ac8c38e81a11d4988718a3ce19c71e25899a93d738053"
+    },
+    {
+      "relative_path": "Beyond - 长城.jpg",
+      "kind": "file",
+      "size": 10606,
+      "mtime_ns": 1795591021830213700,
+      "sha256": "c0e303d27f2b1f37172e90d5f08cc883aa74768471347a5da29724657c8367d7"
+    },
+    {
+      "relative_path": "Beyond - 长城.lrc",
+      "kind": "file",
+      "size": 1386,
+      "mtime_ns": 1795591021836329100,
+      "sha256": "20c94c427b715ad480e6160ccf087cf55a478ece56e8cd8753c0b6214d6cfc25"
+    },
+    {
+      "relative_path": "Beyond - 长城.m4a",
+      "kind": "file",
+      "size": 4815501,
+      "mtime_ns": 1795609533114004400,
+      "sha256": "2142632018b30f4c3e592af3d264fc9eeab7ef8a5f1871c6f42d21cc65c9f0b8"
+    },
+    {
+      "relative_path": "CHROMANCE - Wrap Me In Plastic.flac",
+      "kind": "file",
+      "size": 24191269,
+      "mtime_ns": 1795609533135506900,
+      "sha256": "9887ad5741ebe72cbd18097950ee6a354eb28ffb0cc625df605ef0be6fb63eb7"
+    },
+    {
+      "relative_path": "CHROMANCE - Wrap Me In Plastic.jpg",
+      "kind": "file",
+      "size": 41018,
+      "mtime_ns": 1795591021854347900,
+      "sha256": "45dde9b2979d97a7c34b1398c1defc04f3951e7dfd4c617d652d348d57b43d0d"
+    },
+    {
+      "relative_path": "CHROMANCE - Wrap Me In Plastic.lrc",
+      "kind": "file",
+      "size": 22582,
+      "mtime_ns": 1795591021860347400,
+      "sha256": "cc08eb2fd6b8d2d8d95356cb8d3b84d3bfb22f3b1fa95185972a542eedb20875"
+    },
+    {
+      "relative_path": "Cypis - Gdzie jest biały węgorz ？ (Zejście).flac",
+      "kind": "file",
+      "size": 52753712,
+      "mtime_ns": 1795609533251736000,
+      "sha256": "dbe8a4b0047785f339683afc5f20d0bfaacff500464497c4c95501563001a20c"
+    },
+    {
+      "relative_path": "Cypis - Gdzie jest biały węgorz ？ (Zejście).jpg",
+      "kind": "file",
+      "size": 243230,
+      "mtime_ns": 1795591021866351800,
+      "sha256": "4a6ec8d78c7f46a2d3de098a4d0e269ae8f26c9e134994f6202b7b57aa31746b"
+    },
+    {
+      "relative_path": "Cypis - Gdzie jest biały węgorz ？ (Zejście).lrc",
+      "kind": "file",
+      "size": 4232,
+      "mtime_ns": 1795591021871345000,
+      "sha256": "8203011ba8d1925a4e03ee11a6366f2dab25b58c808dd6f67a484d3392c3a783"
+    },
+    {
+      "relative_path": "Cécile Corbel - Tristes Noces.flac",
+      "kind": "file",
+      "size": 21255141,
+      "mtime_ns": 1795609533284866600,
+      "sha256": "a20ce041c5d5be09bad7daa061432a59ccd4dd3d5c19d911ea6a5facabd9cec5"
+    },
+    {
+      "relative_path": "Cécile Corbel - Tristes Noces.jpg",
+      "kind": "file",
+      "size": 101942,
+      "mtime_ns": 1795591021933062900,
+      "sha256": "dd9439e5b545aff9cd37e23775f23260b6a2a66ba9a19941f604e7c7c6c60fe1"
+    },
+    {
+      "relative_path": "Cécile Corbel - Tristes Noces.lrc",
+      "kind": "file",
+      "size": 1234,
+      "mtime_ns": 1795591021939063300,
+      "sha256": "4bd8d5a6227f41ace537c309f47a29f58ac8568ee2441e60123ab769f748f61b"
+    },
+    {
+      "relative_path": "Côme - La gloire à mes genoux.flac",
+      "kind": "file",
+      "size": 19614189,
+      "mtime_ns": 1795609533313397600,
+      "sha256": "10a5e24a063d5a69d7b621f36b5494f5c14225878222c903d94ff0b8705e8e26"
+    },
+    {
+      "relative_path": "Côme - La gloire à mes genoux.jpg",
+      "kind": "file",
+      "size": 190110,
+      "mtime_ns": 1795591021980325700,
+      "sha256": "a34f2a5c7f4a4bac32018afb63b73b1fdb14eaa55edfdce57a46a93ef50094e9"
+    },
+    {
+      "relative_path": "Côme - La gloire à mes genoux.lrc",
+      "kind": "file",
+      "size": 6234,
+      "mtime_ns": 1795591021987320400,
+      "sha256": "24d4c462d461b7bb3f9661dfc9ee32d2931c815f849be5e15ed43b9aba6c0b3e"
+    },
+    {
+      "relative_path": "DOUDOU - 嗵嗵.flac",
+      "kind": "file",
+      "size": 56948103,
+      "mtime_ns": 1795609533384205300,
+      "sha256": "5a4cc9ad82f7c13604dbba872921081c07d666640d0a98a60dc16b779ddf071e"
+    },
+    {
+      "relative_path": "DOUDOU - 嗵嗵.jpg",
+      "kind": "file",
+      "size": 2060326,
+      "mtime_ns": 1795591022043604300,
+      "sha256": "c4f782946475d96b1c2b3e9010b661e2fecf0a0fb3d692ee544c733dd7e7d513"
+    },
+    {
+      "relative_path": "DOUDOU - 嗵嗵.lrc",
+      "kind": "file",
+      "size": 4595,
+      "mtime_ns": 1795591022049099200,
+      "sha256": "8e110d9c14700185502ae3dfa91dc90808a37b262099adf569dcd411fd2f17db"
+    },
+    {
+      "relative_path": "Dayane Castro - Time boi.flac",
+      "kind": "file",
+      "size": 17197688,
+      "mtime_ns": 1795609533413804300,
+      "sha256": "77798a0d3c75e1526caaabafff2b67f02c371badc6524a5838205d6e69aebf96"
+    },
+    {
+      "relative_path": "Dayane Castro - Time boi.jpg",
+      "kind": "file",
+      "size": 445153,
+      "mtime_ns": 1795591022129749500,
+      "sha256": "f0e211837189e00f6bbee1db8588243dc31ceecaf761ccac33d6724edb791648"
+    },
+    {
+      "relative_path": "Ekaterina Shelehova - Savage Daughter.flac",
+      "kind": "file",
+      "size": 26228077,
+      "mtime_ns": 1795609533437937800,
+      "sha256": "a18bd37d38fb929a6561d64fe5e2794bb4ce3843977b6dbf18cf79f4370f1fce"
+    },
+    {
+      "relative_path": "Ekaterina Shelehova - Savage Daughter.jpg",
+      "kind": "file",
+      "size": 191203,
+      "mtime_ns": 1795591022137049100,
+      "sha256": "9875ddba95c50c40d79f1a9f558a7847eb0ac24d28d23f978d6f44696282fe8d"
+    },
+    {
+      "relative_path": "Ekaterina Shelehova - Savage Daughter.lrc",
+      "kind": "file",
+      "size": 1564,
+      "mtime_ns": 1795591022144050100,
+      "sha256": "7d86508d365e64395e934f2ea41733799478271a309040cb1c3d0e975a9084f1"
+    },
+    {
+      "relative_path": "Elsa Kopf - DAYS and MOONS.flac",
+      "kind": "file",
+      "size": 19475038,
+      "mtime_ns": 1795609533472199700,
+      "sha256": "035341aeec93d429d90d74d40c345e9423328c6b7f45531538aa586b754d6538"
+    },
+    {
+      "relative_path": "Elsa Kopf - DAYS and MOONS.jpg",
+      "kind": "file",
+      "size": 199409,
+      "mtime_ns": 1795591022242571400,
+      "sha256": "97fc2c58e35222eade6d08f5f53e6c53ead158a4ff88488a112749449fa46284"
+    },
+    {
+      "relative_path": "Elsa Kopf - DAYS and MOONS.lrc",
+      "kind": "file",
+      "size": 1587,
+      "mtime_ns": 1795591022249596100,
+      "sha256": "70207b64115ccce16f16a9e8dc27986673657f638009256aff38c7b996d82356"
+    },
+    {
+      "relative_path": "Eminem - Mockingbird.flac",
+      "kind": "file",
+      "size": 26199080,
+      "mtime_ns": 1795609533551008400,
+      "sha256": "4a1b92afa3d033a5afb2ba84719fd4768543eb5d0c5fe8c9b80dc6b8491dbd21"
+    },
+    {
+      "relative_path": "Eminem - Mockingbird.jpg",
+      "kind": "file",
+      "size": 57795,
+      "mtime_ns": 1795591022301103900,
+      "sha256": "4c33e7738241d338bd6c557ce0c3f766e2d90fc3867b72922bf3b3ce275a0abd"
+    },
+    {
+      "relative_path": "Eminem - Mockingbird.lrc",
+      "kind": "file",
+      "size": 5680,
+      "mtime_ns": 1795591022306695200,
+      "sha256": "9d46d091dd6b9bd64ae87ca42640ec4d08ed1aea0b9ca4f2d1c44e2a903605af"
+    },
+    {
+      "relative_path": "F.I.R - 你的微笑.flac",
+      "kind": "file",
+      "size": 34303124,
+      "mtime_ns": 1795609533658668100,
+      "sha256": "0b1304ba4901a8119baf0cf831a9ac4e8c572105dd85a721ab4e311ca2118adb"
+    },
+    {
+      "relative_path": "F.I.R - 你的微笑.jpg",
+      "kind": "file",
+      "size": 380660,
+      "mtime_ns": 1795591022341005300,
+      "sha256": "48aa5aecdbc2b98a6ef1cdb2cb1e81dc23e2737d88e059ede53243e26640d0c0"
+    },
+    {
+      "relative_path": "F.I.R - 你的微笑.lrc",
+      "kind": "file",
+      "size": 1906,
+      "mtime_ns": 1795591022347003200,
+      "sha256": "c708f7575c169b6b388471d4621c35370a3bca9f713cfa0987069132af5492fc"
+    },
+    {
+      "relative_path": "Falkenstein - Die alte Norne.jpg",
+      "kind": "file",
+      "size": 496624,
+      "mtime_ns": 1795591022389083300,
+      "sha256": "035c2658526edbbc5ddf8e4bff0ce1adffe9b2830bde16fef66cc08c1792589c"
+    },
+    {
+      "relative_path": "Falkenstein - Die alte Norne.mp3",
+      "kind": "file",
+      "size": 4337837,
+      "mtime_ns": 1795609533679847800,
+      "sha256": "ddc06499ae49f833eecc81f8b0bbe0a016678c0e55abba85968ba32755d27858"
+    },
+    {
+      "relative_path": "Fallulah - Give Us a Little Love.flac",
+      "kind": "file",
+      "size": 23525949,
+      "mtime_ns": 1795609533725859600,
+      "sha256": "c64c88fba10f5613d89c017cff348360a66e017db427b9bb4b8852538a48fc33"
+    },
+    {
+      "relative_path": "Fallulah - Give Us a Little Love.jpg",
+      "kind": "file",
+      "size": 159374,
+      "mtime_ns": 1795591022399074800,
+      "sha256": "09f751335485721108123de0a017e6730e41d88c01cf1acf80e2d62993a5e2cd"
+    },
+    {
+      "relative_path": "Fallulah - Give Us a Little Love.lrc",
+      "kind": "file",
+      "size": 1682,
+      "mtime_ns": 1795591022404082200,
+      "sha256": "f096ad717af89134cbb433925d52705f4ae5874bd7d60edc5008cf2814b78f91"
+    },
+    {
+      "relative_path": "Faun - Bring mich nach Haus.jpg",
+      "kind": "file",
+      "size": 236336,
+      "mtime_ns": 1795591022451595800,
+      "sha256": "e6d1b873679d8fcfe741342a73c528631e724d8100dcd84bb4f98c4cec321d82"
+    },
+    {
+      "relative_path": "Faun - Bring mich nach Haus.lrc",
+      "kind": "file",
+      "size": 1332,
+      "mtime_ns": 1795591022458594400,
+      "sha256": "49095ce271b092bc1296d51992c1bdf854fe9a3dec0f4379f6e2dd50857640f2"
+    },
+    {
+      "relative_path": "Faun - Bring mich nach Haus.mp3",
+      "kind": "file",
+      "size": 8384580,
+      "mtime_ns": 1795609533759602100,
+      "sha256": "b44243e92fb0ac325c8709c8c32aaab7ec36beae14732967983d441a2f4ca83a"
+    },
+    {
+      "relative_path": "Faun - Sigurdlied.flac",
+      "kind": "file",
+      "size": 26040412,
+      "mtime_ns": 1795609533797881300,
+      "sha256": "cf8e38870c130fd9b165ecce58a4d2a7df7dc6f595ac0383a9733b916d2181cc"
+    },
+    {
+      "relative_path": "Faun - Sigurdlied.jpg",
+      "kind": "file",
+      "size": 164613,
+      "mtime_ns": 1795591022481844800,
+      "sha256": "ca39373154f0a62365151f2b51140f659161a611c97f5ec1e6ada8a9f962f859"
+    },
+    {
+      "relative_path": "Faun - Sigurdlied.lrc",
+      "kind": "file",
+      "size": 1621,
+      "mtime_ns": 1795591022488838400,
+      "sha256": "34d13369b8f9c4a1b378f7ba9d4ef8e168c0b2a21c80d5f9a0a6d3ef6fc0b5f6"
+    },
+    {
+      "relative_path": "Frances - Set Sail.flac",
+      "kind": "file",
+      "size": 22949072,
+      "mtime_ns": 1795609533841395000,
+      "sha256": "1a69721839d4788f114ee5c33c63f40e73f9f98c6848f8faede98c4105c23863"
+    },
+    {
+      "relative_path": "Frances - Set Sail.jpg",
+      "kind": "file",
+      "size": 148791,
+      "mtime_ns": 1795591022536844300,
+      "sha256": "d2da37ba5b11c1fbfb4bdeff74b2e43e458e771794f8940ed430e2880fb88c71"
+    },
+    {
+      "relative_path": "Frances - Set Sail.lrc",
+      "kind": "file",
+      "size": 1705,
+      "mtime_ns": 1795591022541845500,
+      "sha256": "305fa5229fb06ec94a193bc75fd426f4877c96e388644a4004fd1ff4727271a9"
+    },
+    {
+      "relative_path": "Freegrep - 远风·芣苢·上古音.flac",
+      "kind": "file",
+      "size": 13814071,
+      "mtime_ns": 1795609533853964200,
+      "sha256": "a08d306cdf2ba5f97573a4f035ea69147993545a29ff36427712cd492f1ca95e"
+    },
+    {
+      "relative_path": "Freegrep - 远风·芣苢·上古音.jpg",
+      "kind": "file",
+      "size": 18028,
+      "mtime_ns": 1795591022584145500,
+      "sha256": "7789ca3d0b48f2484fe1740dc0e32911913f497ab42f046761492c644f6be7d7"
+    },
+    {
+      "relative_path": "Full Trunk - Let's Go.flac",
+      "kind": "file",
+      "size": 36860662,
+      "mtime_ns": 1795609533903467500,
+      "sha256": "b13e18009dbb03e20cacae2bd50709497dc2f567490fd659a69f521e8cec143c"
+    },
+    {
+      "relative_path": "Full Trunk - Let's Go.jpg",
+      "kind": "file",
+      "size": 433552,
+      "mtime_ns": 1795591022590145100,
+      "sha256": "a68db55715a755bca0af4c550d0025dd5bbb5b7ef923eacfb21f80a294a71416"
+    },
+    {
+      "relative_path": "Full Trunk - Let's Go.lrc",
+      "kind": "file",
+      "size": 1575,
+      "mtime_ns": 1795591022595140400,
+      "sha256": "ebe4e3b6ba6b9d4f92407b200182b13c667f7dc411786a976ce44e574f952220"
+    },
+    {
+      "relative_path": "Gjon's Tears - Silhouette.flac",
+      "kind": "file",
+      "size": 22565133,
+      "mtime_ns": 1795609533924007900,
+      "sha256": "525561d6edd1572bab91880d6e434eefeb18054c40d3b8ba91dad7a8623f0df7"
+    },
+    {
+      "relative_path": "Gjon's Tears - Silhouette.jpg",
+      "kind": "file",
+      "size": 806562,
+      "mtime_ns": 1795591022643975500,
+      "sha256": "03dd5fe3c577a0d4855c005b5a9e89e4d6f3c62db995cff1aa041c10a23c9bea"
+    },
+    {
+      "relative_path": "Gjon's Tears - Silhouette.lrc",
+      "kind": "file",
+      "size": 1485,
+      "mtime_ns": 1795591022650183400,
+      "sha256": "8c7f962b804d97a732ef43aa950763cd4f9cf122f4379e097598f0e10d5176f5"
+    },
+    {
+      "relative_path": "Goran Bregovic - Talijanska [L'Italienne].jpg",
+      "kind": "file",
+      "size": 258214,
+      "mtime_ns": 1795591022683241900,
+      "sha256": "3dc21da18987cf341d96d2737074e0c293582c9db3c94280163eea8a73767b1d"
+    },
+    {
+      "relative_path": "Goran Bregovic - Talijanska [L'Italienne].lrc",
+      "kind": "file",
+      "size": 707,
+      "mtime_ns": 1795591022691218900,
+      "sha256": "c2200910e0fa70e43704b798556b99b9e7f84ae1fdba7545bc955dcfef500f64"
+    },
+    {
+      "relative_path": "Goran Bregovic - Talijanska [L'Italienne].mp3",
+      "kind": "file",
+      "size": 8890631,
+      "mtime_ns": 1795609533950735900,
+      "sha256": "ca4ba008081536027ca7ba665ce535bf2fbc8051902081e103a41b67de86fc52"
+    },
+    {
+      "relative_path": "Gérard Presgurvic - Les rois du monde.flac",
+      "kind": "file",
+      "size": 46562316,
+      "mtime_ns": 1795609533997296200,
+      "sha256": "3851815d87bd947c3d0d85539ace3ddd1df584b26167361450efa91f446f93f9"
+    },
+    {
+      "relative_path": "Gérard Presgurvic - Les rois du monde.jpg",
+      "kind": "file",
+      "size": 899298,
+      "mtime_ns": 1795591022738872400,
+      "sha256": "70b51c26889d0736df9fec308d7fb3d240d1fabe9fec8cb3558ac6a2673e66f3"
+    },
+    {
+      "relative_path": "Gérard Presgurvic - Les rois du monde.lrc",
+      "kind": "file",
+      "size": 1686,
+      "mtime_ns": 1795591022744752600,
+      "sha256": "d46c299a17ab1af9a033e05cf8f75df927124fd68ccac82ede2b7cafc9e2f84d"
+    },
+    {
+      "relative_path": "Holly Henry - White Knuckles.flac",
+      "kind": "file",
+      "size": 21137911,
+      "mtime_ns": 1795609534030715300,
+      "sha256": "db4fd3abf2ac56eb10060719775d215d6ed48ff036cd5cdb546c9f75487a6caa"
+    },
+    {
+      "relative_path": "Holly Henry - White Knuckles.jpg",
+      "kind": "file",
+      "size": 373525,
+      "mtime_ns": 1795591022827884900,
+      "sha256": "c6a1d0fa0c74ed7e855ecc77755100a64620339d8aef08d1b6d40651f3ef9f47"
+    },
+    {
+      "relative_path": "Holly Henry - White Knuckles.lrc",
+      "kind": "file",
+      "size": 1130,
+      "mtime_ns": 1795591022832875600,
+      "sha256": "ea13c14b71cab5c6cecf443d30e42d4bbff596c9f3f2ba3f32dc1a47090d4ffd"
+    },
+    {
+      "relative_path": "Imagine Dragons, Lil Wayne - Believer.flac",
+      "kind": "file",
+      "size": 27589821,
+      "mtime_ns": 1795609534054413000,
+      "sha256": "c6f1993a1d429b32c16e83ae6b402bb7b64910cb06a66166b18b81e22960daa8"
+    },
+    {
+      "relative_path": "Imagine Dragons, Lil Wayne - Believer.jpg",
+      "kind": "file",
+      "size": 53730,
+      "mtime_ns": 1795591022862883600,
+      "sha256": "a6b732ceb15e0059243e8cbab2538a99956ad6ae38d2f70750eee227d8e57baa"
+    },
+    {
+      "relative_path": "Imagine Dragons, Lil Wayne - Believer.lrc",
+      "kind": "file",
+      "size": 30359,
+      "mtime_ns": 1795591022868887200,
+      "sha256": "e0b31293d51cbefc01d4c231067449cb0baf6b3a27b38a5d63603de1f1001344"
+    },
+    {
+      "relative_path": "In Extremo, Faun, Feuerschwanz, Versengold, dArtagnan, Tanzwut, Subway To Sally, Fiddler's Green, Corvus Corax, Haggefugg, Storm Seeker, FABULA - Sternhagelvoller.flac",
+      "kind": "file",
+      "size": 82860253,
+      "mtime_ns": 1795609534127957300,
+      "sha256": "7c2505e8e84e39570220b50ead1c968bdc1f7b182ef379955dcb738d2787ebbf"
+    },
+    {
+      "relative_path": "In Extremo, Faun, Feuerschwanz, Versengold, dArtagnan, Tanzwut, Subway To Sally, Fiddler's Green, Corvus Corax, Haggefugg, Storm Seeker, FABULA - Sternhagelvoller.jpg",
+      "kind": "file",
+      "size": 109175,
+      "mtime_ns": 1795591022875879900,
+      "sha256": "ef866045df3883edd445636b849c7555b9b75e8ee709c1abd715c9ff458cb8a4"
+    },
+    {
+      "relative_path": "JS - 杀破狼 (仙剑一片头曲).jpg",
+      "kind": "file",
+      "size": 7831,
+      "mtime_ns": 1795591022882437900,
+      "sha256": "70c165b0d298c65812db74a0aaa175c02ba622f0dc82d91719689d4c4729d17a"
+    },
+    {
+      "relative_path": "JS - 杀破狼 (仙剑一片头曲).lrc",
+      "kind": "file",
+      "size": 1567,
+      "mtime_ns": 1795591022887433200,
+      "sha256": "dc92845347a3c819835d25d95db9a52ee3935d9d1d883dfd2c49d97848b3ef62"
+    },
+    {
+      "relative_path": "JS - 杀破狼 (仙剑一片头曲).m4a",
+      "kind": "file",
+      "size": 4686738,
+      "mtime_ns": 1795609534142298700,
+      "sha256": "145d0eca1d9d10f903b79f56ca15d6fdf033fe33aa281300c30d2c2360473d30"
+    },
+    {
+      "relative_path": "Jagwar Twin - Happy Face.flac",
+      "kind": "file",
+      "size": 37260398,
+      "mtime_ns": 1795609534211811400,
+      "sha256": "8c77e4d1d8c305258c61b3337f31d48ea016030670f71ad718f685ff10185534"
+    },
+    {
+      "relative_path": "Jagwar Twin - Happy Face.jpg",
+      "kind": "file",
+      "size": 375303,
+      "mtime_ns": 1795591022906434400,
+      "sha256": "6c4414434b34453e61765434006b1e40e20f7599e6311f0cf113a7fbe2f9025d"
+    },
+    {
+      "relative_path": "Jagwar Twin - Happy Face.lrc",
+      "kind": "file",
+      "size": 1790,
+      "mtime_ns": 1795591022911433600,
+      "sha256": "be739c869ffeca67eba019b32740aa6b9b271ce90f14e78f7430c6d9d7a0d689"
+    },
+    {
+      "relative_path": "Jeffree Star - Lollipop Luxury.flac",
+      "kind": "file",
+      "size": 32859057,
+      "mtime_ns": 1795609534313698700,
+      "sha256": "e498d47fb5c6df06f1d93be20e88dedc9b3fe73a36712dbe9a969943a1b9c2b3"
+    },
+    {
+      "relative_path": "Jeffree Star - Lollipop Luxury.jpg",
+      "kind": "file",
+      "size": 149575,
+      "mtime_ns": 1795591022951105900,
+      "sha256": "8d6139b3ad25c5d01752b6889bef6aab959a8294f93946607009f89890d050a3"
+    },
+    {
+      "relative_path": "Jeffree Star - Lollipop Luxury.lrc",
+      "kind": "file",
+      "size": 3352,
+      "mtime_ns": 1795591022956734000,
+      "sha256": "797f9d6955f43a65b975b8ebb55ef7ea4fb56a3b4861ccca187ab1c875d1e291"
+    },
+    {
+      "relative_path": "Jessie J, Ariana Grande, Nicki Minaj - Bang Bang.flac",
+      "kind": "file",
+      "size": 26695618,
+      "mtime_ns": 1795609534386795300,
+      "sha256": "b0490c0f9ac620e11cb19bc063168b5b38bcf3b17813615dbead83ebb7e31bc6"
+    },
+    {
+      "relative_path": "Jessie J, Ariana Grande, Nicki Minaj - Bang Bang.jpg",
+      "kind": "file",
+      "size": 38274,
+      "mtime_ns": 1795591022998481600,
+      "sha256": "3e219006c17429332a4f07b6861905449e7f412bf53b15facb56363b3b790c80"
+    },
+    {
+      "relative_path": "Jessie J, Ariana Grande, Nicki Minaj - Bang Bang.lrc",
+      "kind": "file",
+      "size": 3689,
+      "mtime_ns": 1795591023003822500,
+      "sha256": "caab6db1659a1ce479efb2830cb994934d9dbf4616ab3a144c20cb8192880211"
+    },
+    {
+      "relative_path": "Jinja - Vor Gericht.flac",
+      "kind": "file",
+      "size": 43586910,
+      "mtime_ns": 1795609534460324900,
+      "sha256": "38794efea9ee2e5e5924bbe5a803172ac6013ed5e69ad7f9da9f7d3b7c779450"
+    },
+    {
+      "relative_path": "Jinja - Vor Gericht.jpg",
+      "kind": "file",
+      "size": 472099,
+      "mtime_ns": 1795591023036417400,
+      "sha256": "923b91843e3f5c8381049a40675cfdb893efdf146f25e88dbe5c873a9a0f926c"
+    },
+    {
+      "relative_path": "Jinja - Vor Gericht.lrc",
+      "kind": "file",
+      "size": 4223,
+      "mtime_ns": 1795591023042415900,
+      "sha256": "b75a25f6b0fbad91e446ebd90ad270b530ddd93a1889a72d4ff31316cde7afc0"
+    },
+    {
+      "relative_path": "Joe Dassin - Les Champs-Elysées.jpg",
+      "kind": "file",
+      "size": 172084,
+      "mtime_ns": 1795591023104084000,
+      "sha256": "f5def5c3d75b9634816e427393d5b8d05c726a7dac3a548ad5ebd87e036f1749"
+    },
+    {
+      "relative_path": "Joe Dassin - Les Champs-Elysées.lrc",
+      "kind": "file",
+      "size": 1846,
+      "mtime_ns": 1795591023110078300,
+      "sha256": "99f34217b8af183431d15e93a478e9d5c5ef0e67ec6efc7d46c4dcdbb0e9ecbc"
+    },
+    {
+      "relative_path": "Joe Dassin - Les Champs-Elysées.mp3",
+      "kind": "file",
+      "size": 6491904,
+      "mtime_ns": 1795609534475985100,
+      "sha256": "b0810d96e1cc042ca2d6923db2a7181ea8d1c89aa1e1e454e8eb8d2f86b0f7ae"
+    },
+    {
+      "relative_path": "Joe Strummer, The Mescaleros - Mondo Bongo.flac",
+      "kind": "file",
+      "size": 34737209,
+      "mtime_ns": 1795609534516625800,
+      "sha256": "225ee1e6bc048cffcc8ab950176e677958fdce3b08e2f64fcc3d1a27cfc4e861"
+    },
+    {
+      "relative_path": "Joe Strummer, The Mescaleros - Mondo Bongo.jpg",
+      "kind": "file",
+      "size": 136612,
+      "mtime_ns": 1795591023133290900,
+      "sha256": "89aa8b95d4f11ae8b4ecfc704b97f3732f9475e1242c4f3dbda6a6a727787533"
+    },
+    {
+      "relative_path": "Joe Strummer, The Mescaleros - Mondo Bongo.lrc",
+      "kind": "file",
+      "size": 1578,
+      "mtime_ns": 1795591023138296200,
+      "sha256": "d7125f7657917b5e21d9d75a7d2ffcd2847c2e5c49c19f73981616ff6392d8e5"
+    },
+    {
+      "relative_path": "John Denver - Take Me Home Country Roads.jpg",
+      "kind": "file",
+      "size": 121388,
+      "mtime_ns": 1795591023174410200,
+      "sha256": "51df84d020f451d6409f61b2b793a3efe74d1ae56e773c22531652053b01552f"
+    },
+    {
+      "relative_path": "John Denver - Take Me Home Country Roads.lrc",
+      "kind": "file",
+      "size": 1367,
+      "mtime_ns": 1795591023181099200,
+      "sha256": "7c88f981d17075a9c138aee0b3a0fab7ff5f49cc2ac064685165432bfe9b25f5"
+    },
+    {
+      "relative_path": "John Denver - Take Me Home Country Roads.mp3",
+      "kind": "file",
+      "size": 7949640,
+      "mtime_ns": 1795609534536898900,
+      "sha256": "d0ba2f5c96674ea068012baa5ab8d20f14eb46f134991493090d0354712538ae"
+    },
+    {
+      "relative_path": "Jorge Rivera-Herrans, Teagan Earley, Luke Holt, Brandon McInnis, Mike Rivera, Janani K. Jha, Earle Gresham Jr., POESY, Cast of EPIC- The Musical - God Games.flac",
+      "kind": "file",
+      "size": 63167614,
+      "mtime_ns": 1795609534613882600,
+      "sha256": "6845cc8a77baba6ab6455191e9be3136a22268f492bf2178af2d23c17b238477"
+    },
+    {
+      "relative_path": "Jorge Rivera-Herrans, Teagan Earley, Luke Holt, Brandon McInnis, Mike Rivera, Janani K. Jha, Earle Gresham Jr., POESY, Cast of EPIC- The Musical - God Games.jpg",
+      "kind": "file",
+      "size": 645904,
+      "mtime_ns": 1795591023202635800,
+      "sha256": "6c1c85f0d712d600dcd86f6a40a937dcaef9e91f29c60f9c932651385379d389"
+    },
+    {
+      "relative_path": "Jorge Rivera-Herrans, Teagan Earley, Luke Holt, Brandon McInnis, Mike Rivera, Janani K. Jha, Earle Gresham Jr., POESY, Cast of EPIC- The Musical - God Games.lrc",
+      "kind": "file",
+      "size": 3447,
+      "mtime_ns": 1795591023209384200,
+      "sha256": "134aa0b31545b974c02aebb17313f449b808fc32e1ec384f55f54bf8a1407049"
+    },
+    {
+      "relative_path": "Josie Edwards - good girls.flac",
+      "kind": "file",
+      "size": 32357430,
+      "mtime_ns": 1795609534658802600,
+      "sha256": "25731ec69f2ff38c547063771a1eed1c59601139e880e6126e7204cffd58e271"
+    },
+    {
+      "relative_path": "Josie Edwards - good girls.jpg",
+      "kind": "file",
+      "size": 158155,
+      "mtime_ns": 1795591023351062800,
+      "sha256": "ebf4cc4e9533c6678acc05d1521cb8772c2dfca60942aec7efd362a940d73e22"
+    },
+    {
+      "relative_path": "Josie Edwards - good girls.lrc",
+      "kind": "file",
+      "size": 2221,
+      "mtime_ns": 1795591023359063400,
+      "sha256": "9067c5c372a7e741caaa7b1e3ec35172e77b02a442448fe16e29104a91cfaf68"
+    },
+    {
+      "relative_path": "Justin Timberlake, Carey Mulligan, Stark Sands - Five Hundred Miles.flac",
+      "kind": "file",
+      "size": 20561787,
+      "mtime_ns": 1795609534703480600,
+      "sha256": "5213a44e931bbdf3772ea9f5421f03e88f49f558331e230b2eca2388acdd01e1"
+    },
+    {
+      "relative_path": "Justin Timberlake, Carey Mulligan, Stark Sands - Five Hundred Miles.jpg",
+      "kind": "file",
+      "size": 177425,
+      "mtime_ns": 1795591023438673600,
+      "sha256": "6ec5f6f7ea325bbb18828f0c395d01d94106614e7dc37a91b5988908a8e5e349"
+    },
+    {
+      "relative_path": "Justin Timberlake, Carey Mulligan, Stark Sands - Five Hundred Miles.lrc",
+      "kind": "file",
+      "size": 1240,
+      "mtime_ns": 1795591023444838500,
+      "sha256": "d169f1b3f5039b44f1019cdf7d119e55d7ad703be9a05be499118651b8553929"
+    },
+    {
+      "relative_path": "K-391 - Summertime.flac",
+      "kind": "file",
+      "size": 59913123,
+      "mtime_ns": 1795609534850341800,
+      "sha256": "7fa6ed71fd61d5cde89e275b3879b178189375c907beb4f455206fa84ddd5fac"
+    },
+    {
+      "relative_path": "K-391 - Summertime.jpg",
+      "kind": "file",
+      "size": 40311,
+      "mtime_ns": 1795591023481316500,
+      "sha256": "bd4ccdc600a966a162a4d0d18642eec06ec0eaa5c8398e612262514d36d065ae"
+    },
+    {
+      "relative_path": "K-391 - Summertime.lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591023482664800,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "KBShinya - 对酒.flac",
+      "kind": "file",
+      "size": 47745597,
+      "mtime_ns": 1795609534911489700,
+      "sha256": "801b434c3d84afbbb7c0a4dc2833bd515e75fb45a6cb77f59a319df8021508f4"
+    },
+    {
+      "relative_path": "KBShinya - 对酒.jpg",
+      "kind": "file",
+      "size": 1162239,
+      "mtime_ns": 1795591023544316500,
+      "sha256": "c070d6343634e21cfdd46fcceb048f9db58c6e23726c439e0a635a34573a37b3"
+    },
+    {
+      "relative_path": "Kag Chuu - 你的眼神.jpg",
+      "kind": "file",
+      "size": 14610,
+      "mtime_ns": 1795591023551321000,
+      "sha256": "ef71a28e03fbee7b238a00e60bfcfbaa478f2579165488ea0be2d3fc2e230105"
+    },
+    {
+      "relative_path": "Kag Chuu - 你的眼神.mp3",
+      "kind": "file",
+      "size": 5828807,
+      "mtime_ns": 1795609534943646100,
+      "sha256": "051bf75a2137f6e436a11163c760db7858630a3d0c67708283470cf7fc347fae"
+    },
+    {
+      "relative_path": "Kathleen Battle, Wiener Philharmoniker, Herbert von Karajan - Voices of Spring, Op.410 (Frühlingsstimmen) - vocal version.flac",
+      "kind": "file",
+      "size": 41224139,
+      "mtime_ns": 1795609535039382600,
+      "sha256": "9785b795f77d65ba4238fc583663821dd1e6965c0f9454be30b065cc2d6048e0"
+    },
+    {
+      "relative_path": "Kathleen Battle, Wiener Philharmoniker, Herbert von Karajan - Voices of Spring, Op.410 (Frühlingsstimmen) - vocal version.jpg",
+      "kind": "file",
+      "size": 1522709,
+      "mtime_ns": 1795591023559320700,
+      "sha256": "e4adff82505725197cc4d3bc649804f5ebdb55eef476a4241a46808f4e23ee23"
+    },
+    {
+      "relative_path": "Katja Krasavice, Leony - Raindrops (Intl. Version).flac",
+      "kind": "file",
+      "size": 31576588,
+      "mtime_ns": 1795609535083413500,
+      "sha256": "b433d347dd2e0e82677858baf8cef573f3b5ceecb01f9929d0bc61745840806b"
+    },
+    {
+      "relative_path": "Katja Krasavice, Leony - Raindrops (Intl. Version).jpg",
+      "kind": "file",
+      "size": 501699,
+      "mtime_ns": 1795591023568377600,
+      "sha256": "99f6b0b9336fb4d5b5e91de86044cdd5322a6c6cbd079f9cfbcf97e1acf75899"
+    },
+    {
+      "relative_path": "Katja Krasavice, Leony - Raindrops (Intl. Version).lrc",
+      "kind": "file",
+      "size": 2049,
+      "mtime_ns": 1795591023575377400,
+      "sha256": "596a32126ae5c6c9e709612d91dec2aaa3cc7e9748ca791298fe806500482dad"
+    },
+    {
+      "relative_path": "Kesha - Rich, White, Straight Men.jpg",
+      "kind": "file",
+      "size": 258664,
+      "mtime_ns": 1795591023643703800,
+      "sha256": "9a7c83ab312658aed660accb556fd28c55d74e4749394f5837f6db80a491d4ed"
+    },
+    {
+      "relative_path": "Kesha - Rich, White, Straight Men.lrc",
+      "kind": "file",
+      "size": 2204,
+      "mtime_ns": 1795591023651704200,
+      "sha256": "b4bdd7c075e7a45bf29beaca4b271712197e72a7135b8113e61ca82639e66e6b"
+    },
+    {
+      "relative_path": "Kesha - Rich, White, Straight Men.mp3",
+      "kind": "file",
+      "size": 7999807,
+      "mtime_ns": 1795609535113993900,
+      "sha256": "41a3ef560699c19f8f286f79e469063ee09aa4a289770f6c1bbf2a2aed060477"
+    },
+    {
+      "relative_path": "Kim Taylor - I Am You.flac",
+      "kind": "file",
+      "size": 33419209,
+      "mtime_ns": 1795609535173922700,
+      "sha256": "188ddf33f761f56bcbe1de8385385e157c5fa20ed4ece2f21808e7f32d881c3e"
+    },
+    {
+      "relative_path": "Kim Taylor - I Am You.jpg",
+      "kind": "file",
+      "size": 408684,
+      "mtime_ns": 1795591023677708500,
+      "sha256": "082d78043d189071d15f9079c266c6bed6c058656e5e5f7aafdc753820fec2f5"
+    },
+    {
+      "relative_path": "Kim Taylor - I Am You.lrc",
+      "kind": "file",
+      "size": 1689,
+      "mtime_ns": 1795591023683735500,
+      "sha256": "72585f6d50a3df43fce8f50d40ab755e58464491c27471c8e3f17e6810e1c74a"
+    },
+    {
+      "relative_path": "Kira - Chasing your shadow.flac",
+      "kind": "file",
+      "size": 60852904,
+      "mtime_ns": 1795609535218152900,
+      "sha256": "d462f4a8a91a8ce6af4c2a5f8adc23d01de952288fbf25daf81f3e028b135d52"
+    },
+    {
+      "relative_path": "Kira - Chasing your shadow.jpg",
+      "kind": "file",
+      "size": 25384,
+      "mtime_ns": 1795591023752661300,
+      "sha256": "610366c46e59e4a17b72b8bca807717e70ec6885fed17c2b7c518a9fe58426ce"
+    },
+    {
+      "relative_path": "Kira - D Minor Kiss.flac",
+      "kind": "file",
+      "size": 40243468,
+      "mtime_ns": 1795609535296155100,
+      "sha256": "d1397e6b5987de36e8c34e48bb90c181dbfc8c1a83f4924806f947bfd7a70aa7"
+    },
+    {
+      "relative_path": "Kira - D Minor Kiss.jpg",
+      "kind": "file",
+      "size": 20249,
+      "mtime_ns": 1795591023760661300,
+      "sha256": "89b6a416c787c79c5e73a329d812170d0cc26f2cbd4495a99fb2a520a705f289"
+    },
+    {
+      "relative_path": "Lady Gaga - Bad Romance (Radio Edit).jpg",
+      "kind": "file",
+      "size": 17707,
+      "mtime_ns": 1795591023767665900,
+      "sha256": "3c7843df2c373be1d0aa8de287539694c0ce8aa22f8815d87968d58bf3b23fe9"
+    },
+    {
+      "relative_path": "Lady Gaga - Bad Romance (Radio Edit).lrc",
+      "kind": "file",
+      "size": 3187,
+      "mtime_ns": 1795591023774665800,
+      "sha256": "0588878f632e9148e9bd111e32a96bfc3e853ecfb67362e53736311cd1cc5cbf"
+    },
+    {
+      "relative_path": "Lady Gaga - Bad Romance (Radio Edit).mp3",
+      "kind": "file",
+      "size": 10695371,
+      "mtime_ns": 1795609535342543800,
+      "sha256": "2d59172c755a4417318f4f27f3acaba9aa6039388afa83a466ddc0e2044e6b97"
+    },
+    {
+      "relative_path": "Lady Gaga, Beyoncé - Telephone.flac",
+      "kind": "file",
+      "size": 28916116,
+      "mtime_ns": 1795609535393405900,
+      "sha256": "4d904cb7eb5f22425ffd8a18cf36deafa3135d1ff9f6d9f15ca96ddad67fc2d7"
+    },
+    {
+      "relative_path": "Lady Gaga, Beyoncé - Telephone.jpg",
+      "kind": "file",
+      "size": 589254,
+      "mtime_ns": 1795591023832358700,
+      "sha256": "b0a4f12e678a2ec194c0f6efb917b068aba1c66ebe314f3217ee4bc78e8029e1"
+    },
+    {
+      "relative_path": "Lady Gaga, Beyoncé - Telephone.lrc",
+      "kind": "file",
+      "size": 4269,
+      "mtime_ns": 1795591023838413800,
+      "sha256": "403de4ce9e4b5164c3e9de228b380b82edb03363ff087c75cf827a881ea1abc0"
+    },
+    {
+      "relative_path": "Lana Del Rey - Summertime Sadness.flac",
+      "kind": "file",
+      "size": 31070082,
+      "mtime_ns": 1795609535433860700,
+      "sha256": "efc35618e4dc10f3019d7c76902af38b313f4ccee6b696ae1cd30dea6b9d7f76"
+    },
+    {
+      "relative_path": "Lana Del Rey - Summertime Sadness.jpg",
+      "kind": "file",
+      "size": 60384,
+      "mtime_ns": 1795591023924697100,
+      "sha256": "24e9010beb8e4cb6a322a02ecad74aea2862035c772b440caebaece4f23624df"
+    },
+    {
+      "relative_path": "Lana Del Rey - Summertime Sadness.lrc",
+      "kind": "file",
+      "size": 2380,
+      "mtime_ns": 1795591023931696700,
+      "sha256": "ce29d0c3b20773631c3f06a65a867b6d71e01a43f3c932de9e4ef0ba51644a67"
+    },
+    {
+      "relative_path": "Le Rouge Et Le Noir - Ding dong.flac",
+      "kind": "file",
+      "size": 23579347,
+      "mtime_ns": 1795609535481748200,
+      "sha256": "2c34c0dcea4eff7b5d78252f2d9e2b798d310f8be1d5a0a200039dca8eb544d6"
+    },
+    {
+      "relative_path": "Le Rouge Et Le Noir - Ding dong.jpg",
+      "kind": "file",
+      "size": 92939,
+      "mtime_ns": 1795591023996415600,
+      "sha256": "1bd0d62ec9dce44b9f3c9e2839d1efee6204442e8d5b59cf6b01a0d4e5c36a1f"
+    },
+    {
+      "relative_path": "Le Rouge Et Le Noir - Ding dong.lrc",
+      "kind": "file",
+      "size": 2835,
+      "mtime_ns": 1795591024048469400,
+      "sha256": "cb37ef599e05c98579113336f11a350526871216b969761af15cce54bdab6cba"
+    },
+    {
+      "relative_path": "Lenka - Trouble Is A Friend.jpg",
+      "kind": "file",
+      "size": 154583,
+      "mtime_ns": 1795591024069141400,
+      "sha256": "0860f900a1642fede8845081ced2f9e09fb3aea99411eba88ca373fec92c33cc"
+    },
+    {
+      "relative_path": "Lenka - Trouble Is A Friend.lrc",
+      "kind": "file",
+      "size": 1763,
+      "mtime_ns": 1795591024077168400,
+      "sha256": "e382f23130f50a43bc07361f6e614d19623c314d201b4bd2d58ff1a1fd6d1dfb"
+    },
+    {
+      "relative_path": "Lenka - Trouble Is A Friend.mp3",
+      "kind": "file",
+      "size": 8801591,
+      "mtime_ns": 1795609535503908900,
+      "sha256": "2a005a6a0b3e8ab32dbbf30bc500c8a800d2e677ae970bb7ff4d0b92ae520553"
+    },
+    {
+      "relative_path": "Leo Rojas - Der letzte Mohikaner.jpg",
+      "kind": "file",
+      "size": 204415,
+      "mtime_ns": 1795591024115075700,
+      "sha256": "163b1d77d46485d1c36b143d3cd6d2ddde45e0340af9a587a088c97457884378"
+    },
+    {
+      "relative_path": "Leo Rojas - Der letzte Mohikaner.lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591024118075200,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "Leo Rojas - Der letzte Mohikaner.mp3",
+      "kind": "file",
+      "size": 10165900,
+      "mtime_ns": 1795609535544114700,
+      "sha256": "30273ee816dde3c71cd2fedb18b454771d6ad232dc6d19c68f195cb08b793300"
+    },
+    {
+      "relative_path": "Libera, ROBERT PRIZEMAN - God Rest You Merry Gentlemen.flac",
+      "kind": "file",
+      "size": 20000544,
+      "mtime_ns": 1795609535589476000,
+      "sha256": "4075dad7c44283f02c179b50ebf7e5f0d89f7a19d33b6c64189e30c9a5c191b5"
+    },
+    {
+      "relative_path": "Libera, ROBERT PRIZEMAN - God Rest You Merry Gentlemen.jpg",
+      "kind": "file",
+      "size": 428366,
+      "mtime_ns": 1795591024165217800,
+      "sha256": "e8777768d7fd621b3d412fc505043099ac4374f26f475bce61c63c631f2398ae"
+    },
+    {
+      "relative_path": "Libera, ROBERT PRIZEMAN - God Rest You Merry Gentlemen.lrc",
+      "kind": "file",
+      "size": 1409,
+      "mtime_ns": 1795591024173224000,
+      "sha256": "91f016ea75a7da01bb5f8e468e67653900777b1d8edeac3f2b9ba2d8c0f3a620"
+    },
+    {
+      "relative_path": "Lindsey Stirling - Roundtable Rival.flac",
+      "kind": "file",
+      "size": 27389723,
+      "mtime_ns": 1795609535613940700,
+      "sha256": "fe342ad23deee263cd80cb2634bd6533c81a2f775b412dba6f22ef24b54791e2"
+    },
+    {
+      "relative_path": "Lindsey Stirling - Roundtable Rival.jpg",
+      "kind": "file",
+      "size": 20271,
+      "mtime_ns": 1795591024219714600,
+      "sha256": "994098ef424146f58185a923c87f813c62ab83224500bf94f999619dae8dce78"
+    },
+    {
+      "relative_path": "Linkin Park - Numb.flac",
+      "kind": "file",
+      "size": 25069827,
+      "mtime_ns": 1795609535660195200,
+      "sha256": "df947ed4c384432e587ebb150251e80f3d63147ca38cd31b1f367a144c3e81fd"
+    },
+    {
+      "relative_path": "Linkin Park - Numb.jpg",
+      "kind": "file",
+      "size": 124778,
+      "mtime_ns": 1795591024227066700,
+      "sha256": "0b9f23bd9be17e10b6ad38465affde26cd8476dc65273ece8a56baf6db3228d4"
+    },
+    {
+      "relative_path": "Linkin Park - Numb.lrc",
+      "kind": "file",
+      "size": 2041,
+      "mtime_ns": 1795591024235385200,
+      "sha256": "996b4d4364a3b711dc0c2c334a8883f887ccddd8f134af5f96802cf4e3c1a491"
+    },
+    {
+      "relative_path": "Luca Stricagnoli - Crazy Frog (Medley).flac",
+      "kind": "file",
+      "size": 13788446,
+      "mtime_ns": 1795609535673937500,
+      "sha256": "7ec1304c88fe94830f6306cd27f32de3e6fd03ede75b19c48ca470b2090ef2b1"
+    },
+    {
+      "relative_path": "Luca Stricagnoli - Crazy Frog (Medley).jpg",
+      "kind": "file",
+      "size": 515612,
+      "mtime_ns": 1795591024302490800,
+      "sha256": "12e2a2dcb7bb7fc2037183bf6923a2458daabe1e7b39d5f159308265c08c8965"
+    },
+    {
+      "relative_path": "Maksim - Exodus.jpg",
+      "kind": "file",
+      "size": 161488,
+      "mtime_ns": 1795591024312535400,
+      "sha256": "0b6c9160734aea031181b6b31319750792ed36f9f4c70b368d0de7f8848c0fec"
+    },
+    {
+      "relative_path": "Maksim - Exodus.lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591024316490600,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "Maksim - Exodus.mp3",
+      "kind": "file",
+      "size": 7774709,
+      "mtime_ns": 1795609535701846100,
+      "sha256": "41aeea6a7ce57d4f99a076b91f7a26821824e9f8a64590457d941e34804b2fc3"
+    },
+    {
+      "relative_path": "Manafest - Edge Of My Life.flac",
+      "kind": "file",
+      "size": 26782246,
+      "mtime_ns": 1795609535737637900,
+      "sha256": "45342064b757e04c69c303803e2dfa0f946db11f3f6aca127e1a980467d69199"
+    },
+    {
+      "relative_path": "Manafest - Edge Of My Life.jpg",
+      "kind": "file",
+      "size": 37603,
+      "mtime_ns": 1795591024346707200,
+      "sha256": "aaabd67f9fee7e0833054ebb94d25393f73b66bfdfb866c5c614a80f1985405f"
+    },
+    {
+      "relative_path": "Manafest - Edge Of My Life.lrc",
+      "kind": "file",
+      "size": 3503,
+      "mtime_ns": 1795591024355880100,
+      "sha256": "d222f590852b45cd1b34190786c1eebf695d63c5939b5aaa4be3639b2856b582"
+    },
+    {
+      "relative_path": "Mark Ronson, Bruno Mars - Uptown Funk.jpg",
+      "kind": "file",
+      "size": 177248,
+      "mtime_ns": 1795591024423591900,
+      "sha256": "5d30fc662f7a39cedaf53c6673c0105c4442a1e88f6df35f3674acc9481c5ed8"
+    },
+    {
+      "relative_path": "Mark Ronson, Bruno Mars - Uptown Funk.lrc",
+      "kind": "file",
+      "size": 4161,
+      "mtime_ns": 1795591024432126500,
+      "sha256": "45a4ea5bb8eb20ae6e0f895e4eeda179379e707891957762ca43d5d2948c7a39"
+    },
+    {
+      "relative_path": "Mark Ronson, Bruno Mars - Uptown Funk.mp3",
+      "kind": "file",
+      "size": 11025416,
+      "mtime_ns": 1795609535755696100,
+      "sha256": "201b0de2d445e255d461dd228586e48f361fd6bd7799cc04d95ca85853f134d6"
+    },
+    {
+      "relative_path": "Maroon 5 - Maps.flac",
+      "kind": "file",
+      "size": 24776926,
+      "mtime_ns": 1795609535802876200,
+      "sha256": "0c7b7c1a29eb00b1b95ffbeaae7d99851a7836ab8cf13921ed2dfd6cc5aded30"
+    },
+    {
+      "relative_path": "Maroon 5 - Maps.jpg",
+      "kind": "file",
+      "size": 110703,
+      "mtime_ns": 1795591024466496500,
+      "sha256": "98e4d78afffa118ba4244026257ec548e4b037d1d998729d80457b9630f3efee"
+    },
+    {
+      "relative_path": "Maroon 5 - Maps.lrc",
+      "kind": "file",
+      "size": 2974,
+      "mtime_ns": 1795591024474496800,
+      "sha256": "77dcb91a412a178c5df6aae26b1b5e7145df49032b7c86eafad2d5c18eecbb5e"
+    },
+    {
+      "relative_path": "Martin Garrix, David Guetta, Jamie Scott, Romy Dya - So Far Away.jpg",
+      "kind": "file",
+      "size": 166253,
+      "mtime_ns": 1795591024529171900,
+      "sha256": "ca5e0bbc48b9d43cfe4f01a0110f9959c96ae846fc63c68d9b2bbb7b07b5fa32"
+    },
+    {
+      "relative_path": "Martin Garrix, David Guetta, Jamie Scott, Romy Dya - So Far Away.lrc",
+      "kind": "file",
+      "size": 2253,
+      "mtime_ns": 1795591024536386000,
+      "sha256": "020b74a1efdf733b765887a3601fcc6be054c70f62e7be3b7185f7e17e856428"
+    },
+    {
+      "relative_path": "Martin Garrix, David Guetta, Jamie Scott, Romy Dya - So Far Away.mp3",
+      "kind": "file",
+      "size": 7527814,
+      "mtime_ns": 1795609535827056700,
+      "sha256": "792b8f2232c788109ebcb94404e49b53bdb36b74a6b803ad7a09dad96a8a22ac"
+    },
+    {
+      "relative_path": "Michael Jackson - Billie Jean.flac",
+      "kind": "file",
+      "size": 36448297,
+      "mtime_ns": 1795609535917290900,
+      "sha256": "2e6eb2ef9a3de290ecad81fe720d00785c64a525cb750783a2e81514321ec5d5"
+    },
+    {
+      "relative_path": "Michael Jackson - Billie Jean.jpg",
+      "kind": "file",
+      "size": 200505,
+      "mtime_ns": 1795591024606691400,
+      "sha256": "94c8f8291ff9244451c392054a539d9a986b4f1a9d0f3e35b882d7146cc3e3bf"
+    },
+    {
+      "relative_path": "Michael Jackson - Billie Jean.lrc",
+      "kind": "file",
+      "size": 3410,
+      "mtime_ns": 1795591024612920200,
+      "sha256": "4a43302994136e4ee12fd2fb1968602f6b7a8b9ac6f967f48fb9347ca1a3c9bf"
+    },
+    {
+      "relative_path": "Modern Talking - Brother Louie.jpg",
+      "kind": "file",
+      "size": 134697,
+      "mtime_ns": 1795591024674276300,
+      "sha256": "95a14cf1e5be76ad0d8f9e4aeca0bc03bc92cf1dc8f513bdc379699beeb0f62e"
+    },
+    {
+      "relative_path": "Modern Talking - Brother Louie.lrc",
+      "kind": "file",
+      "size": 2255,
+      "mtime_ns": 1795591024680780600,
+      "sha256": "79c3899e421ad2f518eb18030072e0fcbd236541fd1c223dfc3d88faf6fff8c9"
+    },
+    {
+      "relative_path": "Modern Talking - Brother Louie.mp3",
+      "kind": "file",
+      "size": 8889256,
+      "mtime_ns": 1795609535949880700,
+      "sha256": "d2840e1351040ec585daeb401f19ab765b64fbe19928cd682474af07fa3436cf"
+    },
+    {
+      "relative_path": "Monogem - Wild.flac",
+      "kind": "file",
+      "size": 23421622,
+      "mtime_ns": 1795609535994013200,
+      "sha256": "cafe1a0e009427391d614f5182cba98917476da7c7aa92fe14168900e10150b1"
+    },
+    {
+      "relative_path": "Monogem - Wild.jpg",
+      "kind": "file",
+      "size": 79054,
+      "mtime_ns": 1795591024717309700,
+      "sha256": "bdae62e97005824d4b656876f375a6bfa08b083785d99e76ba9d2788380fc17f"
+    },
+    {
+      "relative_path": "Monogem - Wild.lrc",
+      "kind": "file",
+      "size": 13618,
+      "mtime_ns": 1795591024724301700,
+      "sha256": "2ecbeb31f6079ab0efb179d7c950a9dbdea3ad08e16e839d87e48d41b87035a0"
+    },
+    {
+      "relative_path": "Nanne - Håll om mig.flac",
+      "kind": "file",
+      "size": 23163906,
+      "mtime_ns": 1795609536031964200,
+      "sha256": "cdd1ec9c59f593e86c337c74179746de0ebbfacc6ace0da2a890f881e647740e"
+    },
+    {
+      "relative_path": "Nanne - Håll om mig.jpg",
+      "kind": "file",
+      "size": 114854,
+      "mtime_ns": 1795591024730301300,
+      "sha256": "3c799c39cf4a3968c9ef4ba49570a3f46f2a71547d216bdbefc86f26820fe382"
+    },
+    {
+      "relative_path": "Nanne - Håll om mig.lrc",
+      "kind": "file",
+      "size": 2001,
+      "mtime_ns": 1795591024736310100,
+      "sha256": "7f6ace8449d6ae45494e2a2f4b62b7fd484a563f57803313810a10ec82543f95"
+    },
+    {
+      "relative_path": "Natalia Lafourcade - Nunca Es Suficiente.jpg",
+      "kind": "file",
+      "size": 95256,
+      "mtime_ns": 1795591024792814100,
+      "sha256": "689f04b981fff3f049f7d86c83ac6ecd619cee6311cd55da951eb93e5633d60c"
+    },
+    {
+      "relative_path": "Natalia Lafourcade - Nunca Es Suficiente.lrc",
+      "kind": "file",
+      "size": 1887,
+      "mtime_ns": 1795591024800818000,
+      "sha256": "5fe8ddd6292a4b36af14f96b4c6e46f420f6c47da5543a79cab52a3e0fbb8315"
+    },
+    {
+      "relative_path": "Natalia Lafourcade - Nunca Es Suficiente.mp3",
+      "kind": "file",
+      "size": 9599065,
+      "mtime_ns": 1795609536054346400,
+      "sha256": "2fb34225ec522451e312dcbf300d1815428d5424561aa38eb999896dfde5bce4"
+    },
+    {
+      "relative_path": "Natasha St-Pier - Un Ange Frappe à Ma Porte.jpg",
+      "kind": "file",
+      "size": 232908,
+      "mtime_ns": 1795591024863212700,
+      "sha256": "f099c6bf48da300dce147586a80004d6e7d0710f5583b17bb547afcde8f031a4"
+    },
+    {
+      "relative_path": "Natasha St-Pier - Un Ange Frappe à Ma Porte.lrc",
+      "kind": "file",
+      "size": 1840,
+      "mtime_ns": 1795591024873218500,
+      "sha256": "08f8d303e053bd61b935c3780a75f732dd7adee11df51d0714adf82ebe4a583f"
+    },
+    {
+      "relative_path": "Natasha St-Pier - Un Ange Frappe à Ma Porte.mp3",
+      "kind": "file",
+      "size": 10173866,
+      "mtime_ns": 1795609536091702200,
+      "sha256": "317060ac26e571c923518a5cebbab20318074edc044c99d10f14337c28699ea0"
+    },
+    {
+      "relative_path": "Nathan Evans - Wellerman.flac",
+      "kind": "file",
+      "size": 16827836,
+      "mtime_ns": 1795609536135937600,
+      "sha256": "0d2f84e6f7abb541bd24d814aaff3d8c384dc00f20a194ef20f8afbac2246433"
+    },
+    {
+      "relative_path": "Nathan Evans - Wellerman.jpg",
+      "kind": "file",
+      "size": 36284,
+      "mtime_ns": 1795591024917077300,
+      "sha256": "c04b313bd5f7fd09b8cccf65a81ec34af7270d6ed3cfda3a091366c3de96cc07"
+    },
+    {
+      "relative_path": "Nathan Evans - Wellerman.lrc",
+      "kind": "file",
+      "size": 2684,
+      "mtime_ns": 1795591024923077200,
+      "sha256": "a64beb1076a8c6a9c2c0e5cbbd875f7c99facb244e3cb0fbe19c70cb1bd8f786"
+    },
+    {
+      "relative_path": "Of Monsters And Men - Dirty Paws.flac",
+      "kind": "file",
+      "size": 31395296,
+      "mtime_ns": 1795609536197157700,
+      "sha256": "cde70d7f883489334e62391b4617c7842722b4eb534e03f6dddb987337ee17c4"
+    },
+    {
+      "relative_path": "Of Monsters And Men - Dirty Paws.jpg",
+      "kind": "file",
+      "size": 85902,
+      "mtime_ns": 1795591024977064700,
+      "sha256": "ec6485de4b363ce507a97a2a822a9960736f226160c429b12c82878bd71d48db"
+    },
+    {
+      "relative_path": "Of Monsters And Men - Dirty Paws.lrc",
+      "kind": "file",
+      "size": 1401,
+      "mtime_ns": 1795591024983361800,
+      "sha256": "5006841f29b474e20018cff3881a3564dfe5ff071e858b248461e1c157198297"
+    },
+    {
+      "relative_path": "Organ, ONEIL, Favia - CRYSTAL.flac",
+      "kind": "file",
+      "size": 14150722,
+      "mtime_ns": 1795609536230155000,
+      "sha256": "c29ceda87fcfaee11837f846672bad7cece16a59728fd6511e58a2285250dc12"
+    },
+    {
+      "relative_path": "Organ, ONEIL, Favia - CRYSTAL.jpg",
+      "kind": "file",
+      "size": 386404,
+      "mtime_ns": 1795591025048875500,
+      "sha256": "a469a8609023133e5c465ca4aa34820ea444ab13ac07754902e5bb5904d81822"
+    },
+    {
+      "relative_path": "Organ, ONEIL, Favia - CRYSTAL.lrc",
+      "kind": "file",
+      "size": 1539,
+      "mtime_ns": 1795591025055875200,
+      "sha256": "f10f327a5b94e933c7a8137364f3b74f7c8eb0edae37cdd1e417b55ea88364c6"
+    },
+    {
+      "relative_path": "Paris Paloma - labour.flac",
+      "kind": "file",
+      "size": 46950657,
+      "mtime_ns": 1795609536296614900,
+      "sha256": "1394b3efb743efce5b1890f792bde4d091dad3a3449bf7f130f1317345d6d531"
+    },
+    {
+      "relative_path": "Paris Paloma - labour.jpg",
+      "kind": "file",
+      "size": 1018956,
+      "mtime_ns": 1795591025098405400,
+      "sha256": "521cfd61fdc725c8dbb8587befe146e0aa295f06f047b78b1898a6edbca6c6b0"
+    },
+    {
+      "relative_path": "Paris Paloma - labour.lrc",
+      "kind": "file",
+      "size": 3636,
+      "mtime_ns": 1795591025104409300,
+      "sha256": "f71c87466cda8f988cf58b344e7565a18332e8695b36d176101b6c6484c18592"
+    },
+    {
+      "relative_path": "Patrick Bruel - Comme de bien entendu.flac",
+      "kind": "file",
+      "size": 50772581,
+      "mtime_ns": 1795609536355956600,
+      "sha256": "2125381eff2367d05ea1bd4daf3a37c90f5e15b17f4b08747d8d34d6f847f570"
+    },
+    {
+      "relative_path": "Patrick Bruel - Comme de bien entendu.jpg",
+      "kind": "file",
+      "size": 236909,
+      "mtime_ns": 1795591025187722500,
+      "sha256": "53d65f37e2d5fbb457a2bee93428894c107bb06c6deb3470230c35189104fc65"
+    },
+    {
+      "relative_path": "Patrick Bruel - Comme de bien entendu.lrc",
+      "kind": "file",
+      "size": 2238,
+      "mtime_ns": 1795591025193730400,
+      "sha256": "31e4870b06833cd7b7daa734b17243f5c893f38b37f92b58504f4ddb67ccc4b8"
+    },
+    {
+      "relative_path": "Pixie Paris - Es rappelt im Karton.flac",
+      "kind": "file",
+      "size": 26983899,
+      "mtime_ns": 1795609536423976900,
+      "sha256": "a71d141859556d15d6804c2c48cbb3e901b2a808e7cec76d2416ae8cab3ae63b"
+    },
+    {
+      "relative_path": "Pixie Paris - Es rappelt im Karton.jpg",
+      "kind": "file",
+      "size": 257348,
+      "mtime_ns": 1795591025248147500,
+      "sha256": "1c396e12a42bacc56636a0328bcf826477c0b34df1e18bcbe50664a1f3e8deab"
+    },
+    {
+      "relative_path": "Pixie Paris - Es rappelt im Karton.lrc",
+      "kind": "file",
+      "size": 2779,
+      "mtime_ns": 1795591025255142200,
+      "sha256": "7db24ab289b51ed717e0d84b89e12f26a872286c9c451fd8da03420a95d4f548"
+    },
+    {
+      "relative_path": "REYKO - Lose Myself.flac",
+      "kind": "file",
+      "size": 37743037,
+      "mtime_ns": 1795609536504514300,
+      "sha256": "c0865a33077d0761e6823bc0531e2fa4eb95ca98980be9aefd804db0109b6aa9"
+    },
+    {
+      "relative_path": "REYKO - Lose Myself.jpg",
+      "kind": "file",
+      "size": 401265,
+      "mtime_ns": 1795591025361861600,
+      "sha256": "64e176d2c47b5a3cb7c766f16a915d59932fc9a5a9108a12e61d661a4d3da84c"
+    },
+    {
+      "relative_path": "REYKO - Lose Myself.lrc",
+      "kind": "file",
+      "size": 1975,
+      "mtime_ns": 1795591025369865400,
+      "sha256": "c84a08d1ce2c143a4309f1a71e262993092e4e9327bea4e99de06908e1e32dab"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Fall of the Magister.flac",
+      "kind": "file",
+      "size": 22169986,
+      "mtime_ns": 1795609536546543000,
+      "sha256": "ca4dc7c8e6e5de174a02f3c4e6ae046e84c90608f2d29942c04dee725966b35e"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Fall of the Magister.jpg",
+      "kind": "file",
+      "size": 859397,
+      "mtime_ns": 1795591025430738100,
+      "sha256": "296738b4b6f542aae6cb8d04ce9e163127fe355e5e788f2a8a3a829d3c0f9dac"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Fall of the Magister.lrc",
+      "kind": "file",
+      "size": 1961,
+      "mtime_ns": 1795591025437600600,
+      "sha256": "cc2c34c798011429b8e2f7b44c5ff12641f9dcca3c240d9c522a7a1438cef75d"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Sera.jpg",
+      "kind": "file",
+      "size": 185925,
+      "mtime_ns": 1795591025478697100,
+      "sha256": "01661d4b89809f58a2070f6865e31e4c9f06c6c18d13a30421c5073c30911f2f"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Sera.lrc",
+      "kind": "file",
+      "size": 1653,
+      "mtime_ns": 1795591025487244800,
+      "sha256": "6f03e75b2a8bc863840d2a75b14ddcd00870765e9e04e74e47ee78aa62308474"
+    },
+    {
+      "relative_path": "Raney Shockne, Elizaveta, Nick Stoubis - Sera.mp3",
+      "kind": "file",
+      "size": 4408595,
+      "mtime_ns": 1795609536569044600,
+      "sha256": "5dba8c4852ebf47ec93507e896dd6666ee353ce6e86686bb9e26b1acd3a94260"
+    },
+    {
+      "relative_path": "Raoul Jobin, Martha Angelici, Michel Dens, Solange Michel, Paris Opera-Comique Chorus, Paris Opera-Comique Orchestra, André Cluytens - Carmen-Act I- L'amour est un oiseau rebelle.flac",
+      "kind": "file",
+      "size": 13511184,
+      "mtime_ns": 1795609536594425500,
+      "sha256": "dd41a8884043755b02bd3a6033c08ad53d1f4b7701d07ec641030d46681f7850"
+    },
+    {
+      "relative_path": "Raoul Jobin, Martha Angelici, Michel Dens, Solange Michel, Paris Opera-Comique Chorus, Paris Opera-Comique Orchestra, André Cluytens - Carmen-Act I- L'amour est un oiseau rebelle.jpg",
+      "kind": "file",
+      "size": 200458,
+      "mtime_ns": 1795591025508847000,
+      "sha256": "9d349f109b890cd8a356bed83bcb02aee5cac63f29bda15ee0bfb6ba1fa29e54"
+    },
+    {
+      "relative_path": "Renaud Capuçon, Johann Sebastian Bach - Partita No. 3 for Solo Violin in E Major, BWV 1006-I. Preludio.flac",
+      "kind": "file",
+      "size": 71653951,
+      "mtime_ns": 1795609536706004300,
+      "sha256": "ab72dcc75bc970d3abb1332ce79b666b7cbfe964472fe50e9c5727c87c0a990c"
+    },
+    {
+      "relative_path": "Renaud Capuçon, Johann Sebastian Bach - Partita No. 3 for Solo Violin in E Major, BWV 1006-I. Preludio.jpg",
+      "kind": "file",
+      "size": 106134,
+      "mtime_ns": 1795591025517063100,
+      "sha256": "f37046cb3d89926518143fb383431fd40fb75d90ca2ded2e3e2230b3d5e08642"
+    },
+    {
+      "relative_path": "Richz - Fever Pitch.flac",
+      "kind": "file",
+      "size": 29892079,
+      "mtime_ns": 1795609536733942200,
+      "sha256": "8ca7ca804af10eeaea8cfc799ff84a9c2971df4e7f7ef401f0b8f056001402c6"
+    },
+    {
+      "relative_path": "Richz - Fever Pitch.jpg",
+      "kind": "file",
+      "size": 352882,
+      "mtime_ns": 1795591025523268700,
+      "sha256": "cbafc3d8252cf2b88cd2783eb9ef61f50b0ac924f858745a09ef924e78f10c82"
+    },
+    {
+      "relative_path": "Ricky Martin - The Cup Of Life.jpg",
+      "kind": "file",
+      "size": 601404,
+      "mtime_ns": 1795591025531912200,
+      "sha256": "9a0867bdac2d36d6405e137b58d3657a2237f8f00960c1ffcd45e748b0cc1ac0"
+    },
+    {
+      "relative_path": "Ricky Martin - The Cup Of Life.lrc",
+      "kind": "file",
+      "size": 2991,
+      "mtime_ns": 1795591025539615200,
+      "sha256": "9feea158c34f88a8821833327a823e304be3a14c2a704c540ba238d79a380e32"
+    },
+    {
+      "relative_path": "Ricky Martin - The Cup Of Life.mp3",
+      "kind": "file",
+      "size": 11505242,
+      "mtime_ns": 1795609536767644600,
+      "sha256": "7430c1ba3fccf88b1b694fdc3bf9e97c653658c9fa631ba1cd6e2861466f5e13"
+    },
+    {
+      "relative_path": "Rihanna - Diamonds.flac",
+      "kind": "file",
+      "size": 28694117,
+      "mtime_ns": 1795609536803957200,
+      "sha256": "21b2b9cb0bb411ab4d98027ce926d6ced677ef3851e32a609a0154427f219b51"
+    },
+    {
+      "relative_path": "Rihanna - Diamonds.jpg",
+      "kind": "file",
+      "size": 447102,
+      "mtime_ns": 1795591025577934700,
+      "sha256": "e92030c5ada5867cbda7ca5743ab57c97f5ea1c208480f2aa28dd167d8108c2c"
+    },
+    {
+      "relative_path": "Rihanna - Diamonds.lrc",
+      "kind": "file",
+      "size": 2670,
+      "mtime_ns": 1795591025584015700,
+      "sha256": "1b74a386653d2ca6d5096c5937935bf7212237220415862a5bfcc08d5b99b88f"
+    },
+    {
+      "relative_path": "SEKAI NO OWARI - silent.flac",
+      "kind": "file",
+      "size": 40221534,
+      "mtime_ns": 1795609536856974000,
+      "sha256": "0c3de31a2ad40a9b55e06457f8abb16f511e249c165d7506c118165d884d6f9b"
+    },
+    {
+      "relative_path": "SEKAI NO OWARI - silent.jpg",
+      "kind": "file",
+      "size": 46877,
+      "mtime_ns": 1795591025626345200,
+      "sha256": "b9278f52b4697a6018b9b47a53838f95adac1bb5920b547780f0693ab47bcf65"
+    },
+    {
+      "relative_path": "SEKAI NO OWARI - silent.lrc",
+      "kind": "file",
+      "size": 2450,
+      "mtime_ns": 1795591025632400900,
+      "sha256": "e2aeaf88826953a1aa5c92fdc83ecee5570633d5f64697a7ab9f75a5d8597f38"
+    },
+    {
+      "relative_path": "Santiano - Santiano.flac",
+      "kind": "file",
+      "size": 23256292,
+      "mtime_ns": 1795609536908542400,
+      "sha256": "e71fe6e8e6fb858e586fdcb011079f062114800ddd271a938f771ef93837fb65"
+    },
+    {
+      "relative_path": "Santiano - Santiano.jpg",
+      "kind": "file",
+      "size": 102956,
+      "mtime_ns": 1795591025689125500,
+      "sha256": "b8acf57e75eea928ce5d7fbae04dbff6af18197b20a9cbca3bebfc282a8c3317"
+    },
+    {
+      "relative_path": "Santiano - Santiano.lrc",
+      "kind": "file",
+      "size": 1784,
+      "mtime_ns": 1795591025695902800,
+      "sha256": "18d9842c9f05f4148a46b0a01d374f10c4bb736cc344ea7c8c0644474b8ac6eb"
+    },
+    {
+      "relative_path": "Sarah Connor, Natural - Just One Last Dance.jpg",
+      "kind": "file",
+      "size": 76240,
+      "mtime_ns": 1795591025747508800,
+      "sha256": "5afce9c7bda4162970ac3fbb13103c8d02322061bdea2b0abc0c121054dc5c06"
+    },
+    {
+      "relative_path": "Sarah Connor, Natural - Just One Last Dance.lrc",
+      "kind": "file",
+      "size": 2482,
+      "mtime_ns": 1795591025753261500,
+      "sha256": "268d0a6e8871d44016713a8d0c4d071ed9a8d1ecedbcc9837544617bb9b379b4"
+    },
+    {
+      "relative_path": "Sarah Connor, Natural - Just One Last Dance.mp3",
+      "kind": "file",
+      "size": 10857243,
+      "mtime_ns": 1795609536944104800,
+      "sha256": "94a638fe3fed392264d7bd3887c231c7b4b06416c5cdd9e71e320eccc9c8369a"
+    },
+    {
+      "relative_path": "Sarah McLachlan - Angel.flac",
+      "kind": "file",
+      "size": 23275122,
+      "mtime_ns": 1795609537008717900,
+      "sha256": "e7a6d365009ec2667bfd7d0ea85df2ee7e31c60aa1dc23daf82dc3b5d8347e80"
+    },
+    {
+      "relative_path": "Sarah McLachlan - Angel.jpg",
+      "kind": "file",
+      "size": 402058,
+      "mtime_ns": 1795591025792811000,
+      "sha256": "87a2be89dde3ec621a4289053ac7ed386ad55b16aea6543aa0f02d12e796fd3f"
+    },
+    {
+      "relative_path": "Sarah McLachlan - Angel.lrc",
+      "kind": "file",
+      "size": 1720,
+      "mtime_ns": 1795591025798810600,
+      "sha256": "3bf769672d31cee1de63f5bf51bb9239d3ecb8df049387839b14ec6e5765dad7"
+    },
+    {
+      "relative_path": "Settle一虾子 - world chinglish（funny model）.flac",
+      "kind": "file",
+      "size": 14165114,
+      "mtime_ns": 1795609537030299800,
+      "sha256": "b61772a9238ababc54e04f4d62736d7854161020340f89b3ede671539f23104f"
+    },
+    {
+      "relative_path": "Settle一虾子 - world chinglish（funny model）.jpg",
+      "kind": "file",
+      "size": 28724,
+      "mtime_ns": 1795591025871964100,
+      "sha256": "0dc9d1dfd7b977f0b2e78c7277a73fa7a2f23872bfaf6a34ae6eb39b18a16d5c"
+    },
+    {
+      "relative_path": "Sheet Music Boss - Rush E (Impossible Version).flac",
+      "kind": "file",
+      "size": 13302357,
+      "mtime_ns": 1795609537053459700,
+      "sha256": "79b833859999228880220a9f0e23baea60c39f2ec5c067ff4c6ad659b264e694"
+    },
+    {
+      "relative_path": "Sheet Music Boss - Rush E (Impossible Version).jpg",
+      "kind": "file",
+      "size": 136557,
+      "mtime_ns": 1795591025885464500,
+      "sha256": "0cd9e70be8444ba15f162cfed42700dbe765b3b69b965618251da3d1d9091852"
+    },
+    {
+      "relative_path": "Sheet Music Boss - Rush E (Impossible Version).lrc",
+      "kind": "file",
+      "size": 33,
+      "mtime_ns": 1795591025886975200,
+      "sha256": "edca7d89dfd747dcddd2c6835e97a49f76bc537332786981fc1a091e1cab5a52"
+    },
+    {
+      "relative_path": "Sia - Cheap Thrills.jpg",
+      "kind": "file",
+      "size": 155889,
+      "mtime_ns": 1795591025937735900,
+      "sha256": "cd9395f0ab86d3cb088363dc0007515981957ea6bcb4cd8212dbb185eea5218c"
+    },
+    {
+      "relative_path": "Sia - Cheap Thrills.lrc",
+      "kind": "file",
+      "size": 2362,
+      "mtime_ns": 1795591025943969400,
+      "sha256": "bf35d5a1be9ae77afee91b26c12d313868794f885979eeb74e576b914a9837f4"
+    },
+    {
+      "relative_path": "Sia - Cheap Thrills.mp3",
+      "kind": "file",
+      "size": 8639737,
+      "mtime_ns": 1795609537076546000,
+      "sha256": "e2cd9e37b9d1adb10e13ae012159a08526167c1e36875b55215f7318b9552628"
+    },
+    {
+      "relative_path": "Stick Figure - World on Fire (feat. Slightly Stoopid).flac",
+      "kind": "file",
+      "size": 27096409,
+      "mtime_ns": 1795609537114962400,
+      "sha256": "fc466d33f9dd177432e10039aac05f88c1eee0eb5248bc91cdc5164507920cb5"
+    },
+    {
+      "relative_path": "Stick Figure - World on Fire (feat. Slightly Stoopid).jpg",
+      "kind": "file",
+      "size": 247175,
+      "mtime_ns": 1795591025977639400,
+      "sha256": "f39e19744cf013b69b812cd800dd6f6e64457666aebc38814e44f05baf038fb6"
+    },
+    {
+      "relative_path": "Stick Figure - World on Fire (feat. Slightly Stoopid).lrc",
+      "kind": "file",
+      "size": 2242,
+      "mtime_ns": 1795591026024176500,
+      "sha256": "a57f50477a952177fdf363de3a579ed65ad8dc096f82ddbd8c9d40e1a7057917"
+    },
+    {
+      "relative_path": "Syn Cole, Nevve - Sway.flac",
+      "kind": "file",
+      "size": 26254351,
+      "mtime_ns": 1795609537164337600,
+      "sha256": "10cb3b6453e1cbf8d0ceba481c2f357164ffb94f6a089629441bc162ce95d727"
+    },
+    {
+      "relative_path": "Syn Cole, Nevve - Sway.jpg",
+      "kind": "file",
+      "size": 229800,
+      "mtime_ns": 1795591026037967500,
+      "sha256": "7b0d092ddae353417f8fb875eae0c903f65525b1f61555b49c8c92ed06515beb"
+    },
+    {
+      "relative_path": "Syn Cole, Nevve - Sway.lrc",
+      "kind": "file",
+      "size": 1259,
+      "mtime_ns": 1795591026042972800,
+      "sha256": "7ea56842f5181cc308114304e99fe9e5c41bb715eedc22afb6510d9c9a1c5c22"
+    },
+    {
+      "relative_path": "T-Pain, Ne-Yo - Turn All The Lights On.jpg",
+      "kind": "file",
+      "size": 107342,
+      "mtime_ns": 1795591026095542000,
+      "sha256": "214198bf54bea3b88a87aa72b4a84577ed6a9ab30ca8a7870644df1486a5a42d"
+    },
+    {
+      "relative_path": "T-Pain, Ne-Yo - Turn All The Lights On.lrc",
+      "kind": "file",
+      "size": 3699,
+      "mtime_ns": 1795591026101274000,
+      "sha256": "7d9ca7e131668b2a0bc2e9e778e05a4edcb8349cf523d1153ef200539ddc434b"
+    },
+    {
+      "relative_path": "T-Pain, Ne-Yo - Turn All The Lights On.mp3",
+      "kind": "file",
+      "size": 8788343,
+      "mtime_ns": 1795609537191585800,
+      "sha256": "8c0595a0ebee925dd17b555ad17834083aac38aafc2836381905cd099846da9a"
+    },
+    {
+      "relative_path": "Taylor Swift - Look What You Made Me Do.flac",
+      "kind": "file",
+      "size": 25625820,
+      "mtime_ns": 1795609537261625200,
+      "sha256": "fa30a7a97bc4635f7a565d35342548afdef61a90c1ec1094b03189aef2462507"
+    },
+    {
+      "relative_path": "Taylor Swift - Look What You Made Me Do.jpg",
+      "kind": "file",
+      "size": 25399,
+      "mtime_ns": 1795591026129286300,
+      "sha256": "b0cb981f90a0a1f6265a2c0e40317f6b33a46ce1813c91b88e6f5c6d5e768734"
+    },
+    {
+      "relative_path": "Taylor Swift - Look What You Made Me Do.lrc",
+      "kind": "file",
+      "size": 3366,
+      "mtime_ns": 1795591026134286200,
+      "sha256": "15a63564f52edaf51605a765b8bc6ede962d8a003620b1490577a21ea7d5c504"
+    },
+    {
+      "relative_path": "The Bosshoss, Mimi & Josy - Little Help.flac",
+      "kind": "file",
+      "size": 29943748,
+      "mtime_ns": 1795609537297578500,
+      "sha256": "a7c4639e6b06d02ef9ce673328a9388c3b80b698827f0050633bfdaa39d1f2a1"
+    },
+    {
+      "relative_path": "The Bosshoss, Mimi & Josy - Little Help.jpg",
+      "kind": "file",
+      "size": 98615,
+      "mtime_ns": 1795591026187882800,
+      "sha256": "1bcfc2496e690b9b40c8d796916615acc19429a23ca49c9a9de6b08068e07df2"
+    },
+    {
+      "relative_path": "The Bosshoss, Mimi & Josy - Little Help.lrc",
+      "kind": "file",
+      "size": 3118,
+      "mtime_ns": 1795591026193457800,
+      "sha256": "13d47dc1b61610e96ac9a71e95f96cc22151391c4a9787ebeb90c9632ffb4a28"
+    },
+    {
+      "relative_path": "Thimlife, Bibiane Z - Home (Blaze U Remix).flac",
+      "kind": "file",
+      "size": 16402125,
+      "mtime_ns": 1795609537323959000,
+      "sha256": "f84c85f6c6a13988b8b59ba9510ad9388024765babccd67e7ded8e7fdd1bea20"
+    },
+    {
+      "relative_path": "Thimlife, Bibiane Z - Home (Blaze U Remix).jpg",
+      "kind": "file",
+      "size": 67093,
+      "mtime_ns": 1795591026249075900,
+      "sha256": "c717c9977ee0918ebf72aae79a5f72b1b281937d9d1d3074575a1be98c768666"
+    },
+    {
+      "relative_path": "Thimlife, Bibiane Z - Home (Blaze U Remix).lrc",
+      "kind": "file",
+      "size": 7622,
+      "mtime_ns": 1795591026255078600,
+      "sha256": "e7e9b53d59221e34229c2435f20de54c4c7889970d44b5f539051b5597d03be2"
+    },
+    {
+      "relative_path": "Two Steps From Hell - Victory.flac",
+      "kind": "file",
+      "size": 38827185,
+      "mtime_ns": 1795609537373868500,
+      "sha256": "e951a5658e29d51f14c2cbe7b04f4ef6a6bb1e673a636509bb3235c334cefcec"
+    },
+    {
+      "relative_path": "Two Steps From Hell - Victory.jpg",
+      "kind": "file",
+      "size": 152864,
+      "mtime_ns": 1795591026260075900,
+      "sha256": "e656c99780a6083ad200fe343c8ef946cd89f665bcc546c21728853814f6a735"
+    },
+    {
+      "relative_path": "Two Steps From Hell - Victory.lrc",
+      "kind": "file",
+      "size": 65,
+      "mtime_ns": 1795591026268093700,
+      "sha256": "197c05d0876cbdb6948f2a94ac406956c048b9a2ab3b847320f56c90a5680168"
+    },
+    {
+      "relative_path": "Tăng Duy Tân, Drum7 - Cắt Đôi Nỗi Sầu.flac",
+      "kind": "file",
+      "size": 17809228,
+      "mtime_ns": 1795609537406477300,
+      "sha256": "be2708753279d1e5a227e0793d43e009129baae34beb79ff7fda0d6cf1d49c01"
+    },
+    {
+      "relative_path": "Tăng Duy Tân, Drum7 - Cắt Đôi Nỗi Sầu.jpg",
+      "kind": "file",
+      "size": 708004,
+      "mtime_ns": 1795591026334093100,
+      "sha256": "48c9765ca2d508845c3a73bc464928629949a5831149a1f62f000f7b2a76c3a5"
+    },
+    {
+      "relative_path": "Tăng Duy Tân, Drum7 - Cắt Đôi Nỗi Sầu.lrc",
+      "kind": "file",
+      "size": 1931,
+      "mtime_ns": 1795591026342092100,
+      "sha256": "ce6bed032b59153a2516c22a8ad9ec68707ca87f3ae0f8419d7c381ad59380fe"
+    },
+    {
+      "relative_path": "VIOMEAT - 白鸟过河滩.flac",
+      "kind": "file",
+      "size": 44312781,
+      "mtime_ns": 1795609537475022400,
+      "sha256": "da6c8416eeed08348cd6d590ecf282ae3d6c57f60b7c03fa259f291da48d5971"
+    },
+    {
+      "relative_path": "VIOMEAT - 白鸟过河滩.jpg",
+      "kind": "file",
+      "size": 21608,
+      "mtime_ns": 1795591026423110000,
+      "sha256": "95ed4929d5426bcca490413c8d86fc8737c22ebf156a6ba9da82862ff1d563f2"
+    },
+    {
+      "relative_path": "Vangelis - Conquest of Paradise.flac",
+      "kind": "file",
+      "size": 29410549,
+      "mtime_ns": 1795609537553654600,
+      "sha256": "ee1bc41d68b2a77803351b6a209d2ccc0f41b771c57a8ada41585d98fe8374fc"
+    },
+    {
+      "relative_path": "Vangelis - Conquest of Paradise.jpg",
+      "kind": "file",
+      "size": 761647,
+      "mtime_ns": 1795591026432682800,
+      "sha256": "ce8114d36219ec419a6889254a81da387d01737a3b23b9ab4bcdbe2bb6d02a06"
+    },
+    {
+      "relative_path": "Vangelis - Conquest of Paradise.lrc",
+      "kind": "file",
+      "size": 477,
+      "mtime_ns": 1795591026439331300,
+      "sha256": "a7f73887070d58278260a0cd7d7fcc38262dfbdcf7ced480d9ddb0ff41e34f19"
+    },
+    {
+      "relative_path": "Versengold - In einem Meer Aus Wein.jpg",
+      "kind": "file",
+      "size": 896032,
+      "mtime_ns": 1795591026512716900,
+      "sha256": "e4cf2e847ed270f6424d136b8afc6c94b280ebebe23afa36f508c558d1e005ad"
+    },
+    {
+      "relative_path": "Versengold - In einem Meer Aus Wein.lrc",
+      "kind": "file",
+      "size": 2440,
+      "mtime_ns": 1795591026522150400,
+      "sha256": "34726408acfa5fd4e8970f6c3ba80d67e13cef09e0b727e9a1bfe2cef2d05396"
+    },
+    {
+      "relative_path": "Versengold - In einem Meer Aus Wein.mp3",
+      "kind": "file",
+      "size": 10859775,
+      "mtime_ns": 1795609537596640100,
+      "sha256": "4adb18a876d00bd933617785b39d786b9126d4b2a7a30b47d54135e3c129777a"
+    },
+    {
+      "relative_path": "Vicetone, Cozi Zuehlsdorff - Nevada.flac",
+      "kind": "file",
+      "size": 26821167,
+      "mtime_ns": 1795609537636562500,
+      "sha256": "72a47f2336d841f3a1334cfe2d3482545a53b69ba10f80177dff247daea1c107"
+    },
+    {
+      "relative_path": "Vicetone, Cozi Zuehlsdorff - Nevada.jpg",
+      "kind": "file",
+      "size": 783255,
+      "mtime_ns": 1795591026567938400,
+      "sha256": "6cd329daee472b8911ba61732401ce897c2f5ff151770d78a55d3b71d57731a0"
+    },
+    {
+      "relative_path": "Vicetone, Cozi Zuehlsdorff - Nevada.lrc",
+      "kind": "file",
+      "size": 1352,
+      "mtime_ns": 1795591026573941700,
+      "sha256": "d1895f7efd58f676e71a225e9cdfafb47795fcb024c7d17005af88d555728680"
+    },
+    {
+      "relative_path": "Vicetone, Meron Ryan - Walk Thru Fire.flac",
+      "kind": "file",
+      "size": 24247784,
+      "mtime_ns": 1795609537675456200,
+      "sha256": "d89ea241a3999545b4ee2e723ea035b89857193b08b55c183e31569227be7fd6"
+    },
+    {
+      "relative_path": "Vicetone, Meron Ryan - Walk Thru Fire.jpg",
+      "kind": "file",
+      "size": 80550,
+      "mtime_ns": 1795591026609038600,
+      "sha256": "a64518cbb7804f3c6ef54a953020aeed0ded681d4ad2e5de642dee7d3c528ede"
+    },
+    {
+      "relative_path": "Vicetone, Meron Ryan - Walk Thru Fire.lrc",
+      "kind": "file",
+      "size": 18689,
+      "mtime_ns": 1795591026615042900,
+      "sha256": "2e5a31ce1897e9c8adfebdc0e6f5babe1f23491808769c5c62e1e9241a2bbbfd"
+    },
+    {
+      "relative_path": "Village People - YMCA.flac",
+      "kind": "file",
+      "size": 28791011,
+      "mtime_ns": 1795609537723924200,
+      "sha256": "80ff9c5bbe03c474cd07a898c3c7558319600ed46c791f7b6a21c94d8467bc6f"
+    },
+    {
+      "relative_path": "Village People - YMCA.jpg",
+      "kind": "file",
+      "size": 130790,
+      "mtime_ns": 1795591026621043200,
+      "sha256": "69ce03868ace38bb51a657f3045ae36c124b7bb723a5c91b125ce5fd316acacb"
+    },
+    {
+      "relative_path": "Village People - YMCA.lrc",
+      "kind": "file",
+      "size": 3098,
+      "mtime_ns": 1795591026627284000,
+      "sha256": "28c963944fbe1c742b178c788317f4c18c6262d631c6dd010318a85f15e8eab1"
+    },
+    {
+      "relative_path": "Wolfgang Amadeus Mozart - 莫扎特 - 小步舞曲.jpg",
+      "kind": "file",
+      "size": 203100,
+      "mtime_ns": 1795591026679740200,
+      "sha256": "b1d56319dcf18409a926babc0e69d84cae332ea138f73debe9855b309a925e31"
+    },
+    {
+      "relative_path": "Wolfgang Amadeus Mozart - 莫扎特 - 小步舞曲.mp3",
+      "kind": "file",
+      "size": 10843353,
+      "mtime_ns": 1795609537750966200,
+      "sha256": "fa91bfe00febbed327479334bdb49a4a0a1f16f369a75b6ec08c9268ecde5cc3"
+    },
+    {
+      "relative_path": "Yamy郭颖 - 问爱.flac",
+      "kind": "file",
+      "size": 36201333,
+      "mtime_ns": 1795609537801207900,
+      "sha256": "967b6a4a409ef31d23843a96fbb3b7991c7150f15aa05a67bafc104686021edd"
+    },
+    {
+      "relative_path": "Yamy郭颖 - 问爱.jpg",
+      "kind": "file",
+      "size": 136663,
+      "mtime_ns": 1795591026685250800,
+      "sha256": "edcc1de895b12ad05909c09ca6a3175beb952a6496144a4df1344363e10d1458"
+    },
+    {
+      "relative_path": "Yamy郭颖, 瘦恒SoulHan - 得闲饮茶.flac",
+      "kind": "file",
+      "size": 51144732,
+      "mtime_ns": 1795609537892879200,
+      "sha256": "b6f747e9e0b03a12790345ce603a9d8f1265a7c5c1e4c00bff87baa7d8d2b2fa"
+    },
+    {
+      "relative_path": "Yamy郭颖, 瘦恒SoulHan - 得闲饮茶.jpg",
+      "kind": "file",
+      "size": 37914,
+      "mtime_ns": 1795591026737189600,
+      "sha256": "b3b95bbb86b00fd9b759b00e4570642f461eb1cf8f8cf80f38f22a607f2f48e0"
+    },
+    {
+      "relative_path": "Ylvis - The Fox (What Does the Fox Say？).flac",
+      "kind": "file",
+      "size": 30400335,
+      "mtime_ns": 1795609537941978300,
+      "sha256": "8959ec9c03c7330466b54c347e4f61b42e67552b9803eb185529ac46623a3c28"
+    },
+    {
+      "relative_path": "Ylvis - The Fox (What Does the Fox Say？).jpg",
+      "kind": "file",
+      "size": 449856,
+      "mtime_ns": 1795591026743828400,
+      "sha256": "8092dc460b3ee7ad3ba5cd90ec12839f29bfa6744b13817f88204e402f788bd6"
+    },
+    {
+      "relative_path": "Ylvis - The Fox (What Does the Fox Say？).lrc",
+      "kind": "file",
+      "size": 2767,
+      "mtime_ns": 1795591026749186800,
+      "sha256": "d8230af1f2b7a5eb7a363088afb48d357b34b8899b251ae2ba419a1c8777ea2b"
+    },
+    {
+      "relative_path": "ilem - Old Sad Song.flac",
+      "kind": "file",
+      "size": 37760474,
+      "mtime_ns": 1795609537984934800,
+      "sha256": "5053098945f4dc4f3d6314aa663c43fa3fda09ec4d1ddb210ed08c90cd9f3bda"
+    },
+    {
+      "relative_path": "ilem - Old Sad Song.jpg",
+      "kind": "file",
+      "size": 372377,
+      "mtime_ns": 1795591026819895800,
+      "sha256": "1c3233ae08e243076ec5a132a70d64e4d3053f685db52855fe0f1f402f3e946b"
+    },
+    {
+      "relative_path": "Валентин Вихорев - Я бы сказал тебе много хорошего.jpg",
+      "kind": "file",
+      "size": 1095256,
+      "mtime_ns": 1795591026844149000,
+      "sha256": "80490113d674dfedb66d863bb85511663e872f3da6afc65086414b0bb2aa6e29"
+    },
+    {
+      "relative_path": "Валентин Вихорев - Я бы сказал тебе много хорошего.mp3",
+      "kind": "file",
+      "size": 5882390,
+      "mtime_ns": 1795609538019710800,
+      "sha256": "281e36dd20fb786bdec93aded1b2b6fb4c65a1b9ed4272ec1640c5f68cdd1f6b"
+    },
+    {
+      "relative_path": "エナー・アールウェット - Mushroom.flac",
+      "kind": "file",
+      "size": 74167768,
+      "mtime_ns": 1795609538165464900,
+      "sha256": "a399e6db3e76352345f6c59b87c14b0e23b9f3bddf9962343750c48923397506"
+    },
+    {
+      "relative_path": "エナー・アールウェット - Mushroom.jpg",
+      "kind": "file",
+      "size": 228976,
+      "mtime_ns": 1795591026878736100,
+      "sha256": "b65199dc97845d706a8e231af770c5edbcc7dfab2094be35ec87b038175781a4"
+    },
+    {
+      "relative_path": "エナー・アールウェット - Mushroom.lrc",
+      "kind": "file",
+      "size": 2683,
+      "mtime_ns": 1795591026886080600,
+      "sha256": "f006f51b0a26b300375b359fdc99e4f175c6e5b6c125a918516f8b9db370a4ea"
+    },
+    {
+      "relative_path": "一一 - 微醺状态.flac",
+      "kind": "file",
+      "size": 37399350,
+      "mtime_ns": 1795609538220689100,
+      "sha256": "b2120c5a0a73ac839f25d568a18836c7fb608d387bd7c5340e9df446d839f146"
+    },
+    {
+      "relative_path": "一一 - 微醺状态.jpg",
+      "kind": "file",
+      "size": 1877643,
+      "mtime_ns": 1795591027025733300,
+      "sha256": "685d88c4bcc2c5f62b96ca992caea33fc69a7cff2305c922c84132e208204c6a"
+    },
+    {
+      "relative_path": "一奏器乐派 - 逆水舟.flac",
+      "kind": "file",
+      "size": 26554070,
+      "mtime_ns": 1795609538243978900,
+      "sha256": "1c091965fe0f42c01d1a8f5a40efd58e174a0bf2ce9d318863e9a0b2f6d1d9c0"
+    },
+    {
+      "relative_path": "一奏器乐派 - 逆水舟.jpg",
+      "kind": "file",
+      "size": 120815,
+      "mtime_ns": 1795591027031724800,
+      "sha256": "8a845cc05a5c8ce3f16fcb2ccd9ebb19661a502c243be5f859bd37ac25fb0ac0"
+    },
+    {
+      "relative_path": "一颗狼星_许篮心 - 白云喝了人间酒.flac",
+      "kind": "file",
+      "size": 38665776,
+      "mtime_ns": 1795609538283994400,
+      "sha256": "b6d4e5b50f137c8a7e52a6a04be6d9ea4f3973465bf15a004f508291365d024c"
+    },
+    {
+      "relative_path": "一颗狼星_许篮心 - 白云喝了人间酒.jpg",
+      "kind": "file",
+      "size": 12302,
+      "mtime_ns": 1795591027037722600,
+      "sha256": "0367cebca01cf53a9f5a13ccfba04388fa2e8257f3676b22cc719293aad34c8a"
+    },
+    {
+      "relative_path": "三无MarBlue - 深夜诗人.jpg",
+      "kind": "file",
+      "size": 424317,
+      "mtime_ns": 1795591027043729700,
+      "sha256": "159ed4fd3253075ec43897caadadb5b11e7197085f685f84f9c8d9ed780246ac"
+    },
+    {
+      "relative_path": "三无MarBlue - 深夜诗人.mp3",
+      "kind": "file",
+      "size": 8229224,
+      "mtime_ns": 1795609538317159400,
+      "sha256": "dd82092b0cc9504453fc6b6a8a3ceb83def2e6f473155320600b527c3a830829"
+    },
+    {
+      "relative_path": "丢火车 - 火车日记2024.flac",
+      "kind": "file",
+      "size": 61351773,
+      "mtime_ns": 1795609538432712600,
+      "sha256": "75d28d979a5c3e5ba87a725f97b47829d261f90903627b57c587047fe41db8d0"
+    },
+    {
+      "relative_path": "丢火车 - 火车日记2024.jpg",
+      "kind": "file",
+      "size": 1248122,
+      "mtime_ns": 1795591027052029600,
+      "sha256": "614915a6d1dfe369b2071aadf806d3a3978914545f48cc658019341089dfc778"
+    },
+    {
+      "relative_path": "丫蛋蛋（马启涵） - 单恋一枝花.flac",
+      "kind": "file",
+      "size": 13991399,
+      "mtime_ns": 1795609538489463800,
+      "sha256": "4d692723ef607ec60740647e4a175e1cc17238883421bb307e5fbf7affcc2d21"
+    },
+    {
+      "relative_path": "丫蛋蛋（马启涵） - 单恋一枝花.jpg",
+      "kind": "file",
+      "size": 114397,
+      "mtime_ns": 1795591027059081900,
+      "sha256": "dc9f341e2c926c9b64bec7e2d18fdd5b3781de46dd3a4efbededf3a75b5b682e"
+    },
+    {
+      "relative_path": "丫蛋蛋（马启涵） - 单恋一枝花.lrc",
+      "kind": "file",
+      "size": 13802,
+      "mtime_ns": 1795591027063957300,
+      "sha256": "fff28b95032d788ff972bc02aa0978b7903c4ad11b3c7d8dd0ab096551653bd0"
+    },
+    {
+      "relative_path": "中华淮剧 - 【中华淮剧】春日宴.jpg",
+      "kind": "file",
+      "size": 1329787,
+      "mtime_ns": 1795591027078973700,
+      "sha256": "50aa5fd9218c4d1012c4d619faf5a3121fe369473d357eac2b692d9f201b8213"
+    },
+    {
+      "relative_path": "中华淮剧 - 【中华淮剧】春日宴.mp3",
+      "kind": "file",
+      "size": 10386705,
+      "mtime_ns": 1795609538551725400,
+      "sha256": "3b0680f4778e8712474435f8f40018110d5494c726e655832e5edc6000e585a2"
+    },
+    {
+      "relative_path": "中岛美嘉 - 仆が死のうと思ったのは.jpg",
+      "kind": "file",
+      "size": 1864244,
+      "mtime_ns": 1795591027103886200,
+      "sha256": "a8212a81626dcbfa83a3cadeb1735f764854de5fe0a0ce71d02f7e3f45d1dfc7"
+    },
+    {
+      "relative_path": "中岛美嘉 - 仆が死のうと思ったのは.lrc",
+      "kind": "file",
+      "size": 2394,
+      "mtime_ns": 1795591027117457900,
+      "sha256": "bb740e280a6432c5689bd7075c87862c64b70b4129fb3d365679d01f4cf615ca"
+    },
+    {
+      "relative_path": "中岛美嘉 - 仆が死のうと思ったのは.mp3",
+      "kind": "file",
+      "size": 17108615,
+      "mtime_ns": 1795609538613899000,
+      "sha256": "9c8dc25f508dca72d8cd3c64f55afa301afeb632f2609956da5621307e0461bb"
+    },
+    {
+      "relative_path": "仁顺伊 - 거위의 꿈.jpg",
+      "kind": "file",
+      "size": 581970,
+      "mtime_ns": 1795591027201173200,
+      "sha256": "fe3ebb99eb7063a1c601a1957bfbc2ff8cf063e5990884a67ac7f27dbf898832"
+    },
+    {
+      "relative_path": "仁顺伊 - 거위의 꿈.lrc",
+      "kind": "file",
+      "size": 745,
+      "mtime_ns": 1795591027207392200,
+      "sha256": "2474eabed99382fb02241abac9b55c9a3cd049475411ca1f6ec37bb81e6365b3"
+    },
+    {
+      "relative_path": "仁顺伊 - 거위의 꿈.mp3",
+      "kind": "file",
+      "size": 6066824,
+      "mtime_ns": 1795609538633961200,
+      "sha256": "84ea9b8b60468fe4ae0f612a9c3a39a87d73066e2904b88e54e969281cd0d09f"
+    },
+    {
+      "relative_path": "任素汐 (副本2) - 亲爱的你啊.flac",
+      "kind": "file",
+      "size": 44089032,
+      "mtime_ns": 1795609538680820300,
+      "sha256": "70818d2b98691c6c6263276a79dcee07674030a850ee745b989f451944cf8cde"
+    },
+    {
+      "relative_path": "任素汐 (副本2) - 亲爱的你啊.jpg",
+      "kind": "file",
+      "size": 73961,
+      "mtime_ns": 1795591027441949600,
+      "sha256": "245359e49a036b2dfd375b937420318ef2cc2ad5577712ec6b15c38ff019c074"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊 (架子鼓版).flac",
+      "kind": "file",
+      "size": 15168729,
+      "mtime_ns": 1795609538698802900,
+      "sha256": "e0f84c9a8242fcedb0a9ee099e7abed6f27d4f4b8f542d549620f797c5cf795c"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊 (架子鼓版).jpg",
+      "kind": "file",
+      "size": 98540,
+      "mtime_ns": 1795591027231456700,
+      "sha256": "6bee3d373a4dafd3beb90bf056b9b43ff80e12e4459db8b20305c3666de6ed4e"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊 (架子鼓版).lrc",
+      "kind": "file",
+      "size": 1154,
+      "mtime_ns": 1795591027267576400,
+      "sha256": "7c2f96603901f93c2e389ed98adbf027c99c92772722bb8e015dac67446dd90d"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊.flac",
+      "kind": "file",
+      "size": 20623089,
+      "mtime_ns": 1795609538723269400,
+      "sha256": "ac21f0efb8037c0a95fd57e038ccd9f9abaceaaf4fa64012905897b174315012"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊.jpg",
+      "kind": "file",
+      "size": 98540,
+      "mtime_ns": 1795591027282583200,
+      "sha256": "6bee3d373a4dafd3beb90bf056b9b43ff80e12e4459db8b20305c3666de6ed4e"
+    },
+    {
+      "relative_path": "任素汐 - 亲爱的你啊.lrc",
+      "kind": "file",
+      "size": 1154,
+      "mtime_ns": 1795591027328618300,
+      "sha256": "7c2f96603901f93c2e389ed98adbf027c99c92772722bb8e015dac67446dd90d"
+    },
+    {
+      "relative_path": "任素汐 - 好.flac",
+      "kind": "file",
+      "size": 41094774,
+      "mtime_ns": 1795609538775875100,
+      "sha256": "d65da62bdab250279670228fed5265472182150230494186f13e420a774031eb"
+    },
+    {
+      "relative_path": "任素汐 - 好.jpg",
+      "kind": "file",
+      "size": 247878,
+      "mtime_ns": 1795591027342252200,
+      "sha256": "afa4857dfd2ac06f4ade43857936ed61a4676501000d9cbaaa19648d3323ebbb"
+    },
+    {
+      "relative_path": "任素汐 - 月光光.flac",
+      "kind": "file",
+      "size": 22159320,
+      "mtime_ns": 1795609538803474600,
+      "sha256": "92c9632ce981af0e2b9a7fd3d2f77c0208096f4fa40e68301e962eb45ae6ec11"
+    },
+    {
+      "relative_path": "任素汐 - 月光光.jpg",
+      "kind": "file",
+      "size": 100098,
+      "mtime_ns": 1795591027348883900,
+      "sha256": "50caefc179e43f6c28d1a753381d08a036203f43a4cfc00bbffcc4b9fb9d972d"
+    },
+    {
+      "relative_path": "任贤齐 - 伤心太平洋.flac",
+      "kind": "file",
+      "size": 33818298,
+      "mtime_ns": 1795609538835721000,
+      "sha256": "58d58fda9c7250d406ec171447487b5b67f76b102de6c9d30c3f02fd82d470e7"
+    },
+    {
+      "relative_path": "任贤齐 - 伤心太平洋.jpg",
+      "kind": "file",
+      "size": 17056,
+      "mtime_ns": 1795591027448081800,
+      "sha256": "ebae158efeb6d57c2b534b55a18cd91cb8a77b7477d27d64b619ad8986c9aaf9"
+    },
+    {
+      "relative_path": "任贤齐 - 伤心太平洋.lrc",
+      "kind": "file",
+      "size": 1616,
+      "mtime_ns": 1795591027454148600,
+      "sha256": "4ff399ca48513359051942c19b81e5e6c4d0106da4575a3bc537ec71f1a48ec3"
+    },
+    {
+      "relative_path": "伍佰 & China Blue - 孤星泪 (Live).jpg",
+      "kind": "file",
+      "size": 124824,
+      "mtime_ns": 1795591027515431300,
+      "sha256": "9c5646393e19875df012eabf2340299b71127f82c5210ef01798404f926aeb0c"
+    },
+    {
+      "relative_path": "伍佰 & China Blue - 孤星泪 (Live).lrc",
+      "kind": "file",
+      "size": 1326,
+      "mtime_ns": 1795591027522443100,
+      "sha256": "ef8204b27cf181fc1d410a1c074a5bd0b78b6b31475ddcdc7e493ee5714a65ec"
+    },
+    {
+      "relative_path": "伍佰 & China Blue - 孤星泪 (Live).mp3",
+      "kind": "file",
+      "size": 12461832,
+      "mtime_ns": 1795609538864258000,
+      "sha256": "dcb9ad63d5150ad0ed7a8c707ab0a440894ea783c75357fb9ee54d781b31a24d"
+    },
+    {
+      "relative_path": "伍佰 - 世界第一等.flac",
+      "kind": "file",
+      "size": 30382538,
+      "mtime_ns": 1795609538912815700,
+      "sha256": "00cf0bd52fc73f4f58a6a4bea9aa40ea8fecb505365a5869289e20e7aa1a85bf"
+    },
+    {
+      "relative_path": "伍佰 - 世界第一等.jpg",
+      "kind": "file",
+      "size": 51083,
+      "mtime_ns": 1795591027563223500,
+      "sha256": "b896edbf29a5c8b20aa6adcbc115b41a86a555debaad5edd3bd2e16df0c83b66"
+    },
+    {
+      "relative_path": "伍佰 - 世界第一等.lrc",
+      "kind": "file",
+      "size": 936,
+      "mtime_ns": 1795591027569229700,
+      "sha256": "d02ecb6128faeba8972a0b50930ec2776f9c905189a66b3178ce9d9ed83b9bef"
+    },
+    {
+      "relative_path": "倪大红, 郝云 - 半日闲游.flac",
+      "kind": "file",
+      "size": 35909637,
+      "mtime_ns": 1795609538951557100,
+      "sha256": "bc3aecdc52ab25620224743203dbdd65afe669bd41a681fa09726b77aa017cf8"
+    },
+    {
+      "relative_path": "倪大红, 郝云 - 半日闲游.jpg",
+      "kind": "file",
+      "size": 1159066,
+      "mtime_ns": 1795591027624191000,
+      "sha256": "b9bb53a15cb19d0c258da5100ac38ccdef6291aab04f8cbc2ed9ce0a31daeae4"
+    },
+    {
+      "relative_path": "刀郎 - 冲动的惩罚.flac",
+      "kind": "file",
+      "size": 61465192,
+      "mtime_ns": 1795609539054115600,
+      "sha256": "b666144f5bc7b25195c451d9cb87e9ea8da4074248a6940122fac1f261eab2b3"
+    },
+    {
+      "relative_path": "刀郎 - 冲动的惩罚.jpg",
+      "kind": "file",
+      "size": 49912,
+      "mtime_ns": 1795591027633934300,
+      "sha256": "ae42c8b950523943f5b7b13a746ecf767b13a730ad07da20b33fc8cd8ade1576"
+    },
+    {
+      "relative_path": "刀郎 - 冲动的惩罚.lrc",
+      "kind": "file",
+      "size": 2145,
+      "mtime_ns": 1795591027639259000,
+      "sha256": "7f0b9cab26f6647edce7985778db7f4eec70c407b6be40191376951705da3b9d"
+    },
+    {
+      "relative_path": "刀郎 - 罗刹海市.flac",
+      "kind": "file",
+      "size": 74231978,
+      "mtime_ns": 1795609539242665000,
+      "sha256": "a1eb989b3aaab9856d9e6461b10d16a647027bcbcbf46cbff41b0cd7fe7e756c"
+    },
+    {
+      "relative_path": "刀郎 - 罗刹海市.jpg",
+      "kind": "file",
+      "size": 124658,
+      "mtime_ns": 1795591027689921500,
+      "sha256": "3624745a307b03e1ea55f35333a896b5d361249459d9ee8cfd75ed7b3f5ae9a0"
+    },
+    {
+      "relative_path": "刀郎 - 罗刹海市.lrc",
+      "kind": "file",
+      "size": 1979,
+      "mtime_ns": 1795591027913464300,
+      "sha256": "7c301767b0ab8e27c6b3fbade53c59cad8e879ee08399e2b8b8d55e4eecef117"
+    },
+    {
+      "relative_path": "刀郎 - 西海情歌.flac",
+      "kind": "file",
+      "size": 67355625,
+      "mtime_ns": 1795609539328106400,
+      "sha256": "4fb17d7d1435347c7cea3c00d5718ec80129cf37758f4093d18773e85accb649"
+    },
+    {
+      "relative_path": "刀郎 - 西海情歌.jpg",
+      "kind": "file",
+      "size": 29282,
+      "mtime_ns": 1795591027936324800,
+      "sha256": "9a81ad27415d64b32062ac417a5a35429397ec5185fe6033dc274c6aa1386a74"
+    },
+    {
+      "relative_path": "刀郎 - 西海情歌.lrc",
+      "kind": "file",
+      "size": 1609,
+      "mtime_ns": 1795591027945363300,
+      "sha256": "a9a58b73edd32179523355807ab7ec2c1a45ac6829288c4a906b641dab94bd1f"
+    },
+    {
+      "relative_path": "刘可 - 满江红.jpg",
+      "kind": "file",
+      "size": 30510,
+      "mtime_ns": 1795591028063313500,
+      "sha256": "9cc611db2796266de88039a44ac7383b4684b08cec46dcc5c671554a8b272609"
+    },
+    {
+      "relative_path": "刘可 - 满江红.mp3",
+      "kind": "file",
+      "size": 7667602,
+      "mtime_ns": 1795609539343875300,
+      "sha256": "74ead0cca84a5518c18ba3e012797762d24b1c0c4d83b04c3ce9cc7ff39ccfd0"
+    },
+    {
+      "relative_path": "刘德华 - 如果你是我的传说.flac",
+      "kind": "file",
+      "size": 29476134,
+      "mtime_ns": 1795609539381910800,
+      "sha256": "2242ad8be0f746bbdc335dd065b2c6af7455fe03d4c6a4f5cd5e7202f92224de"
+    },
+    {
+      "relative_path": "刘德华 - 如果你是我的传说.jpg",
+      "kind": "file",
+      "size": 332296,
+      "mtime_ns": 1795591028070358100,
+      "sha256": "498468ce3d038259fc36ca7d80638bb0a695d40d4938195546fb3407e3b91613"
+    },
+    {
+      "relative_path": "刘德华 - 如果你是我的传说.lrc",
+      "kind": "file",
+      "size": 1504,
+      "mtime_ns": 1795591028076358400,
+      "sha256": "85f0bac270b6a06570a51b309240f231a6b300ddffe9f1f147a157bbbeed0ad6"
+    },
+    {
+      "relative_path": "刘德华 - 我恨我痴心.flac",
+      "kind": "file",
+      "size": 30805520,
+      "mtime_ns": 1795609539424356600,
+      "sha256": "a97cefb7b0014f43b08e4091a08551aac36fc3919b42ccd46aa78606a25c0340"
+    },
+    {
+      "relative_path": "刘德华 - 我恨我痴心.jpg",
+      "kind": "file",
+      "size": 31298,
+      "mtime_ns": 1795591028122454700,
+      "sha256": "81dc19a19ff9a4b52bcf52e54f8cfef2b3af965370b6a444a360a11d137bfe3e"
+    },
+    {
+      "relative_path": "刘德华 - 我恨我痴心.lrc",
+      "kind": "file",
+      "size": 1701,
+      "mtime_ns": 1795591028132694900,
+      "sha256": "87b4396498c8340a1a6a0f38bae5191a3e1bcaf47b4d0a8c1854f9d239ee7389"
+    },
+    {
+      "relative_path": "刘德华 - 暗里着迷 (Live).jpg",
+      "kind": "file",
+      "size": 443953,
+      "mtime_ns": 1795591028179616700,
+      "sha256": "2c96639cedb80d19adae0c6fb6cd02d0810b00f6e249767b56727cd723e7b794"
+    },
+    {
+      "relative_path": "刘德华 - 暗里着迷 (Live).lrc",
+      "kind": "file",
+      "size": 1634,
+      "mtime_ns": 1795591028186135500,
+      "sha256": "c64b1e2e70c9f8c31e6b9d67af95e80211508d5d06998b4bb1ceaf31cd413025"
+    },
+    {
+      "relative_path": "刘德华 - 暗里着迷 (Live).mp3",
+      "kind": "file",
+      "size": 9517255,
+      "mtime_ns": 1795609539443928900,
+      "sha256": "5d83b3fe360e393ae60e4547a9456c4b9df7f2ee7e1aeccb6c7fd3b5e8a69670"
+    },
+    {
+      "relative_path": "刘德华, 吴宗宪, 柯受良 - 笨小孩.jpg",
+      "kind": "file",
+      "size": 217315,
+      "mtime_ns": 1795591028242848200,
+      "sha256": "4e4333619315c7e87222f2731b57e0e00c98832861d73596d7647795d4dd25b4"
+    },
+    {
+      "relative_path": "刘德华, 吴宗宪, 柯受良 - 笨小孩.lrc",
+      "kind": "file",
+      "size": 1401,
+      "mtime_ns": 1795591028249273100,
+      "sha256": "3d775067d5638b904f680f7240d15267ca5f6450aaf591dc4af39931490b73ec"
+    },
+    {
+      "relative_path": "刘德华, 吴宗宪, 柯受良 - 笨小孩.mp3",
+      "kind": "file",
+      "size": 9728424,
+      "mtime_ns": 1795609539469542600,
+      "sha256": "1db40352c85e3bdeae9247c5ca9771124025eb715744066364005267e2798d76"
+    },
+    {
+      "relative_path": "刘德华经典.m4a",
+      "kind": "file",
+      "size": 164438729,
+      "mtime_ns": 1795609539623309700,
+      "sha256": "5aa6877990ab4ac39342c381fced303198afda05cd3174b4ec861c1c5d82a953"
+    },
+    {
+      "relative_path": "刘惜君 - 光.flac",
+      "kind": "file",
+      "size": 22480702,
+      "mtime_ns": 1795609539706514900,
+      "sha256": "72fbbbee5da662bab789d6cb6ecff1337b195c888d0070dadb5b36ecc7d19a2f"
+    },
+    {
+      "relative_path": "刘惜君 - 光.jpg",
+      "kind": "file",
+      "size": 51159,
+      "mtime_ns": 1795591028316095500,
+      "sha256": "fdf6c09298aa034e8b41a381052eb3b4991fa07b55852253889268cf7833d7a6"
+    },
+    {
+      "relative_path": "刘惜君 - 光.lrc",
+      "kind": "file",
+      "size": 837,
+      "mtime_ns": 1795591028323285200,
+      "sha256": "d222632be754958f12049f157e3b54a66c943b495c1a7fbf7918f4d9e3ce1a2a"
+    },
+    {
+      "relative_path": "古巨基 - 找到你是我最伟大的成功.jpg",
+      "kind": "file",
+      "size": 8024,
+      "mtime_ns": 1795591028375031700,
+      "sha256": "80a3ca433bc8ea9b930be8145b0526eb32a2f227780825b0fe0192a6994a012b"
+    },
+    {
+      "relative_path": "古巨基 - 找到你是我最伟大的成功.lrc",
+      "kind": "file",
+      "size": 1023,
+      "mtime_ns": 1795591028383037000,
+      "sha256": "16e16db466699c436239a7e203ec1169c997ad9852ed8f9cb31d1d85764b4a60"
+    },
+    {
+      "relative_path": "古巨基 - 找到你是我最伟大的成功.m4a",
+      "kind": "file",
+      "size": 4820318,
+      "mtime_ns": 1795609539733995700,
+      "sha256": "c5462d03766b7405abac13064d9a802a59635a9fea69ae4a4c08f87c5cf3f8ed"
+    },
+    {
+      "relative_path": "叶蒨文 - 曾经心痛 (国).jpg",
+      "kind": "file",
+      "size": 8720,
+      "mtime_ns": 1795591033612912200,
+      "sha256": "d34e64b5da3069fe8f5ccb62bbf751e6db663b6a9da91f756af28f2189006f02"
+    },
+    {
+      "relative_path": "叶蒨文 - 曾经心痛 (国).lrc",
+      "kind": "file",
+      "size": 1148,
+      "mtime_ns": 1795591033618904000,
+      "sha256": "9a05fd3394ba79999efa2efa236dd553ac5444df024ecbf1f8a3fb9d23a13975"
+    },
+    {
+      "relative_path": "叶蒨文 - 曾经心痛 (国).m4a",
+      "kind": "file",
+      "size": 4453830,
+      "mtime_ns": 1795609539762089600,
+      "sha256": "4748d39634a349b357bb8f741f1a261d62ce2796358d6f28a8782f7d2162d6ef"
+    },
+    {
+      "relative_path": "吕嘉慧 - 乌鸦坐神台.flac",
+      "kind": "file",
+      "size": 40503862,
+      "mtime_ns": 1795609539805599600,
+      "sha256": "1e76e4c54a7e5ab449f880d7ddfeb31fc156b530d8ce45a6a80fd28e7cf2aa53"
+    },
+    {
+      "relative_path": "吕嘉慧 - 乌鸦坐神台.jpg",
+      "kind": "file",
+      "size": 138667,
+      "mtime_ns": 1795591028406142300,
+      "sha256": "207f7840aaa54711e27c7ca08a7b15130c828bd28751984a134c85ce34f1aa9c"
+    },
+    {
+      "relative_path": "吕思清 - 渔舟唱晚.jpg",
+      "kind": "file",
+      "size": 120143,
+      "mtime_ns": 1795591028414256100,
+      "sha256": "366061794cd685cb4ca64a055832fcdc9ff390179780fde7d2467ec12adf7ba2"
+    },
+    {
+      "relative_path": "吕思清 - 渔舟唱晚.mp3",
+      "kind": "file",
+      "size": 15314519,
+      "mtime_ns": 1795609539844044100,
+      "sha256": "cbfdf95d3823ee0e5279d09388ee1097aad5b13ee0b5269962003c63e5921057"
+    },
+    {
+      "relative_path": "吴严武 - 痴情冢（完整版）.flac",
+      "kind": "file",
+      "size": 15364085,
+      "mtime_ns": 1795609539876095300,
+      "sha256": "41141dd0851731e676254eb25ffba79cfcf4623c00703d2e10275965634b7fd0"
+    },
+    {
+      "relative_path": "吴严武 - 痴情冢（完整版）.jpg",
+      "kind": "file",
+      "size": 141056,
+      "mtime_ns": 1795591028424360200,
+      "sha256": "f7fd54a44c8fbd7c65b3fcc8305167dcf9487810c4f592d69c7e444113c2a861"
+    },
+    {
+      "relative_path": "周传雄 - 黄昏.flac",
+      "kind": "file",
+      "size": 67176504,
+      "mtime_ns": 1795609539938076900,
+      "sha256": "dbe39dafc523d34a87c9e8df7d7927e50cd63f166dfe8f757e973e2cec2a1b79"
+    },
+    {
+      "relative_path": "周传雄 - 黄昏.jpg",
+      "kind": "file",
+      "size": 227919,
+      "mtime_ns": 1795591028465479100,
+      "sha256": "ff5e2599b266bf4d31caeb04f4ad778ed22817d83d557ee7fb90127dde298633"
+    },
+    {
+      "relative_path": "周传雄 - 黄昏.lrc",
+      "kind": "file",
+      "size": 1394,
+      "mtime_ns": 1795591028473490200,
+      "sha256": "f346c612c6336998eed41292b0f4b6c3469f55c3c207f5da4630be1fd8f5581a"
+    },
+    {
+      "relative_path": "周华健 - 刀剑如梦.flac",
+      "kind": "file",
+      "size": 23105213,
+      "mtime_ns": 1795609539974383800,
+      "sha256": "4be22b87c2b218bdc0081471d3d264540829babc5f87ea68105e06743d2e7859"
+    },
+    {
+      "relative_path": "周华健 - 刀剑如梦.jpg",
+      "kind": "file",
+      "size": 52132,
+      "mtime_ns": 1795591028581874100,
+      "sha256": "d3af1b5226febf15559321afffbafcae4f340b45683e75bd1ff5c6fe200eece3"
+    },
+    {
+      "relative_path": "周华健 - 刀剑如梦.lrc",
+      "kind": "file",
+      "size": 1503,
+      "mtime_ns": 1795591028587333700,
+      "sha256": "6219c0ed037cce9216cdd3737faaf937c035577a42179b2b2b8adda6690a71be"
+    },
+    {
+      "relative_path": "声无哀乐 - 醉生梦死.flac",
+      "kind": "file",
+      "size": 33804784,
+      "mtime_ns": 1795609540037125500,
+      "sha256": "69efe51050c22a4952edf89bc55a1770f17e337ea08dbfed9ff78f0218d19030"
+    },
+    {
+      "relative_path": "声无哀乐 - 醉生梦死.jpg",
+      "kind": "file",
+      "size": 238822,
+      "mtime_ns": 1795591033094403100,
+      "sha256": "0183cc18a6e5d9d1e0af336fda4cd1987ad14912a347b65e336e98888f0d4344"
+    },
+    {
+      "relative_path": "大槻マキ - memories ～17years after～.flac",
+      "kind": "file",
+      "size": 56256812,
+      "mtime_ns": 1795609540081218100,
+      "sha256": "57c09b3a4e0575f31ecff23588fb433fb893a0d3e03e2c32bbdc53ec0dc31ad5"
+    },
+    {
+      "relative_path": "大槻マキ - memories ～17years after～.jpg",
+      "kind": "file",
+      "size": 94889,
+      "mtime_ns": 1795591026824901100,
+      "sha256": "d8d34e7185f029a6bf509dd98b63f5c6383dc14ccfbc5eaea59557ef014cfcac"
+    },
+    {
+      "relative_path": "大槻マキ - memories ～17years after～.lrc",
+      "kind": "file",
+      "size": 2314,
+      "mtime_ns": 1795591026829627400,
+      "sha256": "0395906f95bc3a608afb1da6c6ff82d643d3989b5ebfb7a7e9fb258df6ab74e3"
+    },
+    {
+      "relative_path": "孙燕姿 - 开始懂了.flac",
+      "kind": "file",
+      "size": 30601626,
+      "mtime_ns": 1795609540116326300,
+      "sha256": "63a2d5e26eb7d1d2a549ae6163b0738af167db77484eae7feafdbeeb885e336f"
+    },
+    {
+      "relative_path": "孙燕姿 - 开始懂了.jpg",
+      "kind": "file",
+      "size": 1758994,
+      "mtime_ns": 1795591028645658300,
+      "sha256": "fe2d9c877285cae9c5f1b1fa51ec8963145dca5c4d3411287ad78e21cbc85aeb"
+    },
+    {
+      "relative_path": "孙燕姿 - 开始懂了.lrc",
+      "kind": "file",
+      "size": 1997,
+      "mtime_ns": 1795591028651656300,
+      "sha256": "d8354d9c1cc94278cdacd239ede3ecdd4844e26ae9c7cbf31259881d68069c7a"
+    },
+    {
+      "relative_path": "孟维来 - 野人.flac",
+      "kind": "file",
+      "size": 21285292,
+      "mtime_ns": 1795609540193452300,
+      "sha256": "cc8a12bba44f750d3b000b90216e0dbeb7b85e5b7116a4e20825fb3dca61a4c1"
+    },
+    {
+      "relative_path": "孟维来 - 野人.jpg",
+      "kind": "file",
+      "size": 296419,
+      "mtime_ns": 1795591028697909900,
+      "sha256": "3d030de2925d49f0790fac8fc557f1bd41854a7b49506080ce98906634ae4fa9"
+    },
+    {
+      "relative_path": "孟维来 - 野人.lrc",
+      "kind": "file",
+      "size": 1232,
+      "mtime_ns": 1795591028704776600,
+      "sha256": "bd575d9d3c8c20332a8d0141421d69928985e491bc2185d662fa36306e285a77"
+    },
+    {
+      "relative_path": "宇多田ヒカル - Merry Christmas Mr. Lawrence - FYI.jpg",
+      "kind": "file",
+      "size": 76373,
+      "mtime_ns": 1795591028752142700,
+      "sha256": "dca741a0621a569e263a9a65bc782f149fef798de3c50f9c5a23ffc681cfc36c"
+    },
+    {
+      "relative_path": "宇多田ヒカル - Merry Christmas Mr. Lawrence - FYI.lrc",
+      "kind": "file",
+      "size": 2472,
+      "mtime_ns": 1795591028759133000,
+      "sha256": "2ff50f318651ee559bd0ecc21ffb914388fb3d775c90cfa2dbd040a835083941"
+    },
+    {
+      "relative_path": "宇多田ヒカル - Merry Christmas Mr. Lawrence - FYI.mp3",
+      "kind": "file",
+      "size": 9276942,
+      "mtime_ns": 1795609540240909500,
+      "sha256": "0e8942345ef104e16e589b6df7d02836472d6703841dce60d0cbe2770d146608"
+    },
+    {
+      "relative_path": "安与骑兵 - 红山果.flac",
+      "kind": "file",
+      "size": 26939315,
+      "mtime_ns": 1795609540328717400,
+      "sha256": "22b83daa1a16daac47677c8aa14149e8c1d2ed0c5cec5f90eb6bd052d0a24abd"
+    },
+    {
+      "relative_path": "安与骑兵 - 红山果.jpg",
+      "kind": "file",
+      "size": 1188785,
+      "mtime_ns": 1795591028793838500,
+      "sha256": "ee8dc49cd6e773e264e5b4a023c662f7b87e21c85c887ab1474cede7b0032570"
+    },
+    {
+      "relative_path": "安子与九妹乐队 - 布谷鸟.jpg",
+      "kind": "file",
+      "size": 881245,
+      "mtime_ns": 1795591028806924100,
+      "sha256": "f2eecf610c1df6ac3efd3eb91b8edfdef91e030b07b2ad2ace412e6de5188bdc"
+    },
+    {
+      "relative_path": "安子与九妹乐队 - 布谷鸟.mp3",
+      "kind": "file",
+      "size": 8648005,
+      "mtime_ns": 1795609540358095700,
+      "sha256": "9275f9a5d504eadc903bd3e44b2f6eadf2e7f75ed7643a1fbf05d4057e3b768e"
+    },
+    {
+      "relative_path": "宝石gem - 野狼disco.jpg",
+      "kind": "file",
+      "size": 12112,
+      "mtime_ns": 1795591028895581800,
+      "sha256": "1eb5add33475526a1aed5b1d14e05c6fbaa0e0476683a11b4e265ad8129939ae"
+    },
+    {
+      "relative_path": "宝石gem - 野狼disco.lrc",
+      "kind": "file",
+      "size": 3887,
+      "mtime_ns": 1795591028904581000,
+      "sha256": "8cd69862d81f6f2561509fd8f79f8c0c6956ed06c9f4a4912a546acb6a9b2914"
+    },
+    {
+      "relative_path": "宝石gem - 野狼disco.m4a",
+      "kind": "file",
+      "size": 3894590,
+      "mtime_ns": 1795609540377718500,
+      "sha256": "4894625b355c4f699443c66cbeb9a685f63845a279116aaa7b0789fbcb10336e"
+    },
+    {
+      "relative_path": "容祖儿 - 小小.flac",
+      "kind": "file",
+      "size": 28183791,
+      "mtime_ns": 1795609540417328700,
+      "sha256": "ebfb0f33abafd89a1f54c28de25e524771cc6a26835a86e2468f6fd7890efd0c"
+    },
+    {
+      "relative_path": "容祖儿 - 小小.jpg",
+      "kind": "file",
+      "size": 670351,
+      "mtime_ns": 1795591028817310200,
+      "sha256": "a38e442e7a73d5fc027e6546eab216f96f129bfe584a78e85de63bec723a9326"
+    },
+    {
+      "relative_path": "容祖儿 - 小小.lrc",
+      "kind": "file",
+      "size": 1820,
+      "mtime_ns": 1795591028824875900,
+      "sha256": "a61174a310a2ee1c9c2ebe23f0871b6b56142e4ff9437d75e54846cb67d317b3"
+    },
+    {
+      "relative_path": "小柯, 田震 - 千秋家国梦.flac",
+      "kind": "file",
+      "size": 49810544,
+      "mtime_ns": 1795609540489002100,
+      "sha256": "b7be16c99ff22851a715e3d955c5a95b79e5a58d9be82e305dcf038dd6d94935"
+    },
+    {
+      "relative_path": "小柯, 田震 - 千秋家国梦.jpg",
+      "kind": "file",
+      "size": 104811,
+      "mtime_ns": 1795591028925946300,
+      "sha256": "513c1acc9344a94608b162fbebbeb872c122e06e2a7e42278cc49b7766cf9284"
+    },
+    {
+      "relative_path": "小柯, 田震 - 千秋家国梦.lrc",
+      "kind": "file",
+      "size": 1527,
+      "mtime_ns": 1795591028931945700,
+      "sha256": "a60155359c87ee43a22f098fa2020e42a0e5d6cff9d2d7d65ab4acdaaa1330e6"
+    },
+    {
+      "relative_path": "小虎队 - 爱.flac",
+      "kind": "file",
+      "size": 32288595,
+      "mtime_ns": 1795609540537018900,
+      "sha256": "ad0808cbe20518c36b84a41841c09cddb3882524481ea12212fb3a82c19dcf1a"
+    },
+    {
+      "relative_path": "小虎队 - 爱.jpg",
+      "kind": "file",
+      "size": 16632,
+      "mtime_ns": 1795591029069895900,
+      "sha256": "2ca87be39c985d636078c9be56821bcdbcd91a61da473b5c947243cf76db44f5"
+    },
+    {
+      "relative_path": "小虎队 - 爱.lrc",
+      "kind": "file",
+      "size": 2098,
+      "mtime_ns": 1795591029077060900,
+      "sha256": "a20033db2b0e293ae7155d1273e0346ee9513909f081c9b05e5e146d6369707f"
+    },
+    {
+      "relative_path": "尚士达 - 生而为人.flac",
+      "kind": "file",
+      "size": 35108334,
+      "mtime_ns": 1795609540583929000,
+      "sha256": "17a97c7cfcc7ca9de9618c3886bca4eadba2f2fc1ca5b79e2201a16cdb95c5a7"
+    },
+    {
+      "relative_path": "尚士达 - 生而为人.jpg",
+      "kind": "file",
+      "size": 16089,
+      "mtime_ns": 1795591029143700800,
+      "sha256": "d23d23d825bba80bb39b71f5b30e09e3721d73010f92cc6806c238c290691152"
+    },
+    {
+      "relative_path": "尚士达 - 生而为人.lrc",
+      "kind": "file",
+      "size": 2047,
+      "mtime_ns": 1795591029149712200,
+      "sha256": "c325e4b5ef5f037df6565f9fd65880fef87422397e5946df1638bee84169303a"
+    },
+    {
+      "relative_path": "展展与罗罗 - 沙漠骆驼.jpg",
+      "kind": "file",
+      "size": 105117,
+      "mtime_ns": 1795591032057153000,
+      "sha256": "1ae80855d43de8f108d031aeea81f7fc3a94a7f7b4c437aa949a142b60ca0fc8"
+    },
+    {
+      "relative_path": "展展与罗罗 - 沙漠骆驼.lrc",
+      "kind": "file",
+      "size": 2872,
+      "mtime_ns": 1795591032078863400,
+      "sha256": "35b7dd136485992616102bd9377e0a9033d7cd148c72fe1ea0d0c532679c7a75"
+    },
+    {
+      "relative_path": "展展与罗罗 - 沙漠骆驼.m4a",
+      "kind": "file",
+      "size": 4065794,
+      "mtime_ns": 1795609540610079400,
+      "sha256": "d364b404f32be156c495bf07675237ae63f8933b86f83798dc58f0f9b3dee74d"
+    },
+    {
+      "relative_path": "布和笛箫 - Eutopia（笛子版）.flac",
+      "kind": "file",
+      "size": 31077491,
+      "mtime_ns": 1795609540657413000,
+      "sha256": "6210b8e214c73412e1d56829ded4b401f62f5ff82eed7adbd01193fdd5d54dcc"
+    },
+    {
+      "relative_path": "布和笛箫 - Eutopia（笛子版）.jpg",
+      "kind": "file",
+      "size": 215303,
+      "mtime_ns": 1795591029205126300,
+      "sha256": "9f569e7404f4f58b345a6ee7ed5f81acf71fa1dd2ae54d48ea21f67f098b0777"
+    },
+    {
+      "relative_path": "常静 - 掠-未完成.flac",
+      "kind": "file",
+      "size": 28365723,
+      "mtime_ns": 1795609540803992200,
+      "sha256": "9b6ff6b78dcbeab508be5fa9ecd27650a65ebc25872d07a3952b9d35767f1a5e"
+    },
+    {
+      "relative_path": "常静 - 掠-未完成.jpg",
+      "kind": "file",
+      "size": 162103,
+      "mtime_ns": 1795591029211126300,
+      "sha256": "56c05c1237faad1f1f50e755cc491f23376526b8a5a2e111e1a5490b30fa567e"
+    },
+    {
+      "relative_path": "廖俊涛 - 谁 (Live版).flac",
+      "kind": "file",
+      "size": 29639995,
+      "mtime_ns": 1795609540853914100,
+      "sha256": "4d0cb35f7d0383dc066552657b99ab3a25cb5053abec6d95b04f4ea9caa05960"
+    },
+    {
+      "relative_path": "廖俊涛 - 谁 (Live版).jpg",
+      "kind": "file",
+      "size": 552273,
+      "mtime_ns": 1795591029219120300,
+      "sha256": "bbc31e6fd96fa1e5dce55dde766be493a57489d086e19c8c0abb0729e30a893f"
+    },
+    {
+      "relative_path": "廖俊涛 - 谁 (Live版).lrc",
+      "kind": "file",
+      "size": 1186,
+      "mtime_ns": 1795591029224120200,
+      "sha256": "bddc0b574481d0ba6f312e58b1ca3253d0fafdb154b3ee01b6c6caa8ed40619a"
+    },
+    {
+      "relative_path": "张学友 - 吻别.jpg",
+      "kind": "file",
+      "size": 6741,
+      "mtime_ns": 1795591028432360500,
+      "sha256": "9d827be6213bfbfa9317dbe71a6f8c17e775480bde12c5ea35a21c6e245580fc"
+    },
+    {
+      "relative_path": "张学友 - 吻别.lrc",
+      "kind": "file",
+      "size": 1622,
+      "mtime_ns": 1795591028440348900,
+      "sha256": "1b15ed38ccef26a36512190f7bc12bacbb651eca303333253128772b9fe4b5fa"
+    },
+    {
+      "relative_path": "张学友 - 吻别.m4a",
+      "kind": "file",
+      "size": 4941656,
+      "mtime_ns": 1795609540872283100,
+      "sha256": "3ceeeef3e1844254edcca50f9d820aa8f625b33377de71f05ed30327609b4b83"
+    },
+    {
+      "relative_path": "张学友 - 旗开得胜.flac",
+      "kind": "file",
+      "size": 28794676,
+      "mtime_ns": 1795609540923176200,
+      "sha256": "71aef3ce48c3a91460fd071a579b9c3d1d5905f4bcc292b7414730aaae375f8d"
+    },
+    {
+      "relative_path": "张学友 - 旗开得胜.jpg",
+      "kind": "file",
+      "size": 1387724,
+      "mtime_ns": 1795591029288982000,
+      "sha256": "d096a7c9a1f3d282c8b7ad9589a21468c67e41b5acc6ffd1d73d66c872ff9e13"
+    },
+    {
+      "relative_path": "张宇 - 雨一直下.flac",
+      "kind": "file",
+      "size": 37253166,
+      "mtime_ns": 1795609540973959200,
+      "sha256": "b3a4b89a86cf2dfdb2cf1cec875273f29d34a92e27c3159f3b9349d608677521"
+    },
+    {
+      "relative_path": "张宇 - 雨一直下.jpg",
+      "kind": "file",
+      "size": 790354,
+      "mtime_ns": 1795591029296297700,
+      "sha256": "f1109858df702fb884d5d104c56aeaf1bcab2a2d92354056109a13d246a72549"
+    },
+    {
+      "relative_path": "张宇 - 雨一直下.lrc",
+      "kind": "file",
+      "size": 1902,
+      "mtime_ns": 1795591029301301500,
+      "sha256": "45bda4f12a0045c3698db67e833ce0fb6f6d68a271d10f37774c9ee9d15ac92f"
+    },
+    {
+      "relative_path": "张小斐 - 萱草花.jpg",
+      "kind": "file",
+      "size": 11457,
+      "mtime_ns": 1795591029496798100,
+      "sha256": "9067e9da2c9753741b750e76c80c58710d5e9e9ee6867053b3d36e8e09d36921"
+    },
+    {
+      "relative_path": "张小斐 - 萱草花.lrc",
+      "kind": "file",
+      "size": 1216,
+      "mtime_ns": 1795591029505798800,
+      "sha256": "827a682edf174bb5400e8b3a257d766742e1d867a939b00bb26e299e0c6763a9"
+    },
+    {
+      "relative_path": "张小斐 - 萱草花.m4a",
+      "kind": "file",
+      "size": 4549168,
+      "mtime_ns": 1795609540991239300,
+      "sha256": "7ad3a441cfead4345d4acd3f0aa9292c2af7a8221964b231f6a777d9c3031f82"
+    },
+    {
+      "relative_path": "张德伊玲 - 若生如野草.flac",
+      "kind": "file",
+      "size": 43230846,
+      "mtime_ns": 1795609541043846300,
+      "sha256": "39daa62d6e5ef35a8079d1474e5e5c52ff8a92123fcb3e78810d9e5a59232433"
+    },
+    {
+      "relative_path": "张德伊玲 - 若生如野草.jpg",
+      "kind": "file",
+      "size": 164311,
+      "mtime_ns": 1795591029357109300,
+      "sha256": "566a4402b0513ab615d009649e8e0eebfcd28605af5dbb44f256ed7e4fd42d52"
+    },
+    {
+      "relative_path": "张晓涵, 戚琦 - 绝世舞姬.flac",
+      "kind": "file",
+      "size": 24128738,
+      "mtime_ns": 1795609541099190200,
+      "sha256": "7e9b7fd69ccee1b9f1f71249856455787597f0d6a5ac752a757bfe3548e5741d"
+    },
+    {
+      "relative_path": "张晓涵, 戚琦 - 绝世舞姬.jpg",
+      "kind": "file",
+      "size": 21484,
+      "mtime_ns": 1795591029363109500,
+      "sha256": "2d104533fbc1b39060bc1b75c96c21e9afb167e36d6bbd2c9c71af86f1ab45ea"
+    },
+    {
+      "relative_path": "张晓涵, 戚琦 - 绝世舞姬.lrc",
+      "kind": "file",
+      "size": 2087,
+      "mtime_ns": 1795591029368234800,
+      "sha256": "f592bbd3b38e9c2be53fd5c4bde45a9c054753430280c8f0867057a6799be063"
+    },
+    {
+      "relative_path": "张震岳 - 很难.flac",
+      "kind": "file",
+      "size": 29531679,
+      "mtime_ns": 1795609541123934100,
+      "sha256": "2dac75120fd4b49b900a3d058bc5eb13a017de6ddfc648ceae4b18dda2e797a0"
+    },
+    {
+      "relative_path": "张震岳 - 很难.jpg",
+      "kind": "file",
+      "size": 186383,
+      "mtime_ns": 1795591029450132200,
+      "sha256": "931cd41b39805fff3344143ed6a60ff852783b677ad98ff434b81f205b3d76fd"
+    },
+    {
+      "relative_path": "张震岳 - 很难.lrc",
+      "kind": "file",
+      "size": 1782,
+      "mtime_ns": 1795591029457136400,
+      "sha256": "81c768988373a6cb9059601e14be4eae904122b1cf5568f881a35717b3628111"
+    },
+    {
+      "relative_path": "彭佳慧 - 相见恨晚.flac",
+      "kind": "file",
+      "size": 28578470,
+      "mtime_ns": 1795609541252708200,
+      "sha256": "7e950de641cf2bf3d3c61ec0fc2ee9d3994ea84120bf3e359e879ce463635b5d"
+    },
+    {
+      "relative_path": "彭佳慧 - 相见恨晚.jpg",
+      "kind": "file",
+      "size": 17228,
+      "mtime_ns": 1795591029536256500,
+      "sha256": "d60e58ccc66e02d639489d0613003e04040213c7cca5e0ca86753244761ef8fd"
+    },
+    {
+      "relative_path": "彭佳慧 - 相见恨晚.lrc",
+      "kind": "file",
+      "size": 1368,
+      "mtime_ns": 1795591029546258900,
+      "sha256": "93c9af9ba7c7592e2f3defaed21a8a14655fa2310f455f30c477fb8b43af0d62"
+    },
+    {
+      "relative_path": "我只吃晚饭 - 乌兰巴托的夜·2023.flac",
+      "kind": "file",
+      "size": 46747358,
+      "mtime_ns": 1795609541483921300,
+      "sha256": "734d336ecf78efc240238af0d9ee849d2b23ef860c986034d17884935b46eff4"
+    },
+    {
+      "relative_path": "我只吃晚饭 - 乌兰巴托的夜·2023.jpg",
+      "kind": "file",
+      "size": 384925,
+      "mtime_ns": 1795591029638772400,
+      "sha256": "93f59910615191f544abc3bba1287fd6ede240f805e0db525f6153bb0e99f9f5"
+    },
+    {
+      "relative_path": "拾光里 - 一直下雨的星期天 (拾光里Remix).flac",
+      "kind": "file",
+      "size": 24448708,
+      "mtime_ns": 1795609542010864100,
+      "sha256": "10f242e3b94aaa1b4d4cb8914b10c414cf335e995980ecbc8833d0651eca50ea"
+    },
+    {
+      "relative_path": "无损音乐_曾引领流行乐坛的世纪金曲_粤语歌时代的经典精选.m4a",
+      "kind": "file",
+      "size": 22244058,
+      "mtime_ns": 1795609542068852800,
+      "sha256": "c64e7fe1d8d745e6a2bf1d65a913bf2e08a00c5551b806254d54e4a413d07fbe"
+    },
+    {
+      "relative_path": "暗杠 - 吐鲁番女孩.flac",
+      "kind": "file",
+      "size": 23164505,
+      "mtime_ns": 1795609542108587800,
+      "sha256": "315e81e488b45efb4b9ba226cdd8ae0ee45e14d3eb82487de5b7514642001b8c"
+    },
+    {
+      "relative_path": "暗杠 - 吐鲁番女孩.jpg",
+      "kind": "file",
+      "size": 35653,
+      "mtime_ns": 1795591029880234700,
+      "sha256": "3c1f89e204048e111b9d9e852111281399dfbdc947dffa63257a3a90713ba1d2"
+    },
+    {
+      "relative_path": "曹寅 - 我们的冒险.flac",
+      "kind": "file",
+      "size": 28882261,
+      "mtime_ns": 1795609542133630600,
+      "sha256": "b06e1ec1437558acfc328a31ee9d33c6f033c0d52ce86a27c751a904e3897e00"
+    },
+    {
+      "relative_path": "曹寅 - 我们的冒险.jpg",
+      "kind": "file",
+      "size": 174547,
+      "mtime_ns": 1795591029886177100,
+      "sha256": "7773aee220811d6dec4338a9dd765af09265ef6c4766b02491ce6c2fa920f354"
+    },
+    {
+      "relative_path": "朱哲琴 - 一个真实的故事.flac",
+      "kind": "file",
+      "size": 31252922,
+      "mtime_ns": 1795609542263958500,
+      "sha256": "769aa553b24650ba34b9c92f4497c2b5e19e9a43f516dff30381d3af00ef0b83"
+    },
+    {
+      "relative_path": "朱哲琴 - 一个真实的故事.jpg",
+      "kind": "file",
+      "size": 74448,
+      "mtime_ns": 1795591029894909300,
+      "sha256": "f841295ead980c588bf617bf873a6758e7b2c287046547128e2a023381631800"
+    },
+    {
+      "relative_path": "朴冉 - 妒.flac",
+      "kind": "file",
+      "size": 44959155,
+      "mtime_ns": 1795609542333898300,
+      "sha256": "847d08674fb0046fb79e64dcdac9b4e58012ab4baf59f587fcb9fc8c6ac991ff"
+    },
+    {
+      "relative_path": "朴冉 - 妒.jpg",
+      "kind": "file",
+      "size": 273687,
+      "mtime_ns": 1795591029901321000,
+      "sha256": "52c8438f1703707d8f0c62e9d73b05f30810ed774892811e934f65050ccbb610"
+    },
+    {
+      "relative_path": "朴树 - 平凡之路.jpg",
+      "kind": "file",
+      "size": 648631,
+      "mtime_ns": 1795591029910847100,
+      "sha256": "ced536436a921c392e5992fa2580d36fc24abc22987884ba436ce1047fddd755"
+    },
+    {
+      "relative_path": "朴树 - 平凡之路.lrc",
+      "kind": "file",
+      "size": 1899,
+      "mtime_ns": 1795591029917360500,
+      "sha256": "cad5606d9987bb52f1341e903c6c2c1e7455f2a44c3205fcec34dd5bb3667584"
+    },
+    {
+      "relative_path": "朴树 - 平凡之路.mp3",
+      "kind": "file",
+      "size": 11807899,
+      "mtime_ns": 1795609542363577500,
+      "sha256": "c9cc302783450e272df21350ef8ed38bf1d75b8e6e9dd51aa5985f71c2be5eb3"
+    },
+    {
+      "relative_path": "李克勤 - 护花使者.flac",
+      "kind": "file",
+      "size": 24598413,
+      "mtime_ns": 1795609542409291500,
+      "sha256": "ff482a8f784049a8e6c608774dcf9a4b46f8106e7c6127e4f317223326592efe"
+    },
+    {
+      "relative_path": "李克勤 - 护花使者.jpg",
+      "kind": "file",
+      "size": 14452,
+      "mtime_ns": 1795591029969987700,
+      "sha256": "7b2143f2a87a03bfe5cae8887f7aa9766805039ffae3e7eccf86aec9f3bdb92b"
+    },
+    {
+      "relative_path": "李克勤 - 护花使者.lrc",
+      "kind": "file",
+      "size": 1489,
+      "mtime_ns": 1795608969463885200,
+      "sha256": "f3e8c94b4bd80e0c66eca3b8b4b4a35cc9ff5cbd4716851b13d7404ca18adb5f"
+    },
+    {
+      "relative_path": "李宗盛 - 凡人歌.flac",
+      "kind": "file",
+      "size": 25077120,
+      "mtime_ns": 1795609542444497300,
+      "sha256": "855714f74e2f88871b989c00c3e7413ade13101ca18d967d41205fcc7209e7a9"
+    },
+    {
+      "relative_path": "李宗盛 - 凡人歌.jpg",
+      "kind": "file",
+      "size": 36218,
+      "mtime_ns": 1795591029975992600,
+      "sha256": "c423ac6fa8f847e217a9520de0f6bba50fe255e572e4a20c7cf7af6676caaa6c"
+    },
+    {
+      "relative_path": "李宗盛 - 凡人歌.lrc",
+      "kind": "file",
+      "size": 1003,
+      "mtime_ns": 1795591029981506500,
+      "sha256": "581ab8166d1c21d31c001e5efd129e98da4235631f2e5c9445800eac7cca136b"
+    },
+    {
+      "relative_path": "李宗盛 - 给自己的歌.flac",
+      "kind": "file",
+      "size": 30592485,
+      "mtime_ns": 1795609542506407400,
+      "sha256": "15b1712a09ebb2fb01bc9bee0491f01dae3de795d837c820b3f769115cd0b15b"
+    },
+    {
+      "relative_path": "李宗盛 - 给自己的歌.jpg",
+      "kind": "file",
+      "size": 133639,
+      "mtime_ns": 1795591030041290800,
+      "sha256": "ed125092783f9c33792bb6a12be4ec9d1f9990566c3e35c4ef405aafc3eb69ae"
+    },
+    {
+      "relative_path": "李宗盛 - 给自己的歌.lrc",
+      "kind": "file",
+      "size": 1715,
+      "mtime_ns": 1795591030050273700,
+      "sha256": "e2eb645a2bf8b3995b3c4663a861d5f0cd8db6f8179d701eeca7e3a2854aa2ff"
+    },
+    {
+      "relative_path": "李玉刚 - 清明上河图.flac",
+      "kind": "file",
+      "size": 31904654,
+      "mtime_ns": 1795609542570693000,
+      "sha256": "1e3d4bdf496c38e3ee11b47d241494a1a7d1e458126eb5a0a3dd801d762b7fd0"
+    },
+    {
+      "relative_path": "李玉刚 - 清明上河图.jpg",
+      "kind": "file",
+      "size": 186021,
+      "mtime_ns": 1795591030335321900,
+      "sha256": "594e971c26a617197ce22c5318b19b796b348e8ba3fa964bbdae3a26286f35af"
+    },
+    {
+      "relative_path": "李玉刚 - 清明上河图.lrc",
+      "kind": "file",
+      "size": 1739,
+      "mtime_ns": 1795591030340582400,
+      "sha256": "6cc4fc85ce4ae23269c17f4cc56738be139ba95ed97864633cfa600ce6126ff0"
+    },
+    {
+      "relative_path": "李玉刚 - 赤伶.flac",
+      "kind": "file",
+      "size": 64746993,
+      "mtime_ns": 1795609542668096800,
+      "sha256": "f8d054aa531fdb39e0f39214db2b3b9263c7089da2ab0a4c3497690942b59095"
+    },
+    {
+      "relative_path": "李玉刚 - 赤伶.jpg",
+      "kind": "file",
+      "size": 1035106,
+      "mtime_ns": 1795591030396700300,
+      "sha256": "2a530e45c2476272d2a5645a8515658060821f59d47105018697f06acc9312f9"
+    },
+    {
+      "relative_path": "李玉刚 - 赤伶.lrc",
+      "kind": "file",
+      "size": 979,
+      "mtime_ns": 1795591030402708500,
+      "sha256": "818f7f3b884d68b79790abab1b599fb03ae48c30864ab22f95f83945cb9a0e55"
+    },
+    {
+      "relative_path": "李玲玉 - 女儿情.jpg",
+      "kind": "file",
+      "size": 14748,
+      "mtime_ns": 1795591030502680700,
+      "sha256": "b3912b666c8f1284d7c4d3e3672ba81c9fdf1fcca2aed9f2b2e624e127b9e9c8"
+    },
+    {
+      "relative_path": "李玲玉 - 女儿情.mp3",
+      "kind": "file",
+      "size": 10911017,
+      "mtime_ns": 1795609542761688600,
+      "sha256": "cef7a51af3f6e1e4c8f5a3601e45e11aacbde07ec6be29cffb47224ce1fbfc59"
+    },
+    {
+      "relative_path": "李翊君 - 雨蝶.flac",
+      "kind": "file",
+      "size": 25597710,
+      "mtime_ns": 1795609542930226700,
+      "sha256": "f9a3ea4877491cae3a9bb07e64f952b073c0beb047ad564561e3ba22bb4c0685"
+    },
+    {
+      "relative_path": "李翊君 - 雨蝶.jpg",
+      "kind": "file",
+      "size": 829310,
+      "mtime_ns": 1795591030508781500,
+      "sha256": "199e52d026d4d313e40a4eb580d5a1b19a8bc7436a3799628f7178b5d16faa7d"
+    },
+    {
+      "relative_path": "李翊君 - 雨蝶.lrc",
+      "kind": "file",
+      "size": 3672,
+      "mtime_ns": 1795591030513789000,
+      "sha256": "ee1832b6588a50259819124949e0ce83f2aabf7308216b59b580766179b5e91f"
+    },
+    {
+      "relative_path": "杨千嬅 - 野孩子.flac",
+      "kind": "file",
+      "size": 24997469,
+      "mtime_ns": 1795609542981693700,
+      "sha256": "ed26d47444e0bb26dafefa97a4f4a0093a187791caeeca3f33d7f208a8b1b3e9"
+    },
+    {
+      "relative_path": "杨千嬅 - 野孩子.jpg",
+      "kind": "file",
+      "size": 53296,
+      "mtime_ns": 1795591030645409200,
+      "sha256": "9d6cfaffe59f78f748185ff6ee7f4cfd57297af528c5f54f2238ac3aaf9f1ab5"
+    },
+    {
+      "relative_path": "杨千嬅 - 野孩子.lrc",
+      "kind": "file",
+      "size": 1819,
+      "mtime_ns": 1795591030652997800,
+      "sha256": "f121dfb56d256826a3d8c36cc86230176b7d8c08fa691256e5f39985608e7e66"
+    },
+    {
+      "relative_path": "杨瑾 - 彝族舞曲.flac",
+      "kind": "file",
+      "size": 37128055,
+      "mtime_ns": 1795609543033936400,
+      "sha256": "0fd65543d94417a08940532c53b6e7f97f2b1263c31d0fb3d5ccadffc92b874f"
+    },
+    {
+      "relative_path": "杨瑾 - 彝族舞曲.jpg",
+      "kind": "file",
+      "size": 23051,
+      "mtime_ns": 1795591030816699900,
+      "sha256": "2e801ef7f0e1161a1a17686eb128142f8c3a93b26548f02180bf539219587143"
+    },
+    {
+      "relative_path": "林一卡 - 撒野.flac",
+      "kind": "file",
+      "size": 51219770,
+      "mtime_ns": 1795609543086454900,
+      "sha256": "1993771d62c57cb5fca54327b601ca570a9c3b4c0bfc271dcc4afa416ab016e2"
+    },
+    {
+      "relative_path": "林一卡 - 撒野.jpg",
+      "kind": "file",
+      "size": 86535,
+      "mtime_ns": 1795591030822600500,
+      "sha256": "2203c0c6c7201ff2985b9aa2a0b6aa783e539ce7d2314834cf70ac29beeee183"
+    },
+    {
+      "relative_path": "林俊杰 - 修炼爱情.flac",
+      "kind": "file",
+      "size": 33591034,
+      "mtime_ns": 1795609543139308200,
+      "sha256": "3425c7aacfa43b1c963ed021c4384f1fdfb6e6219fb64c7dc7f65f0281d7bc54"
+    },
+    {
+      "relative_path": "林俊杰 - 修炼爱情.jpg",
+      "kind": "file",
+      "size": 135017,
+      "mtime_ns": 1795591030827915500,
+      "sha256": "86dcc5c3e799f65030f518a9893ea8db66e0f7282f2da4092466bec521946a6c"
+    },
+    {
+      "relative_path": "林俊杰 - 修炼爱情.lrc",
+      "kind": "file",
+      "size": 2680,
+      "mtime_ns": 1795591030832573900,
+      "sha256": "0a2b1da2f086906885dc8de2037313a9d21ce00546195d40ef8ff1857b8a784e"
+    },
+    {
+      "relative_path": "林俊杰 - 杀手.flac",
+      "kind": "file",
+      "size": 33976047,
+      "mtime_ns": 1795609543194034900,
+      "sha256": "9fa8c4c41a7d590b85a12bed04fb28979b180096e0d0922e33b60bc2a018f983"
+    },
+    {
+      "relative_path": "林俊杰 - 杀手.jpg",
+      "kind": "file",
+      "size": 37908,
+      "mtime_ns": 1795591030900545900,
+      "sha256": "af901aa9168022cd1bd1f50921cdab6b6ea6004a45d38d476c64e43007b1ac82"
+    },
+    {
+      "relative_path": "林俊杰 - 杀手.lrc",
+      "kind": "file",
+      "size": 1406,
+      "mtime_ns": 1795591030905039700,
+      "sha256": "005f7857903a46a130cf1c1439d818004b3b10a60f536097a7a1e9e1b58fc961"
+    },
+    {
+      "relative_path": "林俊杰 - 江南.flac",
+      "kind": "file",
+      "size": 33023711,
+      "mtime_ns": 1795609543373632400,
+      "sha256": "405a5d263419244e915ea535b5436a44eb5586611ee5f29ff3087e129c6b1f23"
+    },
+    {
+      "relative_path": "林俊杰 - 江南.jpg",
+      "kind": "file",
+      "size": 1499061,
+      "mtime_ns": 1795591030958946400,
+      "sha256": "5288d5b2a10a462bf26b149d4ed09884252a5546c6b9cb1239b0ca1820e7e4f3"
+    },
+    {
+      "relative_path": "林俊杰 - 江南.lrc",
+      "kind": "file",
+      "size": 1596,
+      "mtime_ns": 1795591030963949000,
+      "sha256": "e348dc41537d14057a18792beb9584a6d4c3f75d9077593d45d9e44372a5fb6e"
+    },
+    {
+      "relative_path": "林志炫 - 凤凰花开的路口.flac",
+      "kind": "file",
+      "size": 22820714,
+      "mtime_ns": 1795609543412932400,
+      "sha256": "fe2ae1e41cf9952b5ded4eb6137a62c072f5e7a95d6bc1eb7e77d5f519c03396"
+    },
+    {
+      "relative_path": "林志炫 - 凤凰花开的路口.jpg",
+      "kind": "file",
+      "size": 194865,
+      "mtime_ns": 1795591031019331800,
+      "sha256": "a6f63439df5fade0a0af3abacd59d42be07951e03755d18e0f1558b5e927c7b9"
+    },
+    {
+      "relative_path": "林志炫 - 凤凰花开的路口.lrc",
+      "kind": "file",
+      "size": 1349,
+      "mtime_ns": 1795608977848762100,
+      "sha256": "c21eb495881ca0b629b7c59bbafa2811670b68965e239e64c133be8d1c96c3ef"
+    },
+    {
+      "relative_path": "林海 - 琵琶语.flac",
+      "kind": "file",
+      "size": 21908485,
+      "mtime_ns": 1795609543489083500,
+      "sha256": "8d7791949bb08c63ebbc5f1cb0307580ccd0860ed3449cc5cfc497fe2ea63a5e"
+    },
+    {
+      "relative_path": "林海 - 琵琶语.jpg",
+      "kind": "file",
+      "size": 101669,
+      "mtime_ns": 1795591031027441000,
+      "sha256": "ed1f0059db4906f974a60b26120f4861a113475b8a2a8031eb552e729841e8f6"
+    },
+    {
+      "relative_path": "柯受良 - 大哥.jpg",
+      "kind": "file",
+      "size": 209134,
+      "mtime_ns": 1795591031033952500,
+      "sha256": "8777a087641fcc28df3d687ae505dd46f011f2ab25e442160fb05ec4ee23ab40"
+    },
+    {
+      "relative_path": "柯受良 - 大哥.mp3",
+      "kind": "file",
+      "size": 11360803,
+      "mtime_ns": 1795609543514531800,
+      "sha256": "5c7b59dccd7d6d66b2edad988406a4ea7af8cf61d40a9f497129c83be5f7541a"
+    },
+    {
+      "relative_path": "梁咏琪 - 错过.flac",
+      "kind": "file",
+      "size": 28129281,
+      "mtime_ns": 1795609543566102300,
+      "sha256": "48819345b7545dc6bb35623f6b408d12fd50fae5886854de94693cce5696efe9"
+    },
+    {
+      "relative_path": "梁咏琪 - 错过.jpg",
+      "kind": "file",
+      "size": 60984,
+      "mtime_ns": 1795591031040956500,
+      "sha256": "46ae461cd26073b6d524226a1ed9536d3e2487531b8d3cbc5971e2a0c4947dcd"
+    },
+    {
+      "relative_path": "梁咏琪, 古巨基 - 许愿.flac",
+      "kind": "file",
+      "size": 54674313,
+      "mtime_ns": 1795609543608158200,
+      "sha256": "1e6c246b19e24c14335372e0eb564522033f3150c1cedcd4b4512bb5593f6eb4"
+    },
+    {
+      "relative_path": "梁咏琪, 古巨基 - 许愿.jpg",
+      "kind": "file",
+      "size": 35815,
+      "mtime_ns": 1795591031047956800,
+      "sha256": "a84dea498a52b81ea88a6583b6b519fd185f2559d4a8b806f2f81abece15c076"
+    },
+    {
+      "relative_path": "梁咏琪, 古巨基 - 许愿.lrc",
+      "kind": "file",
+      "size": 931,
+      "mtime_ns": 1795591031052968900,
+      "sha256": "98bab92f88da85ed4b8fdfd0ca2cd481b05ee407b34a1b9d9b0f419417912b7e"
+    },
+    {
+      "relative_path": "梦然 - 少年.flac",
+      "kind": "file",
+      "size": 29642876,
+      "mtime_ns": 1795609543643776700,
+      "sha256": "dee0d44829e65d2f28859e3796540a4f3a82136cda791359a765ad87e71ad43b"
+    },
+    {
+      "relative_path": "梦然 - 少年.jpg",
+      "kind": "file",
+      "size": 76785,
+      "mtime_ns": 1795591031108569600,
+      "sha256": "8be9ce3559e32d596ec2fce71291ceb4d510380fdccfe626e8edc930da54d4ad"
+    },
+    {
+      "relative_path": "梦然 - 少年.lrc",
+      "kind": "file",
+      "size": 18060,
+      "mtime_ns": 1795591031114570900,
+      "sha256": "d2ca30ab3435d303055c456eca2fe7ac298e0da401b996bc787ffa0db0f4a748"
+    },
+    {
+      "relative_path": "毛不易 - 一荤一素.flac",
+      "kind": "file",
+      "size": 24703888,
+      "mtime_ns": 1795609543682236000,
+      "sha256": "18142519e1c68dbc5bc21b23d1b53371d912208c3a6e6f9ac8039f5b4de4d08b"
+    },
+    {
+      "relative_path": "毛不易 - 一荤一素.jpg",
+      "kind": "file",
+      "size": 217139,
+      "mtime_ns": 1795591031122065100,
+      "sha256": "17347b75c06341b16b30b2667d31d220a7bf51d74e8ab3fb7acb2d4046212589"
+    },
+    {
+      "relative_path": "毛不易 - 一荤一素.lrc",
+      "kind": "file",
+      "size": 1213,
+      "mtime_ns": 1795591031127792000,
+      "sha256": "02d943a1973056f46467d7b4a4edfef94647f057937f516ad555ab1630b92494"
+    },
+    {
+      "relative_path": "毛不易 - 东北民谣.flac",
+      "kind": "file",
+      "size": 27720325,
+      "mtime_ns": 1795609543834064500,
+      "sha256": "8a458be01e597800781519f78930f601b1f7d4209ab8834fe99491565e643670"
+    },
+    {
+      "relative_path": "毛不易 - 东北民谣.jpg",
+      "kind": "file",
+      "size": 4866,
+      "mtime_ns": 1795591031181405800,
+      "sha256": "702925627cb18294b2defd95c6218725265c692945705a35463c1bf83be718f2"
+    },
+    {
+      "relative_path": "毛不易 - 东北民谣.lrc",
+      "kind": "file",
+      "size": 1078,
+      "mtime_ns": 1795591031186637400,
+      "sha256": "417679115c178c1649b2631538d8873b446026dbc8b7d2a43c44a73433b4b055"
+    },
+    {
+      "relative_path": "毛不易 - 像我这样的人.flac",
+      "kind": "file",
+      "size": 21176165,
+      "mtime_ns": 1795609543903981100,
+      "sha256": "bd98b7f56510f6ca6473c423fefeb9dcc9904dc52aefee21cca84c2cfad5ddbb"
+    },
+    {
+      "relative_path": "毛不易 - 像我这样的人.jpg",
+      "kind": "file",
+      "size": 217139,
+      "mtime_ns": 1795591031476216000,
+      "sha256": "17347b75c06341b16b30b2667d31d220a7bf51d74e8ab3fb7acb2d4046212589"
+    },
+    {
+      "relative_path": "毛不易 - 像我这样的人.lrc",
+      "kind": "file",
+      "size": 1460,
+      "mtime_ns": 1795591031483215800,
+      "sha256": "e9253cfc587c6c5492ded8ee5af98e0819ee0acfbfb780b8e3be15ef44f29d68"
+    },
+    {
+      "relative_path": "毛不易 - 如果有一天我变得很有钱.flac",
+      "kind": "file",
+      "size": 19625476,
+      "mtime_ns": 1795609543936866000,
+      "sha256": "5eb2fbb51e190627c52f180d2cf7a7baf406c3a141db899144565911b140b36d"
+    },
+    {
+      "relative_path": "毛不易 - 如果有一天我变得很有钱.jpg",
+      "kind": "file",
+      "size": 217139,
+      "mtime_ns": 1795591031611319700,
+      "sha256": "17347b75c06341b16b30b2667d31d220a7bf51d74e8ab3fb7acb2d4046212589"
+    },
+    {
+      "relative_path": "毛不易 - 如果有一天我变得很有钱.lrc",
+      "kind": "file",
+      "size": 1618,
+      "mtime_ns": 1795591031617892700,
+      "sha256": "773808541435f7906d92a56f29b76b52567760b80a8f1548f7abd8093a0c9985"
+    },
+    {
+      "relative_path": "毛不易 - 无名的人.flac",
+      "kind": "file",
+      "size": 55243161,
+      "mtime_ns": 1795609544051085200,
+      "sha256": "d2bfb7526c5420c94bc8bfd29df442e8034158fa452ebbc331f730010f0ed611"
+    },
+    {
+      "relative_path": "毛不易 - 无名的人.jpg",
+      "kind": "file",
+      "size": 524930,
+      "mtime_ns": 1795591031676901800,
+      "sha256": "8875f81637a4a449bc2ae64255cd870ba947e8647daf1276b356df13c54fdc00"
+    },
+    {
+      "relative_path": "毛不易 - 无名的人.lrc",
+      "kind": "file",
+      "size": 1851,
+      "mtime_ns": 1795591031682903700,
+      "sha256": "bbcb9fa4c09cb7b6146639cd30e0c94d28324a81dd305464c3d301725dacf7e2"
+    },
+    {
+      "relative_path": "民乐 - 金蛇狂舞.jpg",
+      "kind": "file",
+      "size": 508837,
+      "mtime_ns": 1795591031757210000,
+      "sha256": "9072ff47e32c2c21bc7ff3fa8c653406a1c1ad42ce3ea6f2bf6f7cc793a0648c"
+    },
+    {
+      "relative_path": "民乐 - 金蛇狂舞.mp3",
+      "kind": "file",
+      "size": 12251878,
+      "mtime_ns": 1795609544081706900,
+      "sha256": "3e0fe92c6950bb64c947678b97eda7dea8ccdb5330331dae25949a38e65d12da"
+    },
+    {
+      "relative_path": "汗德尕乐队 - 金棘草（小草）.flac",
+      "kind": "file",
+      "size": 27800422,
+      "mtime_ns": 1795609544113943600,
+      "sha256": "e5c7adac340c03a45b3835d2d93d7857d08182865f3f5b81c01f2a0a4ca72523"
+    },
+    {
+      "relative_path": "汗德尕乐队 - 金棘草（小草）.jpg",
+      "kind": "file",
+      "size": 213262,
+      "mtime_ns": 1795591031766822100,
+      "sha256": "b0e617ac9126a1bbc1d1429a4e0045f651a8dfa0c0930c110ce0e151b9c6688a"
+    },
+    {
+      "relative_path": "江美琪 - 那年的情书.flac",
+      "kind": "file",
+      "size": 30805722,
+      "mtime_ns": 1795609544143994900,
+      "sha256": "053615931aeb4ca8f235a867ecbb9e813946b4f0bcf2718999a1e680750663ef"
+    },
+    {
+      "relative_path": "江美琪 - 那年的情书.jpg",
+      "kind": "file",
+      "size": 246855,
+      "mtime_ns": 1795591031775618600,
+      "sha256": "06bf15df14b60d5fcd13228623f053aa14fdfd6b9e86658d3214584417489f55"
+    },
+    {
+      "relative_path": "江美琪 - 那年的情书.lrc",
+      "kind": "file",
+      "size": 1492,
+      "mtime_ns": 1795608998792244100,
+      "sha256": "23f80001fb933905167d15837c293bbbad6b2bc5e41dc4155c08b750f7b8557f"
+    },
+    {
+      "relative_path": "汪峰 - 北京北京.flac",
+      "kind": "file",
+      "size": 33271113,
+      "mtime_ns": 1795609544208168600,
+      "sha256": "c15054189365673129e0ba6bf4730e9469cb4195b6d9b3b30aa8f12406cf679a"
+    },
+    {
+      "relative_path": "汪峰 - 北京北京.jpg",
+      "kind": "file",
+      "size": 1179282,
+      "mtime_ns": 1795591031784630500,
+      "sha256": "8a375192853345ce04ac8b1310ca57f937901b1d0f641be566613fa60c8f6c1e"
+    },
+    {
+      "relative_path": "汪峰 - 北京北京.lrc",
+      "kind": "file",
+      "size": 1456,
+      "mtime_ns": 1795591031789136900,
+      "sha256": "6bf0c7cc1a2afae528a4ac375e141e664b038b91198b053d40040b375d7a3438"
+    },
+    {
+      "relative_path": "潘玮柏, 徐洁儿 - Tell Me.flac",
+      "kind": "file",
+      "size": 32867794,
+      "mtime_ns": 1795609544259011000,
+      "sha256": "c7b3e1d79d07b21941d0a040dcd1b7062619d557bfb32d8975158af5bb91dbd5"
+    },
+    {
+      "relative_path": "潘玮柏, 徐洁儿 - Tell Me.jpg",
+      "kind": "file",
+      "size": 1726923,
+      "mtime_ns": 1795591032137319900,
+      "sha256": "89b2e7313208fefc29c88037092ddefc0fa3fa1f20a83f8b4471e0e03681de67"
+    },
+    {
+      "relative_path": "潘玮柏, 徐洁儿 - Tell Me.lrc",
+      "kind": "file",
+      "size": 3405,
+      "mtime_ns": 1795591032144458200,
+      "sha256": "57dd7ca1a4222534a2466ae557872f76d25b325f684f38a509235f514a3f33cf"
+    },
+    {
+      "relative_path": "灼夭, 小田音乐社 - 胡同谣.flac",
+      "kind": "file",
+      "size": 60146561,
+      "mtime_ns": 1795609544334120900,
+      "sha256": "ddcd0f8535ec5f721ff1033511b0293e4f17ad0e480759a007529f04b3fdf54b"
+    },
+    {
+      "relative_path": "灼夭, 小田音乐社 - 胡同谣.jpg",
+      "kind": "file",
+      "size": 90355,
+      "mtime_ns": 1795591032239977700,
+      "sha256": "11d84ab6eee958717dcfcf9bfd72e8b5e8d84cc6b637acafb2ff057ea54f33a1"
+    },
+    {
+      "relative_path": "狼戈 - 苹果香－狼戈.jpg",
+      "kind": "file",
+      "size": 1771462,
+      "mtime_ns": 1795591032253095800,
+      "sha256": "9b1a6ca6866c338aa5595d1afc6cd2db97992ab9911cc252ec07fcf586b4d1ad"
+    },
+    {
+      "relative_path": "狼戈 - 苹果香－狼戈.mp3",
+      "kind": "file",
+      "size": 10781685,
+      "mtime_ns": 1795609544431750100,
+      "sha256": "cd650372e7fa6f4f27d39ad1ba5e03f917e6de0437bd717a4359f77beee77c91"
+    },
+    {
+      "relative_path": "王力宏 - 天地龙鳞.jpg",
+      "kind": "file",
+      "size": 11246,
+      "mtime_ns": 1795591032272104400,
+      "sha256": "977c98393c4e727d9d3ffada463d929725a384544dd4f63d1df889e0f3b63495"
+    },
+    {
+      "relative_path": "王力宏 - 天地龙鳞.lrc",
+      "kind": "file",
+      "size": 1168,
+      "mtime_ns": 1795591032278164100,
+      "sha256": "1569557fd87207aeead66824e3198eef730d6417395f8cc07ec2a435f1849c37"
+    },
+    {
+      "relative_path": "王力宏 - 天地龙鳞.m4a",
+      "kind": "file",
+      "size": 3544680,
+      "mtime_ns": 1795609544463845500,
+      "sha256": "ac692edbb3f67b86bfe9b982bc329d0d3503cd5e5eb32cd7112f9452b2d1b277"
+    },
+    {
+      "relative_path": "王力宏 - 让我取暖.flac",
+      "kind": "file",
+      "size": 31281178,
+      "mtime_ns": 1795609544601885900,
+      "sha256": "1ac2038ee06a35919f4e4272952cd8c79fdb5baa5995841475fd139c4b981972"
+    },
+    {
+      "relative_path": "王力宏 - 让我取暖.jpg",
+      "kind": "file",
+      "size": 152200,
+      "mtime_ns": 1795591032296907700,
+      "sha256": "730a82abdbb7b65bbceebd7f052a89033e921d6caa8c0c3220098c1444a80603"
+    },
+    {
+      "relative_path": "王力宏 - 让我取暖.lrc",
+      "kind": "file",
+      "size": 1743,
+      "mtime_ns": 1795591032301899700,
+      "sha256": "3e8275e4e1cd55550023e28b1888296c53d293b810e50955def7a73b57832291"
+    },
+    {
+      "relative_path": "王朝1982, 宝石Gem - 人生碰碰碰.flac",
+      "kind": "file",
+      "size": 42897359,
+      "mtime_ns": 1795609544672203500,
+      "sha256": "d5be69e81b3e282da83b1844691dd1392121202a3fa1e4116ca55d366ae8e169"
+    },
+    {
+      "relative_path": "王朝1982, 宝石Gem - 人生碰碰碰.jpg",
+      "kind": "file",
+      "size": 863104,
+      "mtime_ns": 1795591032354851500,
+      "sha256": "8c510e4c2e73adf83b0418d5eee7701ed58a6ca1d8e7d08193c803bbefbae3fc"
+    },
+    {
+      "relative_path": "王杰 - 我是真的爱上你.flac",
+      "kind": "file",
+      "size": 33548275,
+      "mtime_ns": 1795609544723963500,
+      "sha256": "95d2b5e0da8535ece64d770cca81690d2f11f114fc89b45a33bcbd7cdcbcc6b1"
+    },
+    {
+      "relative_path": "王杰 - 我是真的爱上你.jpg",
+      "kind": "file",
+      "size": 838565,
+      "mtime_ns": 1795591032361735200,
+      "sha256": "a3ac23dbf3827e39330c5a74d5f03306a9ba82b6561c07a01d21cafd30250a17"
+    },
+    {
+      "relative_path": "王杰 - 我是真的爱上你.lrc",
+      "kind": "file",
+      "size": 1657,
+      "mtime_ns": 1795591032368734700,
+      "sha256": "de801304393bebb5d6f35333ed124c690a52c37d576f1c83f068200752ce533d"
+    },
+    {
+      "relative_path": "王若琳 - 亲密爱人.jpg",
+      "kind": "file",
+      "size": 76281,
+      "mtime_ns": 1795591032526849900,
+      "sha256": "df036023779aaf26e7e2d933ec11c7ff9e6c69851b422de621ab6eadf43c4972"
+    },
+    {
+      "relative_path": "王若琳 - 亲密爱人.lrc",
+      "kind": "file",
+      "size": 1196,
+      "mtime_ns": 1795609024601655000,
+      "sha256": "4faf550b138a4d489faf0708d2c6b31708670550ade08486928771235cbba6cc"
+    },
+    {
+      "relative_path": "王若琳 - 亲密爱人.mp3",
+      "kind": "file",
+      "size": 11300195,
+      "mtime_ns": 1795609544733783900,
+      "sha256": "45c46ed6799033bd02fc5cc9a2caf8c72e814e0a4be4c4014599011cbb157d57"
+    },
+    {
+      "relative_path": "王菲 - 如愿.flac",
+      "kind": "file",
+      "size": 50617122,
+      "mtime_ns": 1795609544796315400,
+      "sha256": "fe5e0e13fb9022691339d03060fa80016f7ad0eb055dbe9beaeeab1f92b7c8d2"
+    },
+    {
+      "relative_path": "王菲 - 如愿.jpg",
+      "kind": "file",
+      "size": 128412,
+      "mtime_ns": 1795591032532857300,
+      "sha256": "83575a3534faad474b4d02764378e49d4e0910d3f8e8dd2cd9c2b8c62e1ed8b5"
+    },
+    {
+      "relative_path": "王菲 - 如愿.lrc",
+      "kind": "file",
+      "size": 1581,
+      "mtime_ns": 1795591032538857300,
+      "sha256": "0a2d235f71b5f5ffc61c6846535c6c1cc448370e99bd40c55cb4e0e29ed2e6c0"
+    },
+    {
+      "relative_path": "王贰浪 - 小镇英雄青年.flac",
+      "kind": "file",
+      "size": 40692502,
+      "mtime_ns": 1795609544883963100,
+      "sha256": "b3f3e09e58f56f7fb70bb523e9db5a5a7794a81980dd754ab85ccfbb249cbf3c"
+    },
+    {
+      "relative_path": "王贰浪 - 小镇英雄青年.jpg",
+      "kind": "file",
+      "size": 432759,
+      "mtime_ns": 1795591032617808600,
+      "sha256": "c89f03af897adf023509aee4fa246c0d91bde1e35084ab5743ab3ed51ea9f72b"
+    },
+    {
+      "relative_path": "田馥甄无损专辑.m4a",
+      "kind": "file",
+      "size": 257209237,
+      "mtime_ns": 1795609545224610500,
+      "sha256": "1ec3c91cdfe6571347d2ded0ab8163dacde81d1cc3d07a86469aaf6d5f339e63"
+    },
+    {
+      "relative_path": "直火帮 Straight Fire Gang - 拖延症.flac",
+      "kind": "file",
+      "size": 25844002,
+      "mtime_ns": 1795609545310675600,
+      "sha256": "2b9644805ed37b1976634701f96383a549e4cf15222253a359b6350ba182d814"
+    },
+    {
+      "relative_path": "直火帮 Straight Fire Gang - 拖延症.jpg",
+      "kind": "file",
+      "size": 444722,
+      "mtime_ns": 1795591032702091900,
+      "sha256": "6a6d0b04458f8d47ce4961d65c1648f5d315be867160859e46b22718a5cd3129"
+    },
+    {
+      "relative_path": "秀仁其梅格 - 额吉的故乡.flac",
+      "kind": "file",
+      "size": 28688069,
+      "mtime_ns": 1795609545399621100,
+      "sha256": "2de97933e506cfbbc1854589ef56e312ac7dc97c589f66c5ca348542c90a5a35"
+    },
+    {
+      "relative_path": "秀仁其梅格 - 额吉的故乡.jpg",
+      "kind": "file",
+      "size": 325785,
+      "mtime_ns": 1795591032709104000,
+      "sha256": "30bc6e9d26fa33bfe5eeb87d92598a641f407eb176d3c5450d3df17d8e258030"
+    },
+    {
+      "relative_path": "程响 - 云底人间.flac",
+      "kind": "file",
+      "size": 35596843,
+      "mtime_ns": 1795609545533910300,
+      "sha256": "57d9e5a94388f663862873428b70a2c296d4c908a12f7edbd10b33262941b835"
+    },
+    {
+      "relative_path": "程响 - 云底人间.jpg",
+      "kind": "file",
+      "size": 74175,
+      "mtime_ns": 1795591032717095800,
+      "sha256": "0482ea348628fd31f15710403fe8606e8a404e1bbe2d519d604c876eceb5ea16"
+    },
+    {
+      "relative_path": "程响 - 云底人间.lrc",
+      "kind": "file",
+      "size": 950,
+      "mtime_ns": 1795591032724095700,
+      "sha256": "d14efd58aa3f9f1f9c87584813c740d09fbc09a4c6e91d413cf4b471aff555bd"
+    },
+    {
+      "relative_path": "筷子兄弟 - 老男孩.jpg",
+      "kind": "file",
+      "size": 11824,
+      "mtime_ns": 1795591033068205200,
+      "sha256": "4ea6c1be2bd7226c06c4eba00c407d3289bd554bd0b012d02cc26d67d0e282ea"
+    },
+    {
+      "relative_path": "筷子兄弟 - 老男孩.lrc",
+      "kind": "file",
+      "size": 2111,
+      "mtime_ns": 1795591033073218200,
+      "sha256": "daa46895f883a65823aa070c7a38d7b7d2ee52cda75e6141d179bd58d4d56e52"
+    },
+    {
+      "relative_path": "筷子兄弟 - 老男孩.m4a",
+      "kind": "file",
+      "size": 4989012,
+      "mtime_ns": 1795609545552661600,
+      "sha256": "367fccd73612da177a756e50b8882fe2f79ce8dbc25325adaa6fb669ab04a9d8"
+    },
+    {
+      "relative_path": "罗大佑 - 童年.flac",
+      "kind": "file",
+      "size": 24867715,
+      "mtime_ns": 1795609545632787600,
+      "sha256": "95b68db11f3db74bad375b8bbd2def2250c700587fb9a6cf6d9c3612fd1b0247"
+    },
+    {
+      "relative_path": "罗大佑 - 童年.jpg",
+      "kind": "file",
+      "size": 14418,
+      "mtime_ns": 1795591032846410900,
+      "sha256": "89103d5f51aa87a6fd3f10dc5cd0660e6ace838e0a46c5c6981f93f2f00fe18b"
+    },
+    {
+      "relative_path": "罗大佑 - 童年.lrc",
+      "kind": "file",
+      "size": 1880,
+      "mtime_ns": 1795591032853266900,
+      "sha256": "4cd14d3303fa0dffd7b134d790ddbe57186cd02e4f168cce898227f9920dc9e4"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东 (歌词版).jpg",
+      "kind": "file",
+      "size": 3692,
+      "mtime_ns": 1795591032624798000,
+      "sha256": "6f2b410e902f6e1c616fbd377d73d13b77ea811ebca7b0580b9a47afdbc036b3"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东 (歌词版).lrc",
+      "kind": "file",
+      "size": 2607,
+      "mtime_ns": 1795591032632796600,
+      "sha256": "b83726a28f2487b7b79d1e587c7cc2d60097434411e5bb06c6353ccbd7f9ec58"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东 (歌词版).m4a",
+      "kind": "file",
+      "size": 4119038,
+      "mtime_ns": 1795609545651234600,
+      "sha256": "13439688bc6ff5260c71ca8d24974f213f09b4e31d3c008d2a4fe9e4be05b0b3"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东.jpg",
+      "kind": "file",
+      "size": 149802,
+      "mtime_ns": 1795591032662796800,
+      "sha256": "d36fbe69db5ab4a723bb9dd74ebb09c36149114741b88b6b9bf3ddeb5eb85ad3"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东.lrc",
+      "kind": "file",
+      "size": 2607,
+      "mtime_ns": 1795591032682396900,
+      "sha256": "b83726a28f2487b7b79d1e587c7cc2d60097434411e5bb06c6353ccbd7f9ec58"
+    },
+    {
+      "relative_path": "罗大佑, 蒋志光 - 皇后大道东.m4a",
+      "kind": "file",
+      "size": 4220015,
+      "mtime_ns": 1795609545675973000,
+      "sha256": "39c4fd2fb1c581dae47b98c9eec5a94eb5cada8c7064fb12ed11bfab6cf39c0c"
+    },
+    {
+      "relative_path": "群星 - 莫扎特：土耳其进行曲.jpg",
+      "kind": "file",
+      "size": 590953,
+      "mtime_ns": 1795591032949061900,
+      "sha256": "2c3f00f44cdf3e8cb7d5e852d34fb90efb581c693b2666be7a251581278db8fe"
+    },
+    {
+      "relative_path": "群星 - 莫扎特：土耳其进行曲.mp3",
+      "kind": "file",
+      "size": 8483083,
+      "mtime_ns": 1795609545709380300,
+      "sha256": "e1700a4031eb62467829d630354605b11dcd371b0aac27bd6e37161eb5e9fa46"
+    },
+    {
+      "relative_path": "羽·泉 - 深呼吸.flac",
+      "kind": "file",
+      "size": 39502956,
+      "mtime_ns": 1795609545743905100,
+      "sha256": "289fd32d839d6d408b82a1c36712a1bf4adf49166802bd881545014ed83736b0"
+    },
+    {
+      "relative_path": "羽·泉 - 深呼吸.jpg",
+      "kind": "file",
+      "size": 316195,
+      "mtime_ns": 1795591032958065500,
+      "sha256": "d6381f02974993819dc500624931d2814dab8f77c5af9e2f1255c768a7ef9341"
+    },
+    {
+      "relative_path": "羽·泉 - 深呼吸.lrc",
+      "kind": "file",
+      "size": 1873,
+      "mtime_ns": 1795591032962728500,
+      "sha256": "512d1fb66f6aaddf3a4330958f70c39afffaa96fea1df86d567829fbfd2a75f0"
+    },
+    {
+      "relative_path": "胡歌 - 乌云然.flac",
+      "kind": "file",
+      "size": 28394687,
+      "mtime_ns": 1795609545843861600,
+      "sha256": "40fa6b3cd7a2896c945c5353ed485058c26b2266ead0bbbe740fc67d438015be"
+    },
+    {
+      "relative_path": "胡歌 - 乌云然.jpg",
+      "kind": "file",
+      "size": 491405,
+      "mtime_ns": 1795591033179081900,
+      "sha256": "45eb1ae1b208acb82eccb2f03a08e64cf970f5cd373dcac0553f2960b946de7a"
+    },
+    {
+      "relative_path": "胡歌 - 乌云然.lrc",
+      "kind": "file",
+      "size": 1271,
+      "mtime_ns": 1795591033185073200,
+      "sha256": "6864f96aa142f81bddffc6df185d4d5a26fa87eb614a53fdff0f4d6c6005cf95"
+    },
+    {
+      "relative_path": "花粥, 马雨阳 - 盗将行.flac",
+      "kind": "file",
+      "size": 21071253,
+      "mtime_ns": 1795609545993435800,
+      "sha256": "f89e005f1f0ecc29965cec7bc5765c0d7b5596583190ef236f4db812c4b2393f"
+    },
+    {
+      "relative_path": "花粥, 马雨阳 - 盗将行.jpg",
+      "kind": "file",
+      "size": 118810,
+      "mtime_ns": 1795591033222254000,
+      "sha256": "339fa677325fd5ea657e98bbc3b05858ab36ab3f3502b94e50d5a0b744774f8c"
+    },
+    {
+      "relative_path": "花粥, 马雨阳 - 盗将行.lrc",
+      "kind": "file",
+      "size": 1152,
+      "mtime_ns": 1795591033228255200,
+      "sha256": "3131d605265572e4684b68aa6580117a2b6d207f0ecef7b45e355d7110df2f89"
+    },
+    {
+      "relative_path": "莫文蔚 - 慢慢喜欢你.flac",
+      "kind": "file",
+      "size": 43863520,
+      "mtime_ns": 1795609547345474700,
+      "sha256": "bb52046e1cc8e75cf969d10fdd10e3261aba2e579e991d9180c9c44bca536b03"
+    },
+    {
+      "relative_path": "莫文蔚 - 慢慢喜欢你.jpg",
+      "kind": "file",
+      "size": 424770,
+      "mtime_ns": 1795591033268024300,
+      "sha256": "92631815aab66bd7cd3be55dee9a3f104e046d429dfa0140363662df90bf2d27"
+    },
+    {
+      "relative_path": "莫文蔚 - 慢慢喜欢你.lrc",
+      "kind": "file",
+      "size": 1464,
+      "mtime_ns": 1795591033274029300,
+      "sha256": "1533752f77191d64e335ca56297c42cab68a292ebc4ff1e1cdd1ffab0b32e787"
+    },
+    {
+      "relative_path": "萨顶顶 - 万物生(国).jpg",
+      "kind": "file",
+      "size": 38602,
+      "mtime_ns": 1795591033606903500,
+      "sha256": "d2aef74cf1f705d0f362c911100ec73bfcbc4d77d0a22781317f0d7012939c13"
+    },
+    {
+      "relative_path": "萨顶顶 - 万物生(国).mp3",
+      "kind": "file",
+      "size": 11063701,
+      "mtime_ns": 1795609547433943100,
+      "sha256": "ffd1e992ab79c1d5b931943223d92adc54a0205ec67e3791d76ad93ee397bce0"
+    },
+    {
+      "relative_path": "蓝心羽 - 夏天的风.flac",
+      "kind": "file",
+      "size": 31728723,
+      "mtime_ns": 1795609547489780000,
+      "sha256": "4ccb191ce3e5627559cde4d2530441401270669a29211983eafcc1b8d5e142ea"
+    },
+    {
+      "relative_path": "蓝心羽 - 夏天的风.jpg",
+      "kind": "file",
+      "size": 48879,
+      "mtime_ns": 1795591033640053400,
+      "sha256": "48a0000b2fd7799b72b9895aff4ed45d873e4ec33d9a5718ceb1be168589a314"
+    },
+    {
+      "relative_path": "蓝心羽 - 夏天的风.lrc",
+      "kind": "file",
+      "size": 15587,
+      "mtime_ns": 1795591033646052100,
+      "sha256": "38ed9a79abf7b6607f8b3b160a321b90810df2e69503690302b197ccc0ad4eb3"
+    },
+    {
+      "relative_path": "蔡依林 - 爱情36计.flac",
+      "kind": "file",
+      "size": 27432421,
+      "mtime_ns": 1795609547535471700,
+      "sha256": "38164f5053c34e0c83b1ba0d5cab27933f34af3cc48b4fc89ee69230e214ba43"
+    },
+    {
+      "relative_path": "蔡依林 - 爱情36计.jpg",
+      "kind": "file",
+      "size": 337546,
+      "mtime_ns": 1795591033655051800,
+      "sha256": "76315803237c41ab8dac9e80fafea509d6b7b77819d4c67b1291724a9af110a1"
+    },
+    {
+      "relative_path": "蔡依林 - 爱情36计.lrc",
+      "kind": "file",
+      "size": 1877,
+      "mtime_ns": 1795591033661051800,
+      "sha256": "da4d7ea2c9651ef4e5946c0c4345625599f8a536754dca9b4d082a6cacf03c6a"
+    },
+    {
+      "relative_path": "蔡琴 - 出塞曲.flac",
+      "kind": "file",
+      "size": 24617924,
+      "mtime_ns": 1795609547585044600,
+      "sha256": "fb283308eb7ef7542ec6dc150892f3216fc3fa64c22b2c299070b20a68312834"
+    },
+    {
+      "relative_path": "蔡琴 - 出塞曲.jpg",
+      "kind": "file",
+      "size": 1332746,
+      "mtime_ns": 1795591033711159300,
+      "sha256": "00c0c9e8b767761cadc27e97317f76775c9b686d08a2eb5da0c2b972ca123029"
+    },
+    {
+      "relative_path": "蔡琴 - 被遗忘的时光.flac",
+      "kind": "file",
+      "size": 17268069,
+      "mtime_ns": 1795609547654166700,
+      "sha256": "199e59159c4f56446eaf756db2166bb71f7792eedb887e1cbfd9a46dbfff039d"
+    },
+    {
+      "relative_path": "蔡琴 - 被遗忘的时光.jpg",
+      "kind": "file",
+      "size": 1332746,
+      "mtime_ns": 1795591033725158500,
+      "sha256": "00c0c9e8b767761cadc27e97317f76775c9b686d08a2eb5da0c2b972ca123029"
+    },
+    {
+      "relative_path": "蔡琴 - 被遗忘的时光.lrc",
+      "kind": "file",
+      "size": 608,
+      "mtime_ns": 1795591033731158900,
+      "sha256": "3030a53173c0a4d85f24fdf0dc22af8c48f5c60e67c3e1cba1510e699c7ff81d"
+    },
+    {
+      "relative_path": "藤竹京 - 游京.flac",
+      "kind": "file",
+      "size": 45611644,
+      "mtime_ns": 1795609547809784900,
+      "sha256": "1fee2d013aca0feb4f993de86329b05ab99fabd55140b077f3cdc998bb5e2eac"
+    },
+    {
+      "relative_path": "藤竹京 - 游京.jpg",
+      "kind": "file",
+      "size": 174951,
+      "mtime_ns": 1795591033775812600,
+      "sha256": "4edb08c4455705b71302b7f21bc4165b620c880891cadabe72a9bdb5175e9e3d"
+    },
+    {
+      "relative_path": "藤竹京 - 游京.lrc",
+      "kind": "file",
+      "size": 380,
+      "mtime_ns": 1795591033780946600,
+      "sha256": "e18fe62855cd3e412487ae7842c1f4ee5521577985d1a37a72e654cdd437e3b9"
+    },
+    {
+      "relative_path": "许嵩 - 如果当时.flac",
+      "kind": "file",
+      "size": 34877663,
+      "mtime_ns": 1795609547843941700,
+      "sha256": "ddfcf63d12cf72844bfeb1bcc85565f23b1ea80e9de70b4348c4d1b903c2b9fb"
+    },
+    {
+      "relative_path": "许嵩 - 如果当时.jpg",
+      "kind": "file",
+      "size": 85876,
+      "mtime_ns": 1795591033839544700,
+      "sha256": "35cc38d6238ab684705595f8ea462fecec598e5b31f6e0c4e8a4ac82c9158080"
+    },
+    {
+      "relative_path": "许嵩 - 如果当时.lrc",
+      "kind": "file",
+      "size": 1797,
+      "mtime_ns": 1795591033845543600,
+      "sha256": "24978c7767758bd49287600c92183e54d18cce899b98ff2bb4cd2912d6bcda5d"
+    },
+    {
+      "relative_path": "许嵩 - 庐州月.jpg",
+      "kind": "file",
+      "size": 59851,
+      "mtime_ns": 1795591020823364300,
+      "sha256": "0fadbc44b0f8712873819ab0d33540a05494a7de41f35ee6eec410cc42689c16"
+    },
+    {
+      "relative_path": "许嵩 - 庐州月.lrc",
+      "kind": "file",
+      "size": 1473,
+      "mtime_ns": 1795591020837353800,
+      "sha256": "7f822409846e14d8f8e8050135baa80c5f0a81e77a14dbb28f8da37132fc3692"
+    },
+    {
+      "relative_path": "许嵩 - 庐州月.m4a",
+      "kind": "file",
+      "size": 4199410,
+      "mtime_ns": 1795609547870727700,
+      "sha256": "269370ed3f2aec862c09cf783c20cf64be7406628b9d745cb1b98c429fd5dfe4"
+    },
+    {
+      "relative_path": "许嵩 - 清明雨上.flac",
+      "kind": "file",
+      "size": 24184185,
+      "mtime_ns": 1795609547909483900,
+      "sha256": "518f69430a174e75fe3baa3612cbb68ef60f3d00eb06040aaa9d261d90750c61"
+    },
+    {
+      "relative_path": "许嵩 - 清明雨上.jpg",
+      "kind": "file",
+      "size": 85876,
+      "mtime_ns": 1795591033999438900,
+      "sha256": "35cc38d6238ab684705595f8ea462fecec598e5b31f6e0c4e8a4ac82c9158080"
+    },
+    {
+      "relative_path": "许嵩 - 清明雨上.lrc",
+      "kind": "file",
+      "size": 1001,
+      "mtime_ns": 1795591034007439500,
+      "sha256": "4cc280fe3d125aa45b1e1e56a099fa81f90b88bee5576bcb21d1732325a0154f"
+    },
+    {
+      "relative_path": "许嵩 - 雅俗共赏.flac",
+      "kind": "file",
+      "size": 28496723,
+      "mtime_ns": 1795609547952827700,
+      "sha256": "1bce19aac084e281f90fd932a0dad7bcb36d73d9fa6fea6ec237bc5fd6f104cd"
+    },
+    {
+      "relative_path": "许嵩 - 雅俗共赏.jpg",
+      "kind": "file",
+      "size": 536719,
+      "mtime_ns": 1795591034193472500,
+      "sha256": "b972aa9bdad2ef4ab7dc4f03cb42e8e3c52fae9893c9d0c85b77a92871565423"
+    },
+    {
+      "relative_path": "许嵩 - 雅俗共赏.lrc",
+      "kind": "file",
+      "size": 2054,
+      "mtime_ns": 1795591034198472800,
+      "sha256": "7417367c0a6086730e71ef0cab756aec7e207c66512f5d0fb9df6eef28d0d163"
+    },
+    {
+      "relative_path": "许嵩, 何曼婷 - 素颜.flac",
+      "kind": "file",
+      "size": 25790767,
+      "mtime_ns": 1795609547991818500,
+      "sha256": "ece24c9169533f5aff04089024d57024e05e54d37b5ac5df552e86fca3f98f28"
+    },
+    {
+      "relative_path": "许嵩, 何曼婷 - 素颜.jpg",
+      "kind": "file",
+      "size": 428960,
+      "mtime_ns": 1795591034253516100,
+      "sha256": "61ec5cfbe58a41193215941732bf668e717703b88e5a76dc82ca79f4dfedfe30"
+    },
+    {
+      "relative_path": "许嵩, 何曼婷 - 素颜.lrc",
+      "kind": "file",
+      "size": 2269,
+      "mtime_ns": 1795591034258505000,
+      "sha256": "e509648c0e03c5a8f786f7da55e8c49d6bcf9bc9d01d16e67169d65e7986e9dd"
+    },
+    {
+      "relative_path": "许巍 - The Home Town.jpg",
+      "kind": "file",
+      "size": 7759,
+      "mtime_ns": 1795591034476794200,
+      "sha256": "13d33a397070d79558681269ce478fd9daf81d8450dc577ffe05cf27b44c889e"
+    },
+    {
+      "relative_path": "许巍 - The Home Town.m4a",
+      "kind": "file",
+      "size": 5118112,
+      "mtime_ns": 1795609548003961900,
+      "sha256": "646a34d08fce808819c170f2daabd65acb969a5c3a052baf4799b6c8099c7a88"
+    },
+    {
+      "relative_path": "许巍 - 像风一样自由.flac",
+      "kind": "file",
+      "size": 26713992,
+      "mtime_ns": 1795609548061820000,
+      "sha256": "38f41df734de3162fa74ea1c35883b827d217b7803151d039174fabacd0b92dc"
+    },
+    {
+      "relative_path": "许巍 - 像风一样自由.jpg",
+      "kind": "file",
+      "size": 85863,
+      "mtime_ns": 1795591034313029400,
+      "sha256": "6ebee3da6b31f204633e257f3d09982956eb847930f70ed11304134ea3bf3d3c"
+    },
+    {
+      "relative_path": "许巍 - 像风一样自由.lrc",
+      "kind": "file",
+      "size": 918,
+      "mtime_ns": 1795591034318158400,
+      "sha256": "fd26a2f07cf53df6f3d7b6272710ab968af6808a4c201ba89df0858eba274456"
+    },
+    {
+      "relative_path": "许巍 - 曾经的你.flac",
+      "kind": "file",
+      "size": 30454367,
+      "mtime_ns": 1795609548093930000,
+      "sha256": "5ae92438968955dbec8370914176fc1a5cd5a1a0ec3a2612e37ae363d7333f7a"
+    },
+    {
+      "relative_path": "许巍 - 曾经的你.jpg",
+      "kind": "file",
+      "size": 158480,
+      "mtime_ns": 1795591034367158600,
+      "sha256": "0517b6ec7ed6189a9e110c4939a0b55eb4388ee549319f49847264de700cc855"
+    },
+    {
+      "relative_path": "许巍 - 曾经的你.lrc",
+      "kind": "file",
+      "size": 1566,
+      "mtime_ns": 1795591034373158100,
+      "sha256": "c61757f25f2f6b33b0b412d566164db7c740643e60b2b5966ae2c4972d61d041"
+    },
+    {
+      "relative_path": "谭咏麟, 陈慧娴 - 活得潇洒.flac",
+      "kind": "file",
+      "size": 28397648,
+      "mtime_ns": 1795609548132831400,
+      "sha256": "a2b54134ed43fe8e595f4414190ca49a4a525668f8857334d2a5d836a0760658"
+    },
+    {
+      "relative_path": "谭咏麟, 陈慧娴 - 活得潇洒.jpg",
+      "kind": "file",
+      "size": 2038220,
+      "mtime_ns": 1795591034519078200,
+      "sha256": "05834471e7d631ab682d11096f2de97092cdf1288ec33546b01802f31f951710"
+    },
+    {
+      "relative_path": "赵乃吉 - 爱久见人心.flac",
+      "kind": "file",
+      "size": 53611651,
+      "mtime_ns": 1795609548452717100,
+      "sha256": "5dc6f77330bee6da59156fc866dca0705e6507815c1a8be056220e68c804a193"
+    },
+    {
+      "relative_path": "赵乃吉 - 爱久见人心.jpg",
+      "kind": "file",
+      "size": 61921,
+      "mtime_ns": 1795591034541079700,
+      "sha256": "797e5b4ca0b53f3e8c484e7975ee789e7309607637b0f356b2e5e9972294da6c"
+    },
+    {
+      "relative_path": "赵乃吉 - 给未来的自己.flac",
+      "kind": "file",
+      "size": 22910140,
+      "mtime_ns": 1795609548474505900,
+      "sha256": "b0afbe221aead9b2f892683a2580cf00d5b6578b0f4f668315ebd97df4ff67f3"
+    },
+    {
+      "relative_path": "赵乃吉 - 给未来的自己.jpg",
+      "kind": "file",
+      "size": 104192,
+      "mtime_ns": 1795591034571933900,
+      "sha256": "ebbf090341483af3050aabd27411b819a6c1e2d88a2d858db839fde4a7751a36"
+    },
+    {
+      "relative_path": "赵乃吉 - 给未来的自己.lrc",
+      "kind": "file",
+      "size": 2254,
+      "mtime_ns": 1795591034580918200,
+      "sha256": "cd2ac2eba03227e3c77886bcafdd67335f54452821b50c5bf35a41b81583ff64"
+    },
+    {
+      "relative_path": "赵钶, 张弛 - 伶人.flac",
+      "kind": "file",
+      "size": 31502546,
+      "mtime_ns": 1795609548540664800,
+      "sha256": "8d9fc38e50e7b76c632f9783c40ecf9ec28380dd339962c6912a7c0dd375e171"
+    },
+    {
+      "relative_path": "赵钶, 张弛 - 伶人.jpg",
+      "kind": "file",
+      "size": 1685121,
+      "mtime_ns": 1795591034601305500,
+      "sha256": "dd4a55416e92808dbdd5f0550e8b23224f6d53d3322b390d5288354f4d7efba3"
+    },
+    {
+      "relative_path": "赵钶, 张弛 - 伶人.lrc",
+      "kind": "file",
+      "size": 1142,
+      "mtime_ns": 1795591034608858300,
+      "sha256": "3b9b148a677e4ed68127c3eb3e2ae2aa98ade1852894d29438c72681e79cbaeb"
+    },
+    {
+      "relative_path": "赵雷 - 我们的时光.flac",
+      "kind": "file",
+      "size": 28477037,
+      "mtime_ns": 1795609548586749200,
+      "sha256": "a1c0527ce7e9a7dbcdc95e7b30a237e2a487b866b434c1cdbf811249b36a37d4"
+    },
+    {
+      "relative_path": "赵雷 - 我们的时光.jpg",
+      "kind": "file",
+      "size": 222976,
+      "mtime_ns": 1795591034885077600,
+      "sha256": "4147d3b5ee6b5c559ee28a376c8025c9125f7059fe0bf738c56c5f29565f39d5"
+    },
+    {
+      "relative_path": "赵雷 - 我们的时光.lrc",
+      "kind": "file",
+      "size": 1139,
+      "mtime_ns": 1795591034891302400,
+      "sha256": "481fdc083d828635134c0579fe6fb9c7e6c99e5ca094b1618f4235221d4ed479"
+    },
+    {
+      "relative_path": "邓丽君 - 南海姑娘.flac",
+      "kind": "file",
+      "size": 34996050,
+      "mtime_ns": 1795609548643856000,
+      "sha256": "e92aca756074a93de5b7de838e5404d6888c2b7b61359adaa9a5beee7744dcc8"
+    },
+    {
+      "relative_path": "邓丽君 - 南海姑娘.jpg",
+      "kind": "file",
+      "size": 434327,
+      "mtime_ns": 1795591034975351900,
+      "sha256": "3c4fc6961598fbbc8a302bf00588c3ceab643d8c007a3ffe88c30f71c85858ac"
+    },
+    {
+      "relative_path": "邓丽君 - 甜蜜蜜.flac",
+      "kind": "file",
+      "size": 41231350,
+      "mtime_ns": 1795609548809468800,
+      "sha256": "6910b0fd6fa6ca9c6cf55be6b147972141961f48abb0e4669ee4d8c2e84b4821"
+    },
+    {
+      "relative_path": "邓丽君 - 甜蜜蜜.jpg",
+      "kind": "file",
+      "size": 597385,
+      "mtime_ns": 1795591034984351800,
+      "sha256": "cb320a27e3f3f0c373d5dcf978ad1ba54290474cb2c11720039128a843aa987a"
+    },
+    {
+      "relative_path": "邓丽君 - 甜蜜蜜.lrc",
+      "kind": "file",
+      "size": 981,
+      "mtime_ns": 1795591034989352100,
+      "sha256": "aea779a83e4929d1ee71741ffd352c34403e33983eed760c5ed2675569aafb22"
+    },
+    {
+      "relative_path": "邓丽君, 王菲 - 清平调.flac",
+      "kind": "file",
+      "size": 90923476,
+      "mtime_ns": 1795609548977553800,
+      "sha256": "f3ee3ad88e4029d509ecddf635b71fb5532edbcc6546f42144bb79b1a8fa25b6"
+    },
+    {
+      "relative_path": "邓丽君, 王菲 - 清平调.jpg",
+      "kind": "file",
+      "size": 33538,
+      "mtime_ns": 1795591035035316400,
+      "sha256": "77da4dea1bd337fc7bcb968201d66310bd61c3cdb5527f7976a2888a712b4b2c"
+    },
+    {
+      "relative_path": "邓丽君, 王菲 - 清平调.lrc",
+      "kind": "file",
+      "size": 1044,
+      "mtime_ns": 1795591035041320400,
+      "sha256": "daa3b164c844414f2b00a43c9c3c72775bdd5f101e3805107906e786b7af2024"
+    },
+    {
+      "relative_path": "邓寓君(等什么君) - 笑看.flac",
+      "kind": "file",
+      "size": 24073494,
+      "mtime_ns": 1795609549008555100,
+      "sha256": "54f7a4aa9eaa8fc72699a3b0f755af16063e2f60d606db0cbeffa47a1f13baa2"
+    },
+    {
+      "relative_path": "邓寓君(等什么君) - 笑看.jpg",
+      "kind": "file",
+      "size": 84079,
+      "mtime_ns": 1795591035379552400,
+      "sha256": "df71f5c4f4e0c82db1ca8d1cc82a6b6b50ed6c59e6857812af43a269231b9f6c"
+    },
+    {
+      "relative_path": "邓寓君(等什么君) - 笑看.lrc",
+      "kind": "file",
+      "size": 15420,
+      "mtime_ns": 1795591035385765200,
+      "sha256": "d5c2b90a3e360105c74a6ed5001a5fd029211422c9288e9ad5bb3c076cd4bc0d"
+    },
+    {
+      "relative_path": "邓阿九 - 你是路过的风.flac",
+      "kind": "file",
+      "size": 32960734,
+      "mtime_ns": 1795609549046896100,
+      "sha256": "27119eef89854fd513f096c33995ee8efdc3b138246ff185ec2a5025c02c7deb"
+    },
+    {
+      "relative_path": "邓阿九 - 你是路过的风.jpg",
+      "kind": "file",
+      "size": 9923,
+      "mtime_ns": 1795591035392439800,
+      "sha256": "0d21934fd7fc837a77257ae54820cbee5abb007cc4e1b327985f9158d84105f7"
+    },
+    {
+      "relative_path": "邢天溯, 李健 - 月光.flac",
+      "kind": "file",
+      "size": 27629147,
+      "mtime_ns": 1795609549071652000,
+      "sha256": "b7dbd6aad3a6328d00fb762ec22900789d0550f2ddcbd912f455a95c1992fc23"
+    },
+    {
+      "relative_path": "邢天溯, 李健 - 月光.jpg",
+      "kind": "file",
+      "size": 38527,
+      "mtime_ns": 1795591035399009400,
+      "sha256": "6bfe7c12f2a434beb9fa55668ec64cdda36403b2f3dcbe692d6c8304b82f99ed"
+    },
+    {
+      "relative_path": "郁可唯 - 路过人间.jpg",
+      "kind": "file",
+      "size": 253408,
+      "mtime_ns": 1795591034941609000,
+      "sha256": "9b6457afd638294c7385e84a3e7978e7264fc75c7a3b273880148691dc4417d2"
+    },
+    {
+      "relative_path": "郁可唯 - 路过人间.lrc",
+      "kind": "file",
+      "size": 822,
+      "mtime_ns": 1795591034947607400,
+      "sha256": "97d22e06337d39c71d2cca88f90dbeb117aec1f7e7efcf78fe21591291d3dcda"
+    },
+    {
+      "relative_path": "郁可唯 - 路过人间.mp3",
+      "kind": "file",
+      "size": 4877756,
+      "mtime_ns": 1795609549084246500,
+      "sha256": "643e56c8c678515224c897728d186b8ae78547939874db6749e7756e99e5f675"
+    },
+    {
+      "relative_path": "郝云 - 活着.flac",
+      "kind": "file",
+      "size": 33177561,
+      "mtime_ns": 1795609549132301300,
+      "sha256": "5a8536e2d8a1a836a8eb7d7d7d9bd09d25d6257e7b8b24c76e264aa5d727ca70"
+    },
+    {
+      "relative_path": "郝云 - 活着.jpg",
+      "kind": "file",
+      "size": 32365,
+      "mtime_ns": 1795591035405014600,
+      "sha256": "15cfcbe4d4e8625ef6e6d8b5c0bb6e47523bfc901908ecfbdc72cb5de3e33401"
+    },
+    {
+      "relative_path": "郝云 - 活着.lrc",
+      "kind": "file",
+      "size": 1549,
+      "mtime_ns": 1795591035411019500,
+      "sha256": "a5db48673e891931dc7e975cede56e7ee1f33cb6f824398737fac620de7e45ba"
+    },
+    {
+      "relative_path": "郭美美 - 不怕不怕.flac",
+      "kind": "file",
+      "size": 25903579,
+      "mtime_ns": 1795609549280798300,
+      "sha256": "ecdce2af442290bd1c402ac7426822bc30fa5bd1e65c2149fdac7f49cf9ec4ca"
+    },
+    {
+      "relative_path": "郭美美 - 不怕不怕.jpg",
+      "kind": "file",
+      "size": 245076,
+      "mtime_ns": 1795591035480745400,
+      "sha256": "38e1f8c15cf9a64e45b60acca045c31477980f001dfd3039a2451b8c13c663f9"
+    },
+    {
+      "relative_path": "郭美美 - 不怕不怕.lrc",
+      "kind": "file",
+      "size": 2022,
+      "mtime_ns": 1795591035490443700,
+      "sha256": "950a65f087581ea40dc9f8695d3f8ccdc0d73c1dcb580f4588eddf2f24bc400f"
+    },
+    {
+      "relative_path": "都兰乐队 - 两座山.flac",
+      "kind": "file",
+      "size": 22309644,
+      "mtime_ns": 1795609549513838500,
+      "sha256": "9f8b2818843a697764df804398745ef6563bc135c0e4482bed39e180691519be"
+    },
+    {
+      "relative_path": "都兰乐队 - 两座山.jpg",
+      "kind": "file",
+      "size": 25249,
+      "mtime_ns": 1795591035845928600,
+      "sha256": "1fbc163ce9f2d370687c2880b1e93c25974d4835dbbd39d3234ebff71fd0dc65"
+    },
+    {
+      "relative_path": "金玟岐 - 岁月神偷.jpg",
+      "kind": "file",
+      "size": 110156,
+      "mtime_ns": 1795591035861463700,
+      "sha256": "cf5c0ea66dbc68e4fcf9f516f01f918f5b0bc9696865eb54c404cd82712c223d"
+    },
+    {
+      "relative_path": "金玟岐 - 岁月神偷.lrc",
+      "kind": "file",
+      "size": 1775,
+      "mtime_ns": 1795591035869327500,
+      "sha256": "82438d2e288e60082d9713c4f4c27dfa89bb66cb25aac0c378e025815767144b"
+    },
+    {
+      "relative_path": "金玟岐 - 岁月神偷.mp3",
+      "kind": "file",
+      "size": 9910160,
+      "mtime_ns": 1795609549647263300,
+      "sha256": "4800e4ed1aa8f11dadcb270f76532578746b191a8d46c4557149b4bac8551a8c"
+    },
+    {
+      "relative_path": "金莎 - 星月神话.flac",
+      "kind": "file",
+      "size": 97180435,
+      "mtime_ns": 1795609550072918700,
+      "sha256": "4689141829b28b6195ef0270fbb6f3cba10a344d58cc8cb7a6221c3f25ada7d0"
+    },
+    {
+      "relative_path": "金莎 - 星月神话.jpg",
+      "kind": "file",
+      "size": 108085,
+      "mtime_ns": 1795591029646666500,
+      "sha256": "82456e0bf6c1da28dceb0066cd7f715925f6653e8e5a8c22dd69c66b0b75e59c"
+    },
+    {
+      "relative_path": "金莎 - 星月神话.lrc",
+      "kind": "file",
+      "size": 1072,
+      "mtime_ns": 1795591029862759000,
+      "sha256": "08421949240a9c5f69f639cf3212c2b63c3113211dc505c94fbe19e1a5ff7667"
+    },
+    {
+      "relative_path": "银临 - 流光记.flac",
+      "kind": "file",
+      "size": 30235910,
+      "mtime_ns": 1795609550107211500,
+      "sha256": "182ad36b8e8a2460cf003f27354aa1a47bf77bc46c3225079b763735f47cf6da"
+    },
+    {
+      "relative_path": "银临 - 流光记.jpg",
+      "kind": "file",
+      "size": 60569,
+      "mtime_ns": 1795591035924854600,
+      "sha256": "3e9d7ba529e0e4980f1faba4808753620db50acd93e305978516284d78dac5b8"
+    },
+    {
+      "relative_path": "银临 - 流光记.lrc",
+      "kind": "file",
+      "size": 18523,
+      "mtime_ns": 1795591035931852600,
+      "sha256": "c47e5cf3727e3392cf18525b885465c3ef14a6952802cd67b080f841637bd4a9"
+    },
+    {
+      "relative_path": "银河快递 - 在想你的夜我告诉自己.flac",
+      "kind": "file",
+      "size": 72530558,
+      "mtime_ns": 1795609550263950000,
+      "sha256": "80807af5631a59c07354c13e604bf74954dd876f6dbd7b39565bbfeb4950e1cc"
+    },
+    {
+      "relative_path": "银河快递 - 在想你的夜我告诉自己.jpg",
+      "kind": "file",
+      "size": 756672,
+      "mtime_ns": 1795591035950503200,
+      "sha256": "4b17c848770e8f3889da31e2b2f57d9582cae97708567227d878386e10e4035f"
+    },
+    {
+      "relative_path": "银河快递 - 在想你的夜我告诉自己.lrc",
+      "kind": "file",
+      "size": 1080,
+      "mtime_ns": 1795591035961503600,
+      "sha256": "9413a2c06bc0760d2c81272d38b5f91ca798943f4e44ce13c298570b7efba7aa"
+    },
+    {
+      "relative_path": "闻人听书_ - 虞兮叹.flac",
+      "kind": "file",
+      "size": 45938535,
+      "mtime_ns": 1795609550312410800,
+      "sha256": "429b05391b2a7e13b947ca3a2c587111c01638b51347cc8afec199fab7a4dccf"
+    },
+    {
+      "relative_path": "闻人听书_ - 虞兮叹.jpg",
+      "kind": "file",
+      "size": 18896,
+      "mtime_ns": 1795591036247248400,
+      "sha256": "34e4561ddcedee556aebb7129cc1fab899444065e31eee64a5f70f5fb1acc26e"
+    },
+    {
+      "relative_path": "闻人听书_ - 虞兮叹.lrc",
+      "kind": "file",
+      "size": 1171,
+      "mtime_ns": 1795591036254479700,
+      "sha256": "74d5a4a875363d3131196296d18937c9c00ed46727508c08d4690a4764ac3864"
+    },
+    {
+      "relative_path": "阿亚, 花间 - 纸月亮 带人声.jpg",
+      "kind": "file",
+      "size": 1008970,
+      "mtime_ns": 1795591036391653800,
+      "sha256": "d9eff43357382750ae3d62856fd99b654b85282b54842cff45db451f2da497bc"
+    },
+    {
+      "relative_path": "阿亚, 花间 - 纸月亮 带人声.mp3",
+      "kind": "file",
+      "size": 10234186,
+      "mtime_ns": 1795609550343524900,
+      "sha256": "a05d43cd9a329e2e95c917dd5a9165a37cfb41f15649058726c34264fe5af363"
+    },
+    {
+      "relative_path": "阿悠悠 - 旧梦一场.flac",
+      "kind": "file",
+      "size": 19996381,
+      "mtime_ns": 1795609550380809300,
+      "sha256": "b642f1f58754cdb542a35e754c1a8efb920a6976ce2ca4d8d34960dfac30edc6"
+    },
+    {
+      "relative_path": "阿悠悠 - 旧梦一场.jpg",
+      "kind": "file",
+      "size": 32547,
+      "mtime_ns": 1795591036403609400,
+      "sha256": "e170238cf77091d4967548cdfe4d5c0b83df9a858f9ac8a52c4da71db9ffa324"
+    },
+    {
+      "relative_path": "阿悠悠 - 旧梦一场.lrc",
+      "kind": "file",
+      "size": 9936,
+      "mtime_ns": 1795591036411181100,
+      "sha256": "3f2e95b5950fc985b3d4acce88122a888fac34e0c52bd429cfb0d48e9ed88faa"
+    },
+    {
+      "relative_path": "陆毅 - 非同寻常.flac",
+      "kind": "file",
+      "size": 27376307,
+      "mtime_ns": 1795609550531640700,
+      "sha256": "06035cd60c6d3baa581f9c1d3b1e9d49c27e3fb48b8670affff05c3e8b9113fa"
+    },
+    {
+      "relative_path": "陆毅 - 非同寻常.jpg",
+      "kind": "file",
+      "size": 510046,
+      "mtime_ns": 1795591036422830300,
+      "sha256": "1695dbc81d1b54d9febeb5aa279ca8d21360b184db6c0ba723c123ed366f5bc0"
+    },
+    {
+      "relative_path": "陈一发儿 - Fairy Town.jpg",
+      "kind": "file",
+      "size": 9344,
+      "mtime_ns": 1795591022382070600,
+      "sha256": "0c7fdad06bea58d4df57e5da800f9046dd5a9008308524e84ef32df86efc321b"
+    },
+    {
+      "relative_path": "陈一发儿 - Fairy Town.m4a",
+      "kind": "file",
+      "size": 4188390,
+      "mtime_ns": 1795609550578238700,
+      "sha256": "10047138024bdcac6ee009bdd855ed487da1552bc5f09f72563388574166daff"
+    },
+    {
+      "relative_path": "陈其钢 - 秦淮景(艺伎齐唱).jpg",
+      "kind": "file",
+      "size": 592241,
+      "mtime_ns": 1795591036433458500,
+      "sha256": "2ea74e688bc98ee848be3be7b253c1c34dffe71b3f743b99c4341668613bb896"
+    },
+    {
+      "relative_path": "陈其钢 - 秦淮景(艺伎齐唱).mp3",
+      "kind": "file",
+      "size": 4669732,
+      "mtime_ns": 1795609550604308100,
+      "sha256": "b851c7f670a521e53ba6a93c34610e10920e51c045b14bd9b6773d58a8cf3c3c"
+    },
+    {
+      "relative_path": "陈奕迅 - 富士山下.flac",
+      "kind": "file",
+      "size": 29982036,
+      "mtime_ns": 1795609550661669800,
+      "sha256": "919b5c1512deaa0d0962190cf73d63668c38351d24d37e90a3a6df1014119955"
+    },
+    {
+      "relative_path": "陈奕迅 - 富士山下.jpg",
+      "kind": "file",
+      "size": 1811772,
+      "mtime_ns": 1795591036449060000,
+      "sha256": "b51f4ac76b60df8be3f98813aa93e2f8f6eee0db937be03671cc7b568dfcc82e"
+    },
+    {
+      "relative_path": "陈奕迅 - 富士山下.lrc",
+      "kind": "file",
+      "size": 2205,
+      "mtime_ns": 1795591036457389400,
+      "sha256": "59969e6e66cebc755e0b4f9f9e7cf6a58cdb9aebf89e76757332a138e84347d2"
+    },
+    {
+      "relative_path": "陈抒妮 - 好云哎（Nature's Cradle）.flac",
+      "kind": "file",
+      "size": 42612320,
+      "mtime_ns": 1795609550697456900,
+      "sha256": "4f747f93c45b46a06d631e76094af6fb34af046fd703ff1b611d0695cf11816e"
+    },
+    {
+      "relative_path": "陈抒妮 - 好云哎（Nature's Cradle）.jpg",
+      "kind": "file",
+      "size": 21319,
+      "mtime_ns": 1795591036576273600,
+      "sha256": "019623a7de288f15e264ad01f45555f02d5af5d16454bc166200570edea749d9"
+    },
+    {
+      "relative_path": "陈粒 - 望穿.flac",
+      "kind": "file",
+      "size": 48463460,
+      "mtime_ns": 1795609550858989400,
+      "sha256": "f102abbb92285b3036575e9e7d1df2fc5054900d8d21ae8a864a85d1ac6440b8"
+    },
+    {
+      "relative_path": "陈粒 - 望穿.jpg",
+      "kind": "file",
+      "size": 236873,
+      "mtime_ns": 1795591036586275400,
+      "sha256": "cf95dac8e8222ec6f86110ae72ffc332c206aa5e8031dbedc78b5c51ffad82e8"
+    },
+    {
+      "relative_path": "陈粒 - 望穿.lrc",
+      "kind": "file",
+      "size": 1719,
+      "mtime_ns": 1795591036591783600,
+      "sha256": "4130ca1b0e796649d18f635bbf6dcadea3b19e05a08ff42c38fa656793394d9b"
+    },
+    {
+      "relative_path": "陶喆 - Angel.flac",
+      "kind": "file",
+      "size": 25253962,
+      "mtime_ns": 1795609550896019500,
+      "sha256": "2dda7a76dd96ff53452f378f0f52034c60f45dbb1b272ecb1e433277e1c804fa"
+    },
+    {
+      "relative_path": "陶喆 - Angel.jpg",
+      "kind": "file",
+      "size": 1337644,
+      "mtime_ns": 1795591036657971100,
+      "sha256": "b97007449ab339786346a6b7b454f35b9e7e8e3dea0248dec2a2e734297c6af8"
+    },
+    {
+      "relative_path": "陶喆 - Angel.lrc",
+      "kind": "file",
+      "size": 1153,
+      "mtime_ns": 1795591036663972500,
+      "sha256": "96596e1bd2475d4872777317c566f079944bd567b46b2a305d7413fd66c91aaa"
+    },
+    {
+      "relative_path": "雷佳 - 人世间.flac",
+      "kind": "file",
+      "size": 23105169,
+      "mtime_ns": 1795609551002743800,
+      "sha256": "d733b698729b4aaaf99e76f0900ec51bb4789178e0cbbd7e9b1c911ddb250985"
+    },
+    {
+      "relative_path": "雷佳 - 人世间.jpg",
+      "kind": "file",
+      "size": 1022854,
+      "mtime_ns": 1795591036707065900,
+      "sha256": "ff2866f54b2e91f9e31875cb30868e8229a8535aea5b09a86933c610b66550dd"
+    },
+    {
+      "relative_path": "雷佳 - 人世间.lrc",
+      "kind": "file",
+      "size": 1211,
+      "mtime_ns": 1795591036713066200,
+      "sha256": "7781f49cfbfe5aee3555584c2c66adc5727e6624820a7fd62d0ca29f64f306a0"
+    },
+    {
+      "relative_path": "音诗小筑 - 新鸳鸯蝴蝶梦 古筝纯音乐.jpg",
+      "kind": "file",
+      "size": 64813,
+      "mtime_ns": 1795591036824932700,
+      "sha256": "25eb306ad75f2e7fe389fbc92b8611a2f25e4e33b54539b5b800b9a63b2cff27"
+    },
+    {
+      "relative_path": "音诗小筑 - 新鸳鸯蝴蝶梦 古筝纯音乐.mp3",
+      "kind": "file",
+      "size": 10634966,
+      "mtime_ns": 1795609551026947100,
+      "sha256": "c9f7f0420bf5a5c149e01c30a9cd318640fc59ade4c7f4db414889f98a56a62f"
+    },
+    {
+      "relative_path": "风子 - 你必须在一个荒唐的夜，骑着摩托穿过下雨的街.flac",
+      "kind": "file",
+      "size": 33070663,
+      "mtime_ns": 1795609551113980000,
+      "sha256": "bab18f7f3fd1b9ee2807bf6cc19d9c7a8111e79e4dbb7e73aebb6c74e44262b3"
+    },
+    {
+      "relative_path": "风子 - 你必须在一个荒唐的夜，骑着摩托穿过下雨的街.jpg",
+      "kind": "file",
+      "size": 75551,
+      "mtime_ns": 1795591036844133900,
+      "sha256": "e692be411fdeb7a89e5a339412c652a9aaca48b26e3ebad12713b6989a7a78c7"
+    },
+    {
+      "relative_path": "马浚伟 - 头顶一片天.flac",
+      "kind": "file",
+      "size": 20597708,
+      "mtime_ns": 1795609551157257000,
+      "sha256": "a15517739bca597bc6782143ab6ed70cff647141a00c449f4f4b0a9cf2a0047f"
+    },
+    {
+      "relative_path": "马浚伟 - 头顶一片天.jpg",
+      "kind": "file",
+      "size": 619793,
+      "mtime_ns": 1795591036866382800,
+      "sha256": "1e8e5415a0db9ec6604d42c259189f9fe3c7df30f940547e77e672e845502a86"
+    },
+    {
+      "relative_path": "马頔 - 南山南.flac",
+      "kind": "file",
+      "size": 31301348,
+      "mtime_ns": 1795609551208428300,
+      "sha256": "344be7a6e768688556777bfbbe9d3f8ce1b845e6f6e1463f00342124256c6fb6"
+    },
+    {
+      "relative_path": "马頔 - 南山南.jpg",
+      "kind": "file",
+      "size": 634242,
+      "mtime_ns": 1795591037437336700,
+      "sha256": "58456b445d38625c749d55b21f6bc307075fc90264d47e255e923e5c050dc0a8"
+    },
+    {
+      "relative_path": "马頔 - 南山南.lrc",
+      "kind": "file",
+      "size": 1578,
+      "mtime_ns": 1795591037451336000,
+      "sha256": "ecdb7b30a7c51f975161516a1162b505751d6f879c3dd3f1b64d44eaaf30165d"
+    },
+    {
+      "relative_path": "骆集益 - 1945.jpg",
+      "kind": "file",
+      "size": 56055,
+      "mtime_ns": 1795591037615423900,
+      "sha256": "7289051fe47ffbe8384c840e0da59cca4d1adde7620bff1eee805646176c1695"
+    },
+    {
+      "relative_path": "骆集益 - 1945.mp3",
+      "kind": "file",
+      "size": 9240098,
+      "mtime_ns": 1795609551229279800,
+      "sha256": "cf51d617fc043c117fcdfce67cfa7c37c1a2cb843fefc488561629640be5e1bc"
+    },
+    {
+      "relative_path": "高源 - 隔岸观火.flac",
+      "kind": "file",
+      "size": 23651726,
+      "mtime_ns": 1795609551265511400,
+      "sha256": "57ea04107df60ee544cc91119edd29012f18f0241e5905e77b7ea0f99cce6148"
+    },
+    {
+      "relative_path": "高源 - 隔岸观火.jpg",
+      "kind": "file",
+      "size": 45513,
+      "mtime_ns": 1795591037622341300,
+      "sha256": "7359bb4b509cca23e6c4db0ecf40188981b8a2dbe07edccc5a16343f036a62af"
+    },
+    {
+      "relative_path": "高源 - 隔岸观火.lrc",
+      "kind": "file",
+      "size": 11071,
+      "mtime_ns": 1795591037628522500,
+      "sha256": "e2e8c1ac1c2e55bc15267e1f745e885e3aaf1f30d3ea372f43bcdc9e4f53aefa"
+    },
+    {
+      "relative_path": "鹏鹏, 杨小壮 - 口是心非.flac",
+      "kind": "file",
+      "size": 25148186,
+      "mtime_ns": 1795609551310930600,
+      "sha256": "11e5b4ae2a064be925d0b2043864569408cd39d812d256193f29af20d00f22b2"
+    },
+    {
+      "relative_path": "鹏鹏, 杨小壮 - 口是心非.jpg",
+      "kind": "file",
+      "size": 12064,
+      "mtime_ns": 1795591037635531800,
+      "sha256": "2d46ee2067c7a9646d01de3e759afa5fc8620976bbea527daed53854c4093cff"
+    },
+    {
+      "relative_path": "鹏鹏, 杨小壮 - 口是心非.lrc",
+      "kind": "file",
+      "size": 9954,
+      "mtime_ns": 1795591037642021600,
+      "sha256": "3af7aebf35c6f056208372a6089072374ab2714c658dbc0b784c8108396cda67"
+    },
+    {
+      "relative_path": "鹿先森乐队 - 春风十里.flac",
+      "kind": "file",
+      "size": 39316680,
+      "mtime_ns": 1795609551540738200,
+      "sha256": "03ffd2931477a1f159e8a743f6d1ba7cf38af18573aeecd7347735a392cd6e4a"
+    },
+    {
+      "relative_path": "鹿先森乐队 - 春风十里.jpg",
+      "kind": "file",
+      "size": 767865,
+      "mtime_ns": 1795591037654008900,
+      "sha256": "32506903adc8946c0ed008dbb59631f26d27f43bf7e457ac37056ece4d550c4c"
+    },
+    {
+      "relative_path": "鹿先森乐队 - 春风十里.lrc",
+      "kind": "file",
+      "size": 1779,
+      "mtime_ns": 1795591037660264100,
+      "sha256": "723ca3a28a6c582fa911aac4bd54bf8512903f9e84801ac97506136fe47d9eef"
+    },
+    {
+      "relative_path": "黄安 - 新鸳鸯蝴蝶梦.flac",
+      "kind": "file",
+      "size": 25769540,
+      "mtime_ns": 1795609551573022300,
+      "sha256": "8df08da740cb3030019a85ee93842a743c4dbfd835ad09d7ac5ea1d0291e1af1"
+    },
+    {
+      "relative_path": "黄安 - 新鸳鸯蝴蝶梦.jpg",
+      "kind": "file",
+      "size": 175224,
+      "mtime_ns": 1795591037716521900,
+      "sha256": "f5d4b1a713c3bcc25b0e29fe4a7de8ffd792f6ba274f6afff4f283453fa206d9"
+    },
+    {
+      "relative_path": "黄安 - 新鸳鸯蝴蝶梦.lrc",
+      "kind": "file",
+      "size": 1433,
+      "mtime_ns": 1795609124432824800,
+      "sha256": "cf55a157541a84d74a3b02c9e6e1ec7c10f60cd67d418e1645ab84b68884f90c"
+    },
+    {
+      "relative_path": "黄莺莺 - 哭砂.flac",
+      "kind": "file",
+      "size": 29256138,
+      "mtime_ns": 1795609551624568400,
+      "sha256": "4128bed9ca2bd20668e04c2f26048e22117c7068f01061afe5412b9dda620c5f"
+    },
+    {
+      "relative_path": "黄莺莺 - 哭砂.jpg",
+      "kind": "file",
+      "size": 402544,
+      "mtime_ns": 1795591037727521400,
+      "sha256": "fdeec37be5b6f78f2c0b62f905a63970570bab3913817d82e4c2825434734cb9"
+    },
+    {
+      "relative_path": "黄莺莺 - 哭砂.lrc",
+      "kind": "file",
+      "size": 1574,
+      "mtime_ns": 1795591037732520300,
+      "sha256": "28c78c427be5e625be35eacac0ed44796e28529046bec520d58438126e63e5dc"
+    },
+    {
+      "relative_path": "黄诗扶 - 了了.flac",
+      "kind": "file",
+      "size": 56989229,
+      "mtime_ns": 1795609551763970100,
+      "sha256": "7ec0d67a8b98fa21c6537bbf3417f40f13c8b601b00e5e13b89b7290d35475e4"
+    },
+    {
+      "relative_path": "黄诗扶 - 了了.jpg",
+      "kind": "file",
+      "size": 16374,
+      "mtime_ns": 1795591037779050800,
+      "sha256": "6037c85f244fd0247c96da99bb8fca17f2de532adec5153930e4f8541b5e5367"
+    },
+    {
+      "relative_path": "黄诗扶 - 孽海记.flac",
+      "kind": "file",
+      "size": 49160668,
+      "mtime_ns": 1795609551812107700,
+      "sha256": "2e5c3f5f41fe884cbe2135619235d06f4bfeeb579f38534e415af717e0cc889a"
+    },
+    {
+      "relative_path": "黄诗扶 - 孽海记.jpg",
+      "kind": "file",
+      "size": 16193,
+      "mtime_ns": 1795591037786042800,
+      "sha256": "7ade94f7ec38bf4ce64ea37cfde8388ed5db2ac6d913c23e239747b9cdb0e27b"
+    },
+    {
+      "relative_path": "黄诗扶 - 孽海记.lrc",
+      "kind": "file",
+      "size": 1681,
+      "mtime_ns": 1795591037793081100,
+      "sha256": "f9a6334029c1caf1f93b959c24c9efe135ef2fc09a9aba757c7c9aae60091261"
+    },
+    {
+      "relative_path": "黄龄 - 痒.flac",
+      "kind": "file",
+      "size": 19991132,
+      "mtime_ns": 1795609551848785100,
+      "sha256": "dc5a3ba27965fa9b9a4afe84c0da66fe8330b65516fc87a083c70c92d629f2be"
+    },
+    {
+      "relative_path": "黄龄 - 痒.jpg",
+      "kind": "file",
+      "size": 39018,
+      "mtime_ns": 1795591037897730800,
+      "sha256": "3dcefd885e66a6b6589c1c03da37ea47bdbffefbcf5ce3a1a14f4a06e9198f81"
+    },
+    {
+      "relative_path": "黄龄 - 痒.lrc",
+      "kind": "file",
+      "size": 706,
+      "mtime_ns": 1795591037905242200,
+      "sha256": "38c54de99f670143a461dd63f2b146708639805b70f2695ff60cd8bfe66ac91e"
+    },
+    {
+      "relative_path": "龚琳娜 - 自由鸟.flac",
+      "kind": "file",
+      "size": 32194054,
+      "mtime_ns": 1795609551907046600,
+      "sha256": "1b854f3bbfde5666adf8a5fbb040067a8a8fc2dd277e32cee75039b10b6d8bf7"
+    },
+    {
+      "relative_path": "龚琳娜 - 自由鸟.jpg",
+      "kind": "file",
+      "size": 189765,
+      "mtime_ns": 1795591038106047000,
+      "sha256": "d7cb94d6faac8b1cc9c69820f15f2f86ede63336fbd76609efe1387c44b28ab7"
+    },
+    {
+      "relative_path": "龚琳娜 - 自由鸟.lrc",
+      "kind": "file",
+      "size": 1527,
+      "mtime_ns": 1795591038111047300,
+      "sha256": "3670388087d73d5988db46a3875add644a072fbf15b30e23d85f56ecee8e59cb"
+    }
+  ]
+}

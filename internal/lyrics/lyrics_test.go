@@ -25,6 +25,40 @@ func TestParseLRC(t *testing.T) {
 	if i := Index(lines, 0); i != -1 {
 		t.Errorf("index at 0 = %d", i)
 	}
+	for _, l := range lines {
+		if len(l.Words) != 0 {
+			t.Errorf("plain LRC invented word timings: %+v", l.Words)
+		}
+	}
+}
+
+// Sources without word timings keep whole lines while supplied timings survive.
+func TestSourceWordTimingsAreNotInvented(t *testing.T) {
+	lines := FromSource(&music.Lyrics{Lines: []music.LyricLine{
+		{Start: 1000, End: 4000, Text: "Plain line"},
+		{Start: 5000, End: 6000, Text: "Timed", Words: []music.LyricWord{{Start: 5100, End: 5700, Text: "word"}}},
+	}})
+	if len(lines) != 2 {
+		t.Fatalf("got %d lines", len(lines))
+	}
+	if len(lines[0].Words) != 0 {
+		t.Errorf("plain source line got invented words: %+v", lines[0].Words)
+	}
+	if len(lines[1].Words) != 1 || lines[1].Words[0].Start != 5100*time.Millisecond || lines[1].Words[0].End != 5700*time.Millisecond {
+		t.Errorf("source word timings changed: %+v", lines[1].Words)
+	}
+}
+
+// Only a source's explicit instrumental marker reaches lyric metadata.
+func TestSourceInstrumentalIsExplicit(t *testing.T) {
+	lines, meta := FromSourceInfo(&music.Lyrics{Instrumental: true})
+	if len(lines) != 0 || !meta.Instrumental || meta.Reason != "instrumental" {
+		t.Fatalf("instrumental source: lines=%+v meta=%+v", lines, meta)
+	}
+	_, meta = FromSourceInfo(&music.Lyrics{})
+	if meta.Instrumental || meta.Reason == "instrumental" {
+		t.Fatalf("empty source was inferred instrumental: %+v", meta)
+	}
 }
 
 func TestSpreadWords(t *testing.T) {
@@ -62,7 +96,7 @@ func TestFromSourceLines(t *testing.T) {
 	if len(l.Words) != 2 || l.Words[1].Start != 13670*time.Millisecond {
 		t.Errorf("words %+v", l.Words)
 	}
-	if lines[1].End != 26*time.Second || len(lines[1].Words) != 2 {
+	if lines[1].End != 26*time.Second || len(lines[1].Words) != 0 {
 		t.Errorf("plain line %+v", lines[1])
 	}
 }

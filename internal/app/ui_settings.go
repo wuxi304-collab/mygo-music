@@ -1,13 +1,11 @@
 package app
 
 import (
-	"encoding/json"
-	"fmt"
 	"os"
-	"path/filepath"
 	"runtime"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/egoist/mygo"
@@ -16,6 +14,7 @@ import (
 
 	"musme/internal/i18n"
 	"musme/internal/local"
+	"musme/internal/lyrics"
 	"musme/internal/music"
 	"musme/internal/player"
 	"musme/internal/plugin"
@@ -73,6 +72,10 @@ func (a *app) changed() {
 	a.settings.applyAppearance()
 	if a.notch != nil {
 		a.notch.setEnabled(a.settings.Notch)
+	}
+	if a.desk != nil {
+		a.desk.restyle()
+		a.desk.sync()
 	}
 	a.redraw()
 }
@@ -147,7 +150,7 @@ func settingsMatch(query string, texts ...string) bool {
 
 func (a *app) settingsView(c *ui.Context) {
 	t := *c.Theme()
-	p := paletteFor(&t)
+	p := a.themePalette(&t)
 	useAccent(&t, p)
 	c.SetTheme(&t)
 	c.Root().Background(p.bg)
@@ -171,6 +174,7 @@ func (a *app) settingsView(c *ui.Context) {
 			top = topBar(c) + 4
 		}
 		ui.Column(c).Width(settingsSidebarWidth).Shrink(0).Padding(top, 12, 14, 12).Gap(2).Background(p.sidebar).DragWindow().Children(func() {
+			a.brand(c)
 			a.settingsSearch(c, p)
 			for _, sec := range sections {
 				a.settingsNavItem(c, p, sec, query == "" && sec.id == current.id)
@@ -198,7 +202,7 @@ func (a *app) settingsView(c *ui.Context) {
 					}
 				}
 				if !found {
-					ui.Text(c, T("No settings found")).FontSize(13.5).TextColor(p.muted).Margin(8, 4, 0, 4)
+					ui.Text(c, T("No settings found")).FontSize(typeBody).TextColor(p.muted).Margin(space2, space1, 0, space1)
 				}
 			})
 			edge := ui.Box(c.Key("top-edge")).Absolute().Top(0).Left(0).Right(0).Height(topBar(c)).DragWindow().
@@ -212,7 +216,7 @@ func (a *app) settingsView(c *ui.Context) {
 			right := max(32, c.TitleBar().Right+12)
 			header := ui.Row(c.Key("header")).Absolute().Top(0).Left(0).Right(0).Height(topBar(c)).Padding(0, right, 0, 32).AlignItems(ui.Center).DragWindow()
 			header.Children(func() {
-				ui.Text(c, title).FontSize(15).FontWeight(700).SingleLine().Shrink(1).MinWidth(0)
+				ui.Text(c, title).FontSize(typeBody).FontWeight(weightBold).SingleLine().Shrink(1).MinWidth(0)
 			})
 			// The pointer over it brings the edge up too, as AppKit's does.
 			edge.Opacity(edgeShown(edge, a.settingsUnderTop || header.Hovered()))
@@ -225,7 +229,7 @@ const settingsSidebarWidth = 200
 
 // settingsSearch is the field that finds settings across all the pages.
 func (a *app) settingsSearch(c *ui.Context, p palette) {
-	field := ui.Row(c).Height(30).Radius(8).AlignItems(ui.Stretch).Margin(0, 0, 10, 0)
+	field := ui.Row(c).Height(36).Radius(radiusControl).AlignItems(ui.Stretch).Margin(0, 0, 10, 0)
 	if c.Focused(a.settingsSearchBox) {
 		field.Background(p.bg).Shadow(0, 0, 0, 3, p.accent.Alpha(0.25)).Border(1, p.accent)
 	} else {
@@ -235,14 +239,14 @@ func (a *app) settingsSearch(c *ui.Context, p palette) {
 		// The input fills the field, under its icon, so a click anywhere on
 		// the field focuses it.
 		ui.TextInputBase(c.Key("search"), &a.settingsQuery).Bind(&a.settingsSearchBox).Grow(1).MinWidth(0).PaddingStart(29).PaddingEnd(9).
-			Placeholder(T("Search")).FontSize(13).Label(T("Search Settings"))
-		ui.Icon(c, iconSearch).Size(13, 13).TextColor(p.muted).Absolute().Left(9).Top(7.5).IgnoreInput(true)
+			Placeholder(T("Search")).FontSize(typeCaption).Label(T("Search Settings"))
+		ui.Icon(c, iconSearch).Size(13, 13).TextColor(p.muted).Absolute().Left(9).Top(11.5).IgnoreInput(true)
 	})
 }
 
 // settingsNavItem opens a page of the settings, leaving a search.
 func (a *app) settingsNavItem(c *ui.Context, p palette, sec settingsSection, selected bool) {
-	b := ui.ButtonBase(c.Key(sec.id)).Height(32).PaddingX(9).Gap(9).Radius(8).AlignItems(ui.Center).Justify(ui.Start).
+	b := ui.ButtonBase(c.Key(sec.id)).Height(36).PaddingX(9).Gap(9).Radius(radiusControl).AlignItems(ui.Center).Justify(ui.Start).
 		FocusRing(false).Label(sec.title)
 	switch {
 	case selected:
@@ -256,7 +260,7 @@ func (a *app) settingsNavItem(c *ui.Context, p palette, sec settingsSection, sel
 	}
 	b.Children(func() {
 		ui.Icon(c, sec.icon).Size(15, 15).TextColor(color)
-		ui.Text(c, sec.title).FontSize(13).FontWeight(500).SingleLine().Shrink(1).MinWidth(0)
+		ui.Text(c, sec.title).FontSize(typeBody).FontWeight(weightMedium).SingleLine().Shrink(1).MinWidth(0)
 	})
 	if b.Clicked() {
 		a.settingsPage, a.settingsQuery = sec.id, ""
@@ -286,7 +290,7 @@ func (a *app) settingsGroup(c *ui.Context, p palette, sec settingsSection, title
 		return
 	}
 	if title != "" {
-		ui.Text(c, title).FontSize(12).FontWeight(600).TextColor(p.muted).Margin(14, 4, 4, 4)
+		ui.Text(c, title).FontSize(typeCaption).FontWeight(weightSemibold).TextColor(p.muted).Margin(14, 4, 4, 4)
 	}
 	all := query == "" || settingsMatch(query, sec.title)
 	ui.Column(c.Key(sec.id)).Radius(12).Background(p.bg).Border(1, p.hairline).Dividers(1, p.hairline).Children(func() {
@@ -307,58 +311,126 @@ func (a *app) settingsGroup(c *ui.Context, p palette, sec settingsSection, title
 func settingsRowView(c *ui.Context, p palette, label, desc string, control func()) {
 	ui.Row(c).Padding(12, 16).Gap(16).AlignItems(ui.Center).MinHeight(48).Children(func() {
 		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(3).Children(func() {
-			ui.Text(c, label).FontSize(13.5).FontWeight(500)
+			ui.Text(c, label).FontSize(typeBody).FontWeight(weightMedium)
 			if desc != "" {
-				ui.Text(c, desc).FontSize(12).TextColor(p.muted).LineHeight(1.4)
+				ui.Text(c, desc).FontSize(typeCaption).TextColor(p.muted).LineHeight(1.4)
 			}
 		})
 		control()
 	})
 }
 
-// libraryAuditSummary reads the V4 maintenance files written by the library
-// audit so the settings can show what is actually in the local collection.
-func (a *app) libraryAuditSummary() (files, lyrics, report string) {
-	files = T("Not available")
-	lyrics = T("Not available")
-	if a.local == nil {
-		return
+// desktopLyricsPreview shows the words as the desktop will draw them: the ink
+// the wallpaper asks for, the size this screen gives, over a plate of the
+// wallpaper's own brightness, with the line sung, its translation, and the
+// line after. With nothing playing it says so rather than inventing a line.
+func (a *app) desktopLyricsPreview(c *ui.Context, p palette) {
+	s := &a.settings
+	work := workAreaBand()
+	size := lyricSize(work.W, s.DesktopLyricsSize)
+	if s.DesktopLyricsFontSize > 0 {
+		size = float32(s.DesktopLyricsFontSize)
 	}
-	folders := a.local.Folders()
-	if len(folders) == 0 {
-		return
-	}
-	base := filepath.Join(folders[0], ".workbuddy-ai")
-	report = filepath.Join(base, "audit_report.html")
+	w, h := desktopLyricsBox(work, size)
+	_, look := placeLyrics(work, w, h, bandRect{}, false, s.DesktopLyricsPlace, wallpaperLook)
+	ink := inkOn(look, s.DesktopLyricsColor)
 
-	var lib struct {
-		Counts struct {
-			Audio int `json:"audio"`
-			Jpg   int `json:"jpg"`
-			Lrc   int `json:"lrc"`
-		} `json:"counts"`
+	// A neutral plate at the wallpaper's luminance shows the contrast choice
+	// without pretending to be the wallpaper itself.
+	backdrop := ui.RGB(26, 27, 30)
+	if look.Known {
+		v := uint8(26 + int(200*clampUnit(look.Lum)))
+		backdrop = ui.RGB(v, v, v)
 	}
-	if b, err := os.ReadFile(filepath.Join(base, "library.json")); err == nil && json.Unmarshal(b, &lib) == nil {
-		files = fmt.Sprintf("%d audio · %d covers · %d lyrics", lib.Counts.Audio, lib.Counts.Jpg, lib.Counts.Lrc)
-	}
-	var statuses []struct {
-		Status string `json:"status"`
-	}
-	if b, err := os.ReadFile(filepath.Join(base, "lyrics_status.json")); err == nil && json.Unmarshal(b, &statuses) == nil {
-		var synced, instrumental, missing int
-		for _, s := range statuses {
-			switch s.Status {
-			case "SYNCED":
-				synced++
-			case "INSTRUMENTAL":
-				instrumental++
-			case "MISSING":
-				missing++
-			}
+	plate := ui.Column(c).Gap(3).Margin(2, 16, 10, 16).Padding(14, 18).Radius(radiusControl).
+		Border(1, p.hairline).Background(backdrop).AlignItems(ui.Center).Label(T("Desktop Lyrics Preview"))
+	plate.Children(func() {
+		rows := a.previewLyricRows()
+		if len(rows) == 0 {
+			ui.Text(c, T("Play a song to see its words here")).FontSize(15).FontWeight(600).
+				TextColor(ink.Ink.Alpha(0.9)).SingleLine().MaxWidth(420).TextAlign(ui.Center)
+			return
 		}
-		lyrics = fmt.Sprintf("%d synced · %d instrumental · %d missing", synced, instrumental, missing)
+		for _, r := range rows {
+			textSize := size * 0.62 * r.scale
+			color := ink.Ink
+			if r.alpha < 1 {
+				color = color.Alpha(r.alpha)
+			}
+			ui.Text(c, r.text).FontSize(textSize).FontWeight(750).Font(s.DesktopLyricsFont).Lang(r.lang).
+				TextColor(color).SingleLine().MaxWidth(420).Ellipsis("…").TextAlign(ui.Center).
+				TextShadow(0, textSize*0.06, textSize*0.16, ink.Halo.Alpha(r.alpha))
+		}
+	})
+
+	inkName := T("Ink follows your wallpaper")
+	switch s.DesktopLyricsColor {
+	case "light":
+		inkName = T("Light ink")
+	case "dark":
+		inkName = T("Dark ink")
 	}
-	return
+	if ink.Plate.A != 0 {
+		inkName = T("Ink on a plate")
+	}
+	sizeName := T("Size follows this screen")
+	switch s.DesktopLyricsSize {
+	case "small":
+		sizeName = T("Small")
+	case "large":
+		sizeName = T("Large")
+	}
+	if s.DesktopLyricsFontSize > 0 {
+		sizeName = Tf("%d px", s.DesktopLyricsFontSize)
+	}
+	ui.Row(c).Gap(8).AlignItems(ui.Center).Margin(0, 16, 14, 16).Children(func() {
+		ui.Text(c, T("Preview")).FontSize(typeMicro).FontWeight(weightSemibold).TextColor(p.muted)
+		ui.Box(c).Size(3, 3).Radius(1.5).Background(p.faint)
+		ui.Text(c, inkName).FontSize(typeMicro).TextColor(p.faint)
+		ui.Text(c, "·").FontSize(typeMicro).TextColor(p.faint)
+		ui.Text(c, sizeName).FontSize(typeMicro).TextColor(p.faint)
+	})
+}
+
+// desktopLyricsFonts are the families the words on the desktop may take: the
+// interface's first, then the system's, asked for once.
+var (
+	fontsOnce  sync.Once
+	fontsNames []string
+)
+
+func desktopLyricsFonts() []string {
+	fontsOnce.Do(func() {
+		for _, f := range ui.FontFamilies() {
+			fontsNames = append(fontsNames, f.Name)
+		}
+	})
+	return append([]string{T("Interface Font")}, fontsNames...)
+}
+
+// previewLyricRows picks the same three rows the desktop window would show,
+// from the song at hand, for the preview above.
+func (a *app) previewLyricRows() []lyricRow {
+	if a.pl == nil {
+		return nil
+	}
+	lines, loaded := a.pl.Lyrics()
+	if !loaded || len(lines) == 0 {
+		return nil
+	}
+	cur := lyrics.Index(lines, a.shiftedLyricTime(a.pl.Position()))
+	lang := lyrics.Lang(lines)
+	var rows []lyricRow
+	if cur >= 0 {
+		rows = append(rows, lyricRow{text: trimLyricText(lines[cur].Text), lang: lang, scale: 1, alpha: 1})
+		if t := a.translationOf(lines[cur]); t != "" {
+			rows = append(rows, lyricRow{text: t, scale: 0.56, alpha: 0.78})
+		}
+	}
+	if cur+1 < len(lines) {
+		rows = append(rows, lyricRow{text: trimLyricText(lines[cur+1].Text), lang: lang, scale: 0.56, alpha: 0.62})
+	}
+	return rows
 }
 
 // settingsSections are the pages of the settings, those that apply here.
@@ -391,17 +463,39 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 			}
 		})
 		row(T("Appearance"), "", func() {
-			modes := []string{"system", "light", "dark"}
+			modes := []string{"system", "light", "dark", "album"}
 			i := 0
 			for k, m := range modes {
 				if m == s.Appearance {
 					i = k
 				}
 			}
-			if segmented(c.Key("appearance"), &i, T("System"), T("Light"), T("Dark")) {
+			if segmented(c.Key("appearance"), a.pal, &i, T("System"), T("Light"), T("Dark"), T("Album")) {
 				s.Appearance = modes[i]
 				a.changed()
 			}
+		})
+		row(T("Automatic Lyrics & Covers"), T("Fill in missing lyrics and covers for newly added songs. Your music files are not changed."), func() {
+			if ui.Switch(c.Key("online-enrichment"), &s.EnrichmentEnabled).Label(T("Automatic Lyrics & Covers")).Changed() {
+				if !s.EnrichmentEnabled {
+					a.cancelEnrichment("")
+				} else {
+					a.prepareEnrichment()
+				}
+				a.changed()
+			}
+		})
+		block(T("More Options"), func() {
+			row(T("Use Saved Information Only"), T("Use information already saved in musme without looking anything up online."), func() {
+				if ui.Switch(c.Key("offline-enrichment"), &s.EnrichmentOffline).Label(T("Use Saved Information Only")).Changed() {
+					a.setEnrichmentOffline(s.EnrichmentOffline)
+				}
+			})
+			row(T("Fill In Missing Info in the Background"), T("Keep missing lyrics and covers up to date when musme is idle."), func() {
+				if ui.Switch(c.Key("idle-enrichment"), &s.EnrichmentIdle).Label(T("Fill In Missing Info in the Background")).Changed() {
+					a.setEnrichmentIdle(s.EnrichmentIdle)
+				}
+			})
 		})
 		row(T("Now Playing Style"), T("Show the song playing as its cover, or as a record or a cassette turning as it plays"), func() {
 			labels := make([]string, len(playerStyles))
@@ -441,7 +535,7 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 
 	// Only on macOS, the one with a notch player.
 	if a.notch != nil {
-		add("notch", T("Notch Player"), iconLaptop, func(row settingsRow, block settingsBlock) {
+		add("notch", T("Notch Player"), iconDevice, func(row settingsRow, block settingsBlock) {
 			row(T("Show the Notch Player"), T("A small player at the notch on top of the screen, which opens as the pointer rests on it"), func() {
 				if ui.Switch(c.Key("notch"), &s.Notch).Label(T("Show the Notch Player")).Changed() {
 					a.changed()
@@ -459,6 +553,149 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 			})
 		})
 	}
+
+	// Wherever there is a desktop to show the words on.
+	add("desktop-lyrics", T("Desktop Lyrics"), iconLyrics, func(row settingsRow, block settingsBlock) {
+		row(T("Show Desktop Lyrics"), T("The words of the song playing, on the desktop over other apps"), func() {
+			if ui.Switch(c.Key("desktop-lyrics"), &s.DesktopLyrics).Label(T("Show Desktop Lyrics")).Changed() {
+				a.setDesktopLyrics(s.DesktopLyrics)
+				a.refreshTray()
+			}
+		})
+		row(T("Where"), T("Automatic puts the words where your wallpaper leaves them clearest, clear of this window. Drag the words themselves to put them anywhere."), func() {
+			places := []struct{ id, label string }{
+				{"", T("Automatic")},
+				{"bottom", T("Bottom")},
+				{"lower", T("Lower")},
+				{"middle", T("Middle")},
+				{"top", T("Top")},
+			}
+			labels, at := make([]string, len(places)), 0
+			for i, p := range places {
+				labels[i] = p.label
+				if p.id == s.DesktopLyricsPlace {
+					at = i
+				}
+			}
+			// A corner dragged by hand is no preset either: say so here, and
+			// let choosing a place give up the corner.
+			offset := 0
+			if s.DesktopLyricsCustom {
+				labels, at, offset = append([]string{T("Moved by hand")}, labels...), 0, 1
+			}
+			if i, ok := choice(c, "desktop-lyrics-place", T("Where"), labels, at); ok {
+				if offset == 1 && i == 0 {
+					return
+				}
+				s.DesktopLyricsPlace = places[i-offset].id
+				// A place chosen here forgets where it was dragged to.
+				s.DesktopLyricsCustom = false
+				a.changed()
+				a.refreshTray()
+			}
+		})
+		row(T("Size"), T("Automatic sizes them to this screen's width; choosing a size here forgets one set by hand."), func() {
+			sizes := []struct{ id, label string }{
+				{"", T("Automatic")},
+				{"small", T("Small")},
+				{"large", T("Large")},
+			}
+			labels, at := make([]string, len(sizes)), 0
+			for i, p := range sizes {
+				labels[i] = p.label
+				if p.id == s.DesktopLyricsSize {
+					at = i
+				}
+			}
+			// A size set with the arrows is no preset: say so here, and let
+			// choosing a preset go back to one.
+			offset := 0
+			if s.DesktopLyricsFontSize > 0 {
+				labels, at, offset = append([]string{T("Manual")}, labels...), 0, 1
+			}
+			if i, ok := choice(c, "desktop-lyrics-size", T("Size"), labels, at); ok {
+				if offset == 1 && i == 0 {
+					return
+				}
+				s.DesktopLyricsSize = sizes[i-offset].id
+				s.DesktopLyricsFontSize = 0
+				a.changed()
+			}
+		})
+		row(T("Font"), T("The typeface of the words on the desktop."), func() {
+			names := desktopLyricsFonts()
+			chosen := s.DesktopLyricsFont
+			if chosen == "" {
+				chosen = T("Interface Font")
+			}
+			if ui.Select(c.Key("desktop-lyrics-font"), &chosen, names).Label(T("Font")).Width(170).Changed() {
+				s.DesktopLyricsFont = chosen
+				if chosen == T("Interface Font") {
+					s.DesktopLyricsFont = ""
+				}
+				a.changed()
+			}
+		})
+		row(T("Font Size"), T("The size of the line sung on the desktop, set by hand with the arrows."), func() {
+			ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+				step := func(key, sign, tip string, by int) {
+					b := ui.ButtonBase(c.Key(key)).Padding(4, 10).Radius(8).FocusRing(false).Label(sign).Tooltip(tip)
+					fg := p.muted
+					if b.Hovered() {
+						fg = white.Alpha(0.85)
+					}
+					b.TextColor(fg)
+					b.Children(func() { ui.Text(c, sign).FontSize(14).TextColor(fg) })
+					if b.Clicked() {
+						base := s.DesktopLyricsFontSize
+						if base <= 0 {
+							base = int(lyricSize(workAreaBand().W, s.DesktopLyricsSize))
+						}
+						s.DesktopLyricsFontSize = min(max(base+by, 14), 96)
+						a.changed()
+					}
+				}
+				step("desktop-lyrics-smaller", "−", T("Smaller"), -2)
+				size := s.DesktopLyricsFontSize
+				if size <= 0 {
+					size = int(lyricSize(workAreaBand().W, s.DesktopLyricsSize))
+				}
+				ui.Textf(c, "%d", size).FontSize(12).FontFeatures("tnum")
+				step("desktop-lyrics-larger", "+", T("Larger"), 2)
+				auto := ui.ButtonBase(c.Key("desktop-lyrics-auto-size")).Padding(4, 8).Radius(8).FocusRing(false).
+					Label(T("Automatic")).Tooltip(T("Automatic sizes them to this screen's width; choosing a size here forgets one set by hand."))
+				fg := p.muted
+				if auto.Hovered() {
+					fg = white.Alpha(0.85)
+				}
+				auto.TextColor(fg)
+				auto.Children(func() { ui.Text(c, T("Automatic")).FontSize(typeCaption).TextColor(fg) })
+				if auto.Clicked() {
+					s.DesktopLyricsFontSize = 0
+					a.changed()
+				}
+			})
+		})
+		row(T("Color"), T("Automatic reads your wallpaper and picks the ink that stands out on it"), func() {
+			colors := []struct{ id, label string }{
+				{"", T("Automatic")},
+				{"light", T("Light")},
+				{"dark", T("Dark")},
+			}
+			labels, at := make([]string, len(colors)), 0
+			for i, p := range colors {
+				labels[i] = p.label
+				if p.id == s.DesktopLyricsColor {
+					at = i
+				}
+			}
+			if i, ok := choice(c, "desktop-lyrics-color", T("Color"), labels, at); ok {
+				s.DesktopLyricsColor = colors[i].id
+				a.changed()
+			}
+		})
+		block(T("Preview"), func() { a.desktopLyricsPreview(c, p) })
+	})
 
 	add("playback", T("Playback"), iconVolume, func(row settingsRow, block settingsBlock) {
 		// Only where the system lets the app choose, which is Windows for
@@ -488,7 +725,7 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 				}
 			})
 		}
-		row(T("Quality"), T("What's asked of plugins that have a choice, from the next song on"), func() {
+		row(T("Quality"), T("Use the selected quality starting with the next song."), func() {
 			labels := make([]string, len(qualityLevels))
 			at := 1
 			for i, q := range qualityLevels {
@@ -529,7 +766,7 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 				}
 			})
 		}
-		row(T("Even Out Loudness"), T("Adjust each song's volume by what its plugin measured of it, for them to sound as loud as each other"), func() {
+		row(T("Even Out Loudness"), T("Balance song volume automatically to avoid sudden loudness changes."), func() {
 			if ui.Switch(c.Key("normalize"), &s.Normalize).Label(T("Even Out Loudness")).Changed() {
 				a.pl.SetVolume(a.volume)
 				a.changed()
@@ -568,26 +805,16 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 		a.labRows(c, row, block)
 	})
 
-	add("library", T("Library Audit"), iconAlbum, func(row settingsRow, block settingsBlock) {
-		files, lyrics, report := a.libraryAuditSummary()
-		row(T("Library Files"), files, func() {})
-		row(T("Lyrics Status"), lyrics, func() {})
-		row(T("ReplayGain Tags"), T("Read from indexed tags; Vault does not analyze or rewrite audio."), func() {})
-		row(T("Vault"), T("Read-only library workspace"), func() {
-			if ui.Button(c.Key("open-vault"), T("Open")).Clicked() {
+	add("library", T("Music Library"), iconAlbum, func(row settingsRow, block settingsBlock) {
+		row(T("Music Library"), T("Check your songs, lyrics and covers."), func() {
+			if ui.Button(c.Key("open-vault"), T("Open Music Library")).Clicked() {
 				a.open(route{page: pageVault})
 			}
 		})
-		row(T("Open Audit Report"), report, func() {
-			if ui.Button(c.Key("open-audit-report"), T("Open")).Clicked() {
-				_ = mygo.Shell.OpenPath(report)
-			}
-		})
 		if a.local != nil && len(a.local.Folders()) > 0 {
-			folder := a.local.Folders()[0]
-			row(T("Open Library Folder"), folder, func() {
-				if ui.Button(c.Key("open-library-folder"), T("Open")).Clicked() {
-					_ = mygo.Shell.OpenPath(folder)
+			row(T("Library Folder"), "", func() {
+				if ui.Button(c.Key("open-library-folder"), T("Open Folder")).Clicked() {
+					_ = mygo.Shell.OpenPath(a.local.Folders()[0])
 				}
 			})
 		}
@@ -605,9 +832,15 @@ func (a *app) settingsSections(c *ui.Context, p palette) []settingsSection {
 					setUpdateChecks(on)
 				}
 			})
-			row(T("Download and Install Automatically"), T("Download new versions in the background, to take effect the next time the app opens"), func() {
+			downloadDesc := T("Download new versions in the background, to take effect the next time the app opens")
+			if !updateChecks() {
+				downloadDesc = T("Enable automatic update checks before enabling automatic downloads")
+			}
+			row(T("Download and Install Automatically"), downloadDesc, func() {
 				on := updateDownloads()
-				if ui.Switch(c.Key("update-downloads"), &on).Label(T("Download and Install Automatically")).Disabled(!updateChecks()).Changed() {
+				downloads := ui.Switch(c.Key("update-downloads"), &on).Label(T("Download and Install Automatically")).Disabled(!updateChecks())
+				downloads.Description(downloadDesc)
+				if downloads.Changed() {
 					setUpdateDownloads(on)
 				}
 			})
@@ -638,14 +871,9 @@ var revealFolder = func(dir string) {
 	mygo.Shell.OpenPath(dir)
 }
 
-// setupNotice says what a plugin that needs setting up wants: what it said, or
-// else the settings still empty, or else only that it does. A plugin may need
-// something no field holds, such as a program installed or allowed, so the
-// fields alone aren't the answer.
+// setupNotice names the settings a plugin still needs. Technical reasons stay
+// in the source's diagnostics rather than the customer-facing notice.
 func setupNotice(lib *library, info music.Info) string {
-	if lib.setupReason != "" {
-		return lib.setupReason
-	}
 	var empty []string
 	for _, st := range info.Settings {
 		if strings.TrimSpace(lib.src.Setting(st.Key)) == "" {
@@ -665,9 +893,20 @@ func (a *app) pluginEnabled(lib *library) bool { return slices.Contains(a.libs, 
 func (a *app) pluginSwitch(c *ui.Context, lib *library) {
 	on := a.pluginEnabled(lib)
 	last := on && len(a.libs) == 1
-	if ui.Switch(c.Key("enabled"), &on).Label(Tf("Enable %s", lib.name())).Disabled(last).Changed() {
-		a.setPluginEnabled(lib, on)
+	label := Tf("Enable %s", lib.name())
+	if last {
+		label = Tf("Enable %s — last enabled source", lib.name())
 	}
+	ui.Column(c).Gap(4).AlignItems(ui.End).Children(func() {
+		sw := ui.Switch(c.Key("enabled"), &on).Label(label).Disabled(last)
+		if last {
+			sw.Description(T("At least one source must stay enabled"))
+			ui.Text(c, T("At least one source must stay enabled")).FontSize(11).TextColor(a.pal.muted).TextAlign(ui.End)
+		}
+		if sw.Changed() {
+			a.setPluginEnabled(lib, on)
+		}
+	})
 }
 
 // guarded is a source with permissions: a plugin.
@@ -785,7 +1024,7 @@ func (a *app) saveSetting(lib *library, key, value string, done func(error)) {
 				done(err)
 			}
 			if err != nil {
-				a.toast = Tf("Couldn't keep the setting: %s", err.Error())
+				a.toast = T("The setting couldn't be saved. Please try again.")
 				return
 			}
 			lib.needsSetup, lib.askedSetup, lib.setupReason = false, false, ""

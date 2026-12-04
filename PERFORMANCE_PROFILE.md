@@ -1,5 +1,7 @@
 # Performance profile — musme 1.0.3-dev
 
+> **2026-11-28 correction and final results:** The D0–D5 measurements below retain their original scope. The final 30,258,688-byte / `bfd5e14d…a615bc` current-only rerun passed: first visible 872.7/345.4/324.2/326.2 ms, active p95 9.0/3.9/2.7/2.5 ms, active max 24.0/7.6/8.4/13.7 ms. Only the dedicated idle scenario was tested for settled idle: after at least 25 s visible and 2 s without a new unique frame, its final 10 s contained 0 unique frame requests. Cold/warm/playback idle is **NOT_TESTED**. Playback advanced 91.80 s with 93/93 device-open/playing samples and 0 underruns; 830 files / 8,972,990,824 bytes remained identical. `MYGO_FRAME_STATS` repaint records may share a frame number; unique frame-request numbers, not all log records, are the idle denominator. The old “actual all-frame count” wording in §11 describes the defective historical method, not the final gate. Current raw evidence and full method are in `musme_design_experience_kit/musme_design_kit/design-evidence/d5/current-performance/`; 2026-11-27 records are preserved separately.
+
 Diagnosis first. What was measured, on what build, and which bottlenecks were
 actually found. Nothing here was optimized on a number alone, and no forced GC
 or shorter audio buffer was added to make a working-set figure look better.

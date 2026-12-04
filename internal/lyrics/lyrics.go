@@ -13,13 +13,16 @@ import (
 )
 
 // A Line is a line of timed lyrics, with its translation if any, and
-// when each of its words is sung.
+// any word timings supplied by the source.
 type Line struct {
-	At          time.Duration
-	End         time.Duration
-	Text        string
-	Translation string
-	Words       []Word
+	At              time.Duration
+	End             time.Duration
+	Text            string
+	Translation     string
+	Transliteration string
+	Singer          string
+	Harmony         string
+	Words           []Word
 }
 
 // A Word is a word of a line, or a character of Chinese or Japanese,
@@ -64,10 +67,11 @@ func parseLRC(lrc string) []Line {
 // Meta says where and how a song's words were read, and why not when they
 // were not. It travels beside the lines so the app can say what it found.
 type Meta struct {
-	Source string // where the words came from, as a source names it
-	Format string // LRC, QRC, TTML, Enhanced LRC, with or without a translation
-	Reason string // why there are no words, when there are none
-	Detail string // what the source or the parser said, for the log
+	Source       string // where the words came from, as a source names it
+	Format       string // LRC, QRC, TTML, Enhanced LRC, with or without a translation
+	Reason       string // why there are no words, when there are none
+	Detail       string // what the source or the parser said, for the log
+	Instrumental bool   // the source explicitly reported an instrumental
 }
 
 // FromSourceInfo is FromSource with what the source said about its words:
@@ -76,7 +80,10 @@ func FromSourceInfo(l *music.Lyrics) ([]Line, Meta) {
 	if l == nil {
 		return nil, Meta{Reason: "no lyrics from this source"}
 	}
-	meta := Meta{Source: l.Source, Format: l.Format, Reason: l.Reason}
+	meta := Meta{Source: l.Source, Format: l.Format, Reason: l.Reason, Instrumental: l.Instrumental}
+	if meta.Instrumental && meta.Reason == "" {
+		meta.Reason = "instrumental"
+	}
 	if len(l.Lines) == 0 {
 		lines, built := Info(l.LRC, l.Translation)
 		if meta.Format == "" {
@@ -90,7 +97,7 @@ func FromSourceInfo(l *music.Lyrics) ([]Line, Meta) {
 	ms := func(n int64) time.Duration { return time.Duration(n) * time.Millisecond }
 	out := make([]Line, 0, len(l.Lines))
 	for _, sl := range l.Lines {
-		line := Line{At: ms(sl.Start), End: ms(sl.End), Text: strings.TrimSpace(sl.Text), Translation: sl.Translation}
+		line := Line{At: ms(sl.Start), End: ms(sl.End), Text: strings.TrimSpace(sl.Text), Translation: sl.Translation, Transliteration: sl.Transliteration, Singer: sl.Singer, Harmony: sl.Harmony}
 		for _, w := range sl.Words {
 			line.Words = append(line.Words, Word{Text: w.Text, Start: ms(w.Start), End: ms(w.End)})
 		}
@@ -106,8 +113,8 @@ func FromSourceInfo(l *music.Lyrics) ([]Line, Meta) {
 		out = append(out, line)
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].At < out[j].At })
-	// A line without an end lasts until the next; one without words shares
-	// its time among them.
+	// A line without an end lasts until the next. A line without word
+	// timings stays a whole line; only the source can time its words.
 	for i := range out {
 		l := &out[i]
 		if l.End <= l.At {
@@ -115,9 +122,6 @@ func FromSourceInfo(l *music.Lyrics) ([]Line, Meta) {
 			if i+1 < len(out) {
 				l.End = min(l.End, out[i+1].At)
 			}
-		}
-		if len(l.Words) == 0 {
-			l.Words = SpreadWords(l.Text, l.At, l.End)
 		}
 	}
 	return out, meta
@@ -142,8 +146,8 @@ func Info(lrc, translation string) ([]Line, Meta) {
 	return lines, Meta{Format: format}
 }
 
-// Build makes the lines to show from timed lines and their translation, the
-// words of each sharing its time.
+// Build makes the lines to show from timed lines and their translation.
+// Plain LRC has line timings only.
 func Build(lrc, translation string) []Line {
 	lines, _ := Info(lrc, translation)
 	return lines
@@ -164,7 +168,6 @@ func build(lrc, translation string) []Line {
 			end = min(end, lines[i+1].At)
 		}
 		lines[i].End = end
-		lines[i].Words = SpreadWords(lines[i].Text, lines[i].At, end)
 	}
 	// Translations go to the line nearest their time.
 	for _, t := range parseLRC(translation) {
@@ -207,9 +210,8 @@ func mergeSameTimeTranslations(parsed []Line) []Line {
 	return out
 }
 
-// SpreadWords splits text into words, each Chinese, Japanese or Korean
-// character one of them, and shares the time from start to end among them
-// by their lengths, for lines whose words have no times of their own.
+// SpreadWords splits text into words and shares a time range among them.
+// It is for explicit synthetic fixtures, not parsing lyrics from a source.
 func SpreadWords(text string, start, end time.Duration) []Word {
 	var words []string
 	var cur strings.Builder

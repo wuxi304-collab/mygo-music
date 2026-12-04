@@ -145,8 +145,16 @@ func TestLensSearchFailureIsVisible(t *testing.T) {
 	runPost(t, ch)
 	tt := ui.NewTester(a.view, 1100, 760)
 	tt.Frame()
-	if !a.lens.failed || !tt.HasText("The search failed. Try again.") {
-		t.Fatalf("failed=%v texts=%q", a.lens.failed, tt.Texts())
+	if !a.lens.failed {
+		t.Fatal("the failed search was not recorded")
+	}
+	for _, item := range a.lens.items {
+		if item.track != nil {
+			t.Fatalf("failed search invented a playable track: %+v", item)
+		}
+	}
+	if alert, ok := tt.AccessByRole(ui.RoleAlert, ""); !ok || alert.Name == "" || alert.Bounds.H <= 0 {
+		t.Fatalf("search failure has no visible accessible alert: %+v, present=%v", alert, ok)
 	}
 }
 
@@ -165,6 +173,10 @@ func TestLensDisabledResultAndUnicodeMatch(t *testing.T) {
 	runPost(t, ch)
 	tt := ui.NewTester(a.view, 1100, 760)
 	tt.Frame()
+	result, ok := tt.AccessByRole(ui.RoleButton, "Kelvin")
+	if !ok || result.Description == "" {
+		t.Fatalf("unavailable result has no accessible reason: %+v present=%v", result, ok)
+	}
 	if err := tt.Click("Kelvin"); err != nil {
 		t.Fatal(err)
 	}

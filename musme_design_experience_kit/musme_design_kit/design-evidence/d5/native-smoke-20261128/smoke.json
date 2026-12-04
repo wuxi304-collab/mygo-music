@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "date": "2026-11-28",
+  "executable_sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+  "executable_size_bytes": 30258688,
+  "pid": 53320,
+  "profile": "fresh copy of the isolated performance profile with session.json excluded; pre-audit state",
+  "pid_absent_after_cleanup": true,
+  "cleanup": {
+    "pid": 53320,
+    "pid_absent_before": false,
+    "exact_pid_terminate_used": true,
+    "pid_absent_after": true
+  },
+  "log_check": {
+    "stderr_panic_or_runtime_error_matches": [],
+    "stdout_size_bytes": 0,
+    "ordinary_plain_lrc_warnings_retained": true
+  },
+  "observed_flow": [
+    "Fresh-profile Home loaded before first Vault audit",
+    "Home insight expanded without panic and showed unscanned metrics",
+    "Total Tracks opened Vault before audit",
+    "Read-only audit completed",
+    "Export enabled only after audit",
+    "Total Tracks filter selected and 302-track list exercised",
+    "Home post-audit details captured",
+    "Lyrics Lab preview opened real timed lyrics in Now Playing",
+    "Lab Settings and advanced lyrics options exercised"
+  ],
+  "audit": {
+    "total": 302,
+    "available": 302,
+    "lyrics": 214,
+    "covers": 300,
+    "metadata_issues": 22,
+    "suspected_duplicates": 0,
+    "indexed_audio_data": 302,
+    "replay_gain": 231
+  },
+  "screenshots": [
+    {
+      "path": "01-home.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 347831,
+      "sha256": "508e153de459c9c40b06153eeabcea7717bfa9f35614ecbdac9b441e57c15c34",
+      "observation": "Fresh-profile Home before first audit"
+    },
+    {
+      "path": "02-home-preaudit-mouse-event.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 194165,
+      "sha256": "4a4169d5822317f083ad1b010319b33eb82b204c2cad8f505102ee7bfa52aace",
+      "observation": "Home insight expanded before audit; metrics remain unscanned"
+    },
+    {
+      "path": "16-vault-relative.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 104927,
+      "sha256": "34b2bb6ef3aa9315abb8103630cbb8c49939d5fe973708c41808e6ab6cb9a424",
+      "observation": "Read-only Vault audit completed"
+    },
+    {
+      "path": "17-vault-total-filter.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 106642,
+      "sha256": "ffc11203046e25bcb6087486c593f7a2077cb6d9b76d76dd71ae4a9356dc9497",
+      "observation": "Total Tracks metric selected"
+    },
+    {
+      "path": "18-vault-track-list.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 119782,
+      "sha256": "d676ce811cf6d44dccb3eb4772dbfb0dae72aefaf25c3243d7941d1185990e1b",
+      "observation": "Total Tracks filter showing 302 songs"
+    },
+    {
+      "path": "20-home-audit-details.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 181234,
+      "sha256": "74f8e16c4d0df81449b455d6c72e9f304f52792d0a2034177447ea79ec0945f4",
+      "observation": "Home details after audit"
+    },
+    {
+      "path": "21-lyrics-lab-open.png",
+      "width": 1475,
+      "height": 975,
+      "size_bytes": 366753,
+      "sha256": "309c6919dbd674674aaea6ee8aed64fafa66cfefcde6631fb693d7bb31960d26",
+      "observation": "Home Lyrics Lab preview opened real timed lyrics in Now Playing"
+    },
+    {
+      "path": "40-lab-advanced-open.png",
+      "width": 975,
+      "height": 800,
+      "size_bytes": 88383,
+      "sha256": "e902040ca36316366ec7fbb7fe3520528e87393f29c6fb861ece37564f9d2c73",
+      "observation": "Lab advanced lyrics options expanded"
+    },
+    {
+      "path": "52-lab-stage-toggle-check.png",
+      "width": 975,
+      "height": 800,
+      "size_bytes": 91658,
+      "sha256": "4c0c91b55ffda0f0580c442a907fb1a3f70e83b2edcdaedbcafe4fa2f2333122",
+      "observation": "Lab Settings navigation and supplied flask icon; stage toggle remains off"
+    }
+  ],
+  "not_completed": [
+    "Lab stage style selector and stage toggle were not successfully exercised; the final toggle screenshot remains off"
+  ],
+  "limitations": [
+    "Screenshots and logs contain real-library metadata; keep local and do not upload",
+    "One native interaction path plus Lab navigation; not full native acceptance",
+    "No audible listening, GPU, hot-plug, physical/system 150%/200%, full focus/resize, hidden/minimized or physical gesture acceptance",
+    "125% native window evidence does not replace physical high-DPI coverage"
+  ]
+}

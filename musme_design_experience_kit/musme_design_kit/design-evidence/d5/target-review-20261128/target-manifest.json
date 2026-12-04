@@ -1,0 +1,98 @@
+[
+  {
+    "filename": "target-home-light-1672x941.png",
+    "surface": "home",
+    "theme": "light",
+    "logical_width": 1672,
+    "logical_height": 941,
+    "pixel_width": 1672,
+    "pixel_height": 941,
+    "sha256": "775551417a45f793f1766ec75caffc9a0d4bbd54e37df60a4d2f7bc514b7cf43",
+    "test_name": "TestDesignTargetFrames/target-home-light-1672x941",
+    "generation_time": "2026-11-28T01:38:11.8764979Z"
+  },
+  {
+    "filename": "target-home-light-1440x900.png",
+    "surface": "home",
+    "theme": "light",
+    "logical_width": 1440,
+    "logical_height": 900,
+    "pixel_width": 1440,
+    "pixel_height": 900,
+    "sha256": "8cb18897afbac359f618457175a96436042e0b6afd3c1fddbbdc2793e720344e",
+    "test_name": "TestDesignTargetFrames/target-home-light-1440x900",
+    "generation_time": "2026-11-28T01:38:12.0633052Z"
+  },
+  {
+    "filename": "target-home-dark-1672x941.png",
+    "surface": "home",
+    "theme": "dark",
+    "logical_width": 1672,
+    "logical_height": 941,
+    "pixel_width": 1672,
+    "pixel_height": 941,
+    "sha256": "15bf425e04be4f547ec0c50af7ed4df6f947aebfc9772b0d226f9ee9584ef1c0",
+    "test_name": "TestDesignTargetFrames/target-home-dark-1672x941",
+    "generation_time": "2026-11-28T01:38:12.1388827Z"
+  },
+  {
+    "filename": "target-home-dark-1440x900.png",
+    "surface": "home",
+    "theme": "dark",
+    "logical_width": 1440,
+    "logical_height": 900,
+    "pixel_width": 1440,
+    "pixel_height": 900,
+    "sha256": "2887bf468449ebd5c8aabbbdb259c3d4c1da0c77c443ae3cb7e04a0f9daa5bc5",
+    "test_name": "TestDesignTargetFrames/target-home-dark-1440x900",
+    "generation_time": "2026-11-28T01:38:12.3375163Z"
+  },
+  {
+    "filename": "target-lab-light-1448x1086.png",
+    "surface": "lab",
+    "theme": "light",
+    "logical_width": 1448,
+    "logical_height": 1086,
+    "pixel_width": 1448,
+    "pixel_height": 1086,
+    "sha256": "065c2ee082f86e31130d43fb0f92057a14ef2d85854349d7b3374638a2597f0e",
+    "test_name": "TestDesignTargetFrames/target-lab-light-1448x1086",
+    "generation_time": "2026-11-28T01:38:12.4218581Z"
+  },
+  {
+    "filename": "target-lab-light-1440x900.png",
+    "surface": "lab",
+    "theme": "light",
+    "logical_width": 1440,
+    "logical_height": 900,
+    "pixel_width": 1440,
+    "pixel_height": 900,
+    "sha256": "8b747f9776079b647cac28998a51b9f85d22b7c138de8b6098618fade2c80863",
+    "test_name": "TestDesignTargetFrames/target-lab-light-1440x900",
+    "generation_time": "2026-11-28T01:38:12.5002912Z"
+  },
+  {
+    "filename": "target-lab-dark-1448x1086.png",
+    "surface": "lab",
+    "theme": "dark",
+    "logical_width": 1448,
+    "logical_height": 1086,
+    "pixel_width": 1448,
+    "pixel_height": 1086,
+    "sha256": "916a34cffd2fd0581ab11e9fa0c63b8ac8388a9765af17543ed2e7e6fde1614d",
+    "test_name": "TestDesignTargetFrames/target-lab-dark-1448x1086",
+    "generation_time": "2026-11-28T01:38:12.5649558Z"
+  },
+  {
+    "filename": "target-lab-dark-1440x900.png",
+    "surface": "lab",
+    "theme": "dark",
+    "logical_width": 1440,
+    "logical_height": 900,
+    "pixel_width": 1440,
+    "pixel_height": 900,
+    "sha256": "b29943cb838cbcf4173cd07bf45ba749c817cbceca23f85ea3d18f34a9ae9674",
+    "test_name": "TestDesignTargetFrames/target-lab-dark-1440x900",
+    "generation_time": "2026-11-28T01:38:12.6230681Z"
+  }
+]

@@ -83,6 +83,7 @@ type artistData struct {
 const (
 	artistSongs = iota
 	artistAlbums
+	artistImages
 )
 
 func (a *app) loadArtist(lib *library, id string) {
@@ -139,6 +140,38 @@ func (a *app) toggleFollow(lib *library, d *artistData) {
 	}()
 }
 
+// artistCollaborators returns the other artists credited on ar's songs, once
+// each and in order of appearance: the real credits, not a relation model.
+// The artist themself is skipped by ID, or by name when a credit has none,
+// and a later credit with an ID upgrades a name already listed without one
+// so the entry can link to its page.
+func artistCollaborators(ar music.Artist, tracks []music.Track) []music.Artist {
+	seen := make(map[string]int) // lowercased name, to its entry
+	var out []music.Artist
+	for _, tr := range tracks {
+		for _, other := range tr.Artists {
+			name := strings.TrimSpace(other.Name)
+			if name == "" {
+				continue
+			}
+			self := other.ID != "" && other.ID == ar.ID || name == ar.Name && (other.ID == "" || ar.ID == "")
+			if self {
+				continue
+			}
+			key := strings.ToLower(name)
+			if i, ok := seen[key]; ok {
+				if out[i].ID == "" && other.ID != "" {
+					out[i] = other
+				}
+				continue
+			}
+			seen[key] = len(out)
+			out = append(out, other)
+		}
+	}
+	return out
+}
+
 // artistPage shows who an artist is over their songs or their albums.
 func (a *app) artistPage(c *ui.Context) {
 	id := a.route.id
@@ -159,11 +192,20 @@ func (a *app) artistPage(c *ui.Context) {
 	}
 	header := func(c *ui.Context) { a.artistHeader(c, d) }
 	tab := d.tab
-	switch {
-	case len(d.page.Tracks) == 0:
-		tab = artistAlbums
-	case len(d.page.Albums) == 0:
-		tab = artistSongs
+	if tab != artistImages {
+		switch {
+		case len(d.page.Tracks) == 0:
+			tab = artistAlbums
+		case len(d.page.Albums) == 0:
+			tab = artistSongs
+		}
+	}
+	if tab == artistImages {
+		a.scrollPage(c, func() {
+			header(c)
+			a.artistGallery(c, a.route.src, a.route.id, a.pal.dark)
+		})
+		return
 	}
 	if tab == artistAlbums {
 		a.scrollPage(c, func() {
@@ -202,14 +244,22 @@ func (a *app) artistHeader(c *ui.Context, d *artistData) {
 	ar := &d.page.Artist
 	songs := d.page.Tracks
 	lib := a.library
-	ui.Row(c).Gap(28).AlignItems(ui.End).Padding(0, 0, 8, 0).Children(func() {
-		ui.Box(c).Size(artistPhotoSize, artistPhotoSize).Radius(artistPhotoSize/2).Shadow(0, 18, 40, -10, p.cardShade).Children(func() {
-			a.coverFill(c, ar.ImageURL, 600, artistPhotoSize/2)
+	// A narrow window gives the name and the actions the room the photo
+	// was taking, rather than squeezing them into a column beside it.
+	w, _ := c.Size()
+	photo, gap := float32(artistPhotoSize), float32(space6)
+	if w < 900 {
+		photo, gap = 140, space5
+	}
+	ui.Row(c).Gap(gap).AlignItems(ui.End).Padding(0, 0, 8, 0).Children(func() {
+		ui.Box(c).Size(photo, photo).Radius(photo/2).Shadow(0, 18, 40, -10, p.cardShade).Children(func() {
+			a.coverFill(c, ar.ImageURL, 600, photo/2)
 		})
-		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).Children(func() {
-			ui.Text(c, T("Artist")).FontSize(12).FontWeight(600).TextColor(p.accent)
-			ui.Text(c, ar.Name).FontSize(30).FontWeight(800).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
+		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(space2).Children(func() {
+			ui.Text(c, T("Artist")).FontSize(typeCaption).FontWeight(weightSemibold).LetterSpacing(0.6).TextColor(p.accent)
+			ui.Text(c, ar.Name).FontSize(typePageTitle).FontWeight(weightBold).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
 			var meta []string
+			prof, hasProfile := a.profileFor(ar.Name)
 			if len(songs) > 0 {
 				meta = append(meta, i18n.Songs(len(songs)))
 			}
@@ -218,8 +268,19 @@ func (a *app) artistHeader(c *ui.Context, d *artistData) {
 			} else if n > 1 {
 				meta = append(meta, Tf("%d albums", n))
 			}
-			ui.Text(c, strings.Join(meta, " · ")).FontSize(13).TextColor(p.muted)
-			ui.Row(c).Gap(10).Margin(10, 0, 0, 0).Children(func() {
+			if hasProfile {
+				if prof.Country != "" {
+					meta = append(meta, prof.Country)
+				}
+				if prof.Born != "" {
+					meta = append(meta, prof.Born)
+				}
+			}
+			ui.Text(c, strings.Join(meta, " · ")).FontSize(typeCaption).TextColor(p.muted)
+			if hasProfile && strings.TrimSpace(prof.Biography) != "" {
+				ui.Text(c, prof.Biography).FontSize(typeCaption).TextColor(p.muted).MaxLines(3).LineHeight(1.5)
+			}
+			ui.Row(c).Gap(10).Margin(space3, 0, 0, 0).Children(func() {
 				if len(songs) > 0 {
 					a.playButtons(c, songs)
 				}
@@ -233,24 +294,39 @@ func (a *app) artistHeader(c *ui.Context, d *artistData) {
 					}
 				}
 			})
+			if collabs := artistCollaborators(*ar, songs); len(collabs) > 0 {
+				ui.Row(c).Gap(8).AlignItems(ui.Center).Margin(4, 0, 0, 0).Children(func() {
+					ui.Text(c, T("Collaborations")).FontSize(typeCaption).TextColor(p.muted)
+					ui.RichText(c).FontSize(typeCaption).TextColor(p.text).Children(func() {
+						for i, other := range collabs {
+							if i > 0 {
+								ui.Text(c, ", ")
+							}
+							if other.ID != "" && lib.can("artist") {
+								a.link(c.Key("collab:"+other.ID), other.Name, p.text, p.accent, route{page: pageArtist, src: lib.id, id: other.ID})
+							} else {
+								ui.Text(c, other.Name)
+							}
+						}
+					})
+				})
+			}
 		})
 	})
-	title := T("Songs")
-	if d.tab == artistAlbums || len(songs) == 0 {
-		title = T("Albums")
-	}
-	ui.Row(c).AlignItems(ui.Center).Margin(34, 0, 14, 0).Children(func() {
-		ui.Text(c, title).FontSize(19).FontWeight(700).LetterSpacing(-0.3)
-		ui.Spacer(c)
-		if len(songs) > 0 && len(d.page.Albums) > 0 {
-			segmented(c.Key("tab"), &d.tab, T("Songs"), T("Albums"))
-		}
+	// The tabs name the list already: a heading above them repeated the
+	// chosen tab word, so the list starts with the control.
+	ui.Row(c).AlignItems(ui.Center).Margin(space6, 0, space3, 0).Children(func() {
+		segmented(c.Key("tab"), p, &d.tab, T("Songs"), T("Albums"), T("Images"))
 	})
 }
 
 func (a *app) artistHeaderSkeleton(c *ui.Context, s shimmer) {
+	photo := float32(artistPhotoSize)
+	if w, _ := c.Size(); w < 900 {
+		photo = 140
+	}
 	ui.Row(c).Gap(28).AlignItems(ui.End).Padding(0, 0, 8, 0).Children(func() {
-		s.bone(c, artistPhotoSize/2).Size(artistPhotoSize, artistPhotoSize)
+		s.bone(c, photo/2).Size(photo, photo)
 		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).Children(func() {
 			s.text(c, 12, 1.3).Width(24)
 			s.text(c, 30, 1.2).WidthPercent(32)
@@ -265,5 +341,7 @@ func (a *app) artistHeaderSkeleton(c *ui.Context, s shimmer) {
 			})
 		})
 	})
-	a.section(c, T("Songs"))
+	ui.Row(c).Margin(28, 0, 14, 0).Children(func() {
+		s.bone(c, 15).Size(240, 32)
+	})
 }

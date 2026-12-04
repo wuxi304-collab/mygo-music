@@ -19,7 +19,8 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Baseline test run | VERIFIED | `go test ./internal/...` run; i18n failure found and fixed |
 | Simplified Chinese catalog complete | VERIFIED | `internal/i18n` catalog test passes after adding 115 keys |
 | Cover failure provenance | VERIFIED | `CoverSource` recorded by scan, exposed by `VaultSnapshot`, test `TestCoverProvenance` |
-| Cover failure counts on the user's library | PARTIAL | Measurement now exists; the library is outside this workspace, so no count is claimed here |
+| Cover failure counts on the user's library | VERIFIED | 2026-11-30 isolated real scan: 307 tracks; 301 embedded, 6 none, 0 unreadable, 0 unrecorded; 835 source files unchanged |
+| Existing-index cover provenance backfill | VERIFIED | `TestCoverProvenanceBackfillsExistingIndex` re-reads blank provenance/format without changing track IDs |
 | Feature matrix | IMPLEMENTED | this file |
 
 ## P1 — Design system
@@ -27,14 +28,14 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Capability | Status | Evidence / gap |
 |---|---|---|
 | Light / Dark / System themes | IMPLEMENTED | `settings.Appearance`, MyGo theme, `paletteFor` |
-| Album Adaptive theme | NOT_IMPLEMENTED | no palette derivation from the current cover in the shell |
+| Album Adaptive theme | VERIFIED | `themePalette` derives restrained shell surfaces from the current cached cover, preserves the Copper action accent, and `TestAlbumAdaptivePaletteKeepsActionAccentAndTextContrast` measures WCAG contrast on both base surfaces |
 | Reduced Motion | IMPLEMENTED | desktop preference + `motionSuspended` |
 | Performance Mode | PARTIAL | `LowPower` stops decorative work; no 2.0 frame-budget measurement |
-| Colour, spacing, radius, type, motion tokens | PARTIAL | `internal/app/tokens.go`; used by page headings and section titles, not yet by every component |
-| High contrast | IMPLEMENTED | `applyDesignTheme` strengthens border, muted text and focus |
+| Colour, spacing, radius, type, motion tokens | PARTIAL | `tokens.go` and semantic palette tokens are implemented and consumed by the shared cover shell and segmented control; remaining components still need adoption |
+| High contrast | VERIFIED | `applyDesignTheme` strengthens border, muted text and focus; `TestSelectedTextContrast` and adaptive-palette tests keep selected text at ≥ 4.5:1 without changing the Copper action accent |
 | Keyboard focus visibility | IMPLEMENTED | shared focus ring tokens; component-level tests exist |
-| 20 core components | PARTIAL | 16 implemented, 3 partial, 1 absent; see `COMPONENT_LIBRARY.md` |
-| Breadcrumb | NOT_IMPLEMENTED | back/forward exist, no hierarchy trail |
+| 20 core components | PARTIAL | 17 implemented, 3 partial; see `COMPONENT_LIBRARY.md` |
+| Breadcrumb | VERIFIED | album, artist and playlist trails derive from loaded metadata; `TestAlbumBreadcrumbReturnsToLibrary` exercises navigation |
 | One icon set | IMPLEMENTED | `icons.go` |
 
 ## P2 — Home
@@ -49,7 +50,7 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Rediscover | IMPLEMENTED | library tracks absent from `Recent`, oldest first; same test |
 | Listening Journal entry | NOT_IMPLEMENTED | no play timestamps; not faked from `Recent` order |
 | Adaptive column layout / max width | IMPLEMENTED | Home content capped by `contentWidth` and centred |
-| Technical metrics out of the visual centre | PARTIAL | cards cut to 100 px but still a right rail; not moved below the shelves |
+| Technical metrics out of the visual centre | VERIFIED | Home uses direct Playback Details and Lyrics actions; engineering cards removed; `TestHomeShortcutActionsOpenTheirSurfaces` |
 | Duplicate welcome copy removed | IMPLEMENTED | one time-of-day greeting plus the real library line |
 | All source sections rendered | IMPLEMENTED | generic track/album/playlist shelves; no hard-coded album-only path |
 
@@ -70,6 +71,10 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Always-on-top | PARTIAL | platform window option exists; not exposed as a tested setting in 2.0 |
 | Global shortcuts | IMPLEMENTED | space, back/forward, ⌘/Ctrl+F, ⌘/Ctrl+K, media keys |
 | Full-screen stage from cover | IMPLEMENTED | `nowPlayingLayer` with morph and reduced-motion fallback |
+| Dock crowding at narrow widths | IMPLEMENTED | every required control keeps its 40 DIP target at 880 px, with the progress bar clear of the right group; `TestPlayerBarControlsStayHitSized` |
+| Unmeasured quality in the dock | IMPLEMENTED | icon-only Signal entry until a stream reports a real quality; a bordered label only for a measurement |
+| Transport with an empty queue | IMPLEMENTED | previous, play and next show disabled instead of ignoring clicks |
+| Bar height | IMPLEMENTED | `playerBarHeight` now reads the `playerBarH` token |
 
 ## P4 — Enrichment
 
@@ -81,7 +86,11 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Wikimedia Commons artist images | IMPLEMENTED | `commons.go` |
 | Wikidata artist profile | IMPLEMENTED | `wikidata.go` |
 | Provider interface | IMPLEMENTED | typed results, provenance, match decision |
-| New-track discovery | IMPLEMENTED | scan `newTracks` → automatic pass |
+| New-track discovery | VERIFIED | recursive `WatchFolders` coalesces filesystem changes into one rescan; `TestWatchedFolderFindsNewTrack` proves an added file is indexed and reported without a manual rescan; native 2026-11-30 run changed Home from 307 → 308 → 307 when a temporary song was added and removed |
+| Automatic queue after deletion | VERIFIED | `TestAutomaticEnrichmentPrunesOnlyTracksMissingAtRefreshStart` removes a track deleted before the library refresh while retaining tracks discovered during that refresh |
+| Customer-safe ordinary errors | VERIFIED | `TestSignInFails`, `TestLyricWorkbenchImportFailureHidesFileDetails` and `TestLyricWorkbenchDraftMessagesHideStoragePaths` keep plugin exceptions, parser reasons and internal storage paths out of ordinary customer flows; raw errors remain in logs |
+| Ordinary library-update copy | IMPLEMENTED | library options say lyrics, covers, song details and saved information instead of providers, metadata, audit logs and enrichment caches; native library-options inspection completed 2026-11-30 |
+| Live folder lifecycle | VERIFIED | folder removal and source close stop their watches; `TestCloseStopsWatchedFolder`; native deletion restored the real library count without a manual rescan |
 | Missing lyrics fill | IMPLEMENTED | automatic + manual |
 | Missing cover fill | IMPLEMENTED | automatic + Vault action added in P0 |
 | Per-word lyric upgrade | PARTIAL | synced lyrics are used when offered; no explicit quality ladder |
@@ -105,25 +114,26 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Capability | Status | Evidence / gap |
 |---|---|---|
 | Album mode | IMPLEMENTED | cover-centred Now Playing |
-| Artist photo mode | PARTIAL | gallery media exists; timed crossfade needs 2.0 work |
+| Artist photo mode | IMPLEMENTED | `artistPortrait` shows verified photos only, from the cached gallery and the provider |
 | Lyrics mode | IMPLEMENTED | timed lyrics share the player clock |
-| Minimal mode | PARTIAL | reduced visual modes exist; not a named user mode |
+| Minimal mode | IMPLEMENTED | `cinemaMinimalID`: cover, title, quiet progress line; no transport; Space and Escape kept; fog and smoke off |
 | Artist + Lyrics mix | NOT_IMPLEMENTED | — |
-| Photo interval / crossfade | PARTIAL | gallery has transitions; fixed 12 s rotation not wired |
+| Photo interval / crossfade | IMPLEMENTED | 12 s per photo, 800 ms crossfade and a slow zoom; reduced motion cuts directly |
 | Theme colour from artwork | IMPLEMENTED | `dominantColor` and backdrop |
 | Full screen | IMPLEMENTED | stage layer |
 | Mini / screensaver | PARTIAL | notch mini player; no screensaver |
-| Quick track-change cancellation | PARTIAL | media requests are generation-guarded; needs a dedicated test |
+| Quick track-change cancellation | IMPLEMENTED | portrait state is keyed by source and artist, so another artist starts at their first photo; `TestArtistPortraitRotatesVerifiedPhotos` |
 
 ## P6 — Artist and album pages
 
 | Capability | Status | Evidence / gap |
 |---|---|---|
-| Artist portrait / banner | PARTIAL | image from provider gallery when present |
+| Artist portrait / banner | PARTIAL | image from provider gallery when present; no banner surface |
 | Biography and source | PARTIAL | Wikidata profile provider; UI surface limited |
 | Photo gallery | IMPLEMENTED | gallery viewer |
 | Local songs / albums timeline | IMPLEMENTED | `ui_artist.go` |
-| Collaborations | NOT_IMPLEMENTED | no relation data |
+| Artist header at narrow widths | IMPLEMENTED | the photo is 140 px below 900 px, and the tabs replaced a section title that repeated the chosen tab's word |
+| Collaborations | IMPLEMENTED | `artistCollaborators`: the other artists credited on the artist's songs, once each, linked when the source has their page; `TestArtistCollaborators` |
 | Credits (writer/composer) | NOT_IMPLEMENTED | tags do not carry it into the model |
 | Recording versions | NOT_IMPLEMENTED | duplicate identity exists; no version comparison UI |
 | Album page, track list, quality | IMPLEMENTED | `ui_album.go` |
@@ -150,8 +160,9 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 
 | Capability | Status | Evidence / gap |
 |---|---|---|
-| Rule-based playlists | NOT_IMPLEMENTED | no engine |
-| Explainable rules | NOT_IMPLEMENTED | — |
+| Home rule-based mixes | IMPLEMENTED | `local.Home` builds Daily Mix, Artist Spotlight, Hi-Fi Collection and Rediscover from indexed facts |
+| Dedicated discovery playlist engine | NOT_IMPLEMENTED | Home mixes exist; saved discovery rules, Night/Cantonese/film-score collections and personalisation do not |
+| Explainable Home mix rules | IMPLEMENTED | Daily Mix names recent artists; Hi-Fi requires FLAC/WAV; Rediscover excludes recent tracks |
 | BPM / key / mood | NOT_IMPLEMENTED | no such tags or analysis; must not be invented |
 | Listening journal | NOT_IMPLEMENTED | no play timestamps or event log |
 | Valid-play threshold | NOT_IMPLEMENTED | — |
@@ -167,7 +178,7 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 | Skeleton | IMPLEMENTED | `ui_skeleton.go` |
 | Toast | IMPLEMENTED | `c.Toast` |
 | Undo | PARTIAL | queue and draft undo paths exist; no general undo |
-| No idle frame loops | PARTIAL | `perf_test.go` covers existing views; 2.0 surfaces not measured |
+| No idle frame loops | VERIFIED | `perf_test.go` covers Home, catalog pages with breadcrumbs, Now Playing, retro players, suspension and the static Lab preview; `TestAlbumAdaptivePaletteSettlesAfterTrackChange` verifies the changed palette settles. These measure requested repaints, not GPU frame cost |
 
 ## P10 — Settings and lab
 
@@ -187,7 +198,7 @@ A menu entry, card or switch never makes a row IMPLEMENTED.
 |---|---|---|
 | Real screenshots for every surface | PARTIAL | D2–D5 exist; no 2.0 capture set |
 | 100/125/150/200% DPI matrix | PARTIAL | earlier 125% stage evidence; 2.0 not captured |
-| Light / dark / adaptive | PARTIAL | light/dark exist; adaptive absent |
+| Light / dark / adaptive | PARTIAL | light/dark natively verified; Album Adaptive implemented and contrast-tested, but the full 2.0 DPI capture set is still absent |
 | Behaviour tests for new work | VERIFIED | cover provenance and catalog gate tests added |
 | Start-up / memory / CPU comparison | PARTIAL | earlier baselines exist; 2.0 numbers not measured, so none are claimed |
 | Audible playback | BLOCKED | evidence gate: no listening session was performed in this environment |

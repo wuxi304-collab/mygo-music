@@ -33,8 +33,10 @@ func (a *app) pageShimmer(c *ui.Context) shimmer {
 }
 
 // npShimmer is the shimmer over the now playing view's backdrop.
-func npShimmer(c *ui.Context) shimmer {
-	return shimmer{base: white.Alpha(0.1), sheen: white.Alpha(0.2)}.in(c)
+func (a *app) npShimmer(c *ui.Context) shimmer {
+	s := shimmer{base: white.Alpha(0.1), sheen: white.Alpha(0.2)}.in(c)
+	s.still = a.reducedMotion(c)
+	return s
 }
 
 func (s shimmer) in(c *ui.Context) shimmer {

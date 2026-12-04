@@ -1,0 +1,73 @@
+CURRENT SOURCE IDENTITY
+branch musme/design-experience
+HEAD 1c9f64e929eee91c03debe109283fd6f6f29dc5e
+remediation uncommitted; embedded vcs.modified=true
+tracked-worktree fingerprint: 2323 files, SHA-256 894a219100b2f80ad766be4eb69cfdcd82300e5721f00bc2fa15519cf077f1f0
+fingerprint method: git ls-files paths in NUL-delimited order; for each path hash normalized path + NUL + current bytes + NUL
+version 1.0.3-dev; no publication and no installation over 1.0.1
+
+CURRENT VERIFIED BUILD
+command go tool mygo build -platform windows/amd64 -skip-installer
+PASS Windows/amd64, Go 1.27.3, CGO_ENABLED=0, revision 1c9f64e, modified=true
+size 30,172,160 bytes
+SHA-256 966aecf782dcfb77fb135719824e5d45f7fd850b81e5342f564252e1a8c2922a
+
+CURRENT VERIFIED SOURCE CHECKS
+PASS go test ./internal/... — app 64.329s, all 9 internal packages
+PASS CGO_ENABLED=0 go test ./...
+PASS go tool mygo vet .
+PASS new UI regressions -count=5
+BLOCKED race — no gcc; not run and not claimed
+
+CURRENT D5 VISUAL INVENTORY (all filenames, dimensions and hashes verified)
+primary d5-manifest.json: 48 PNG rows / 48 unique SHA-256 hashes
+supplemental d5-supplemental-manifest.json: 20 PNG rows / 20 unique SHA-256 hashes after distinct fixtures
+DPI d5-dpi-manifest.json: 12 PNG rows / 11 unique SHA-256 hashes
+TOTAL: 80 PNG rows / 79 unique SHA-256 hashes
+DPI duplicate explanation: only the 1.5x Stage light/dark pair intentionally reuses the same dark stage; 1.25x Stage hashes are distinct
+LIMITATION: 125%/150% are ui.Tester.SetScale headless raster coverage, NOT physical-display/system-scaling tests
+Native 125% Stage remains historical evidence only
+
+CURRENT PERFORMANCE — FINAL BINARY d488649d...
+PASS current-cold: first visible 574.1 ms, active p95 2.50 ms, max 16.60 ms, final 10s 0 frames
+PASS current-warm: first visible 174.0 ms, active p95 1.70 ms, max 6.40 ms, final 10s 0 frames
+PASS current-idle: first visible 172.5 ms, active p95 1.60 ms, max 4.80 ms, final 10s 0 frames
+PASS current-playback: first visible 173.5 ms, active p95 0.50 ms, max 11.00 ms
+PASS playback chain: 93/93 device-open, 93/93 playing, 92.00s advance over 90s, 0 underruns, decoder peak 0.8571
+PASS current library integrity: 828 files / 8,909,986,330 bytes before and after; hashes/sizes/mtimes/file set identical
+Native windows: GetDpiForWindow 120 (125%), 1457x965 physical / 1165.6x772.0 logical, MyGoWindow
+Cleanup: graceful WM_CLOSE attempted for all four; none exited gracefully; exact PID terminate used; kill not used; all PIDs verified absent
+Raw evidence: d5/current-performance/
+
+CURRENT PACKAGED-APP SMOKE
+PASS Home insight before first audit: expands without panic; unscanned metrics show Not scanned
+PASS Total Tracks click: opens Vault total filter and completes read-only audit
+PASS Export remains disabled before audit and enabled after audit
+Screenshot: d5/native-smoke/native-vault-after-home-insight.png, 1158x768, SHA-256 296f283c2bdc10be2ac62398390ec5da2e456453176fc59abf4c359c29f1d160
+Smoke PID 46300 verified absent; Alt+F4 hid to tray, then exact PID terminate was used
+LIMITATION: smoke screenshot contains real-library metadata; keep local; this is one native path, not full native acceptance
+
+CURRENT NOT_TESTED
+Audible listening; GPU utilization; hot-plug/output switching; native focus/resize; hidden/minimized native behavior; physical gestures; current native 125% Stage; physical/system 150% and 200%
+Overall release acceptance remains PARTIAL / BLOCKED for these required native/hardware/listening gates
+Current build, source tests, screenshots, measured performance and library integrity are no longer blockers
+
+HISTORICAL EVIDENCE ONLY — D0-D5 / 52a95db-ERA BINARIES
+Historical performance PASS lines below do not describe the current uncommitted source or the rebuilt 1c9f64e artifact.
+HISTORICAL PARTIAL visual matrix: 48 captures / 46 unique SHA-256 hashes; all 48 manifest rows matched dimensions and hashes
+Stage 1440x900 light/dark SHA-256: 6517b4a6c04606c8bc80775b1fc26de78a14042a8c49df0a3cb498fb261fff7d (byte-identical pair)
+Stage 1920x1080 light/dark SHA-256: 46055775d58f7e077acdd1f93fdc7e3f51ec6d7f7b4fad232df3a1ed5ceda9ff (byte-identical pair)
+Stage 1280x800 differs at five pixels, one channel by one: (696,248) red; (373,256) green; (675,263) red; (405,276) blue; (109,327) red
+LIMITATION: D0 baseline 496e1457175a5d11be8addcd2a7c43755779672e01a0b736e909acd9e85b9549 and D5 baseline a4db228860aa509c925b17c7babe3166f35d88f1abdcc3c047f271e28f1a0382 (both recorded 29,762,560 bytes) are unavailable for binary re-verification.
+Historical packaged executable 66e16463e8d0a3ea0bbc8fe65e49895f412fb2abc83eb01d03fbd3122b11d8ac (30,115,328 bytes, revision 52a95db, modified=true) was superseded by the current package-root rebuild; it remains historical evidence only.
+PASS baseline-cold: 102 active frames, p95 3.30 ms
+PASS baseline-warm: 93 active frames, p95 1.60 ms
+PASS baseline-idle: 98 active frames, p95 2.10 ms
+PASS baseline-playback: 315 active frames, p95 1.50 ms
+PASS current-cold: 96 active frames, p95 2.10 ms
+PASS current-warm: 97 active frames, p95 1.80 ms
+PASS current-idle: 101 active frames, p95 2.00 ms
+PASS current-playback: 319 active frames, p95 1.30 ms
+PASS library integrity: 828 files, 8,909,986,330 bytes, hashes/mtimes unchanged
+PASS baseline Stage: 7211 sampled active frames, p95 1.10 ms, 43 device-open samples, 0 underruns
+PASS current Stage: 7103 sampled active frames, p95 1.10 ms, 43 device-open samples, 0 underruns

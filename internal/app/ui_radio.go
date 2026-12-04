@@ -193,7 +193,7 @@ func (a *app) stationSwitch(c *ui.Context, lib *library) {
 	a.stationAt = min(a.stationAt, len(labels)-1)
 	at := a.stationAt
 	ui.Box(c).Margin(0, 0, 22, 0).Children(func() {
-		if segmented(c.Key("station"), &at, labels...) {
+		if segmented(c.Key("station"), a.pal, &at, labels...) {
 			a.stationAt = at
 			if src == lib.id {
 				a.playStation(lib, &lib.stations[at])
@@ -270,9 +270,9 @@ func (a *app) radioCard(c *ui.Context, lib *library) {
 				case pl.Loading():
 					ui.Text(c, T("Buffering…")).FontSize(14).TextColor(white.Alpha(0.7)).SingleLine()
 				case pl.Err() != "":
-					ui.Text(c, pl.Err()).FontSize(14).TextColor(white).SingleLine()
+					ui.Text(c, T("This song can't play right now")).FontSize(14).TextColor(white).SingleLine()
 				case pl.OutputErr() != "":
-					ui.Text(c, Tf("No sound: %s", pl.OutputErr())).FontSize(14).TextColor(white).SingleLine()
+					ui.Text(c, T("Sound output isn't working. Check your speakers or headphones.")).FontSize(14).TextColor(white).SingleLine()
 				default:
 					a.artistLinks(c, tr, white.Alpha(0.7), white, true).FontSize(14).SingleLine()
 				}

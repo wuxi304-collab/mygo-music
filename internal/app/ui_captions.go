@@ -147,9 +147,9 @@ func (a *app) captionSettings(row func(label, desc string, control func()), c *u
 	case m.downloading:
 		desc = Tf("Downloading %s / %s", megabytes(m.done), megabytes(m.total))
 	case a.modelReady():
-		desc = Tf("Qwen3-ASR, downloaded, taking %s", megabytes(speech.ModelSize()))
+		desc = Tf("Speech recognition is downloaded and uses %s.", megabytes(speech.ModelSize()))
 	default:
-		desc = Tf("Qwen3-ASR, about %s, which captions need", megabytes(speech.ModelSize()))
+		desc = Tf("Download speech recognition, about %s, to turn on captions.", megabytes(speech.ModelSize()))
 	}
 	row(T("Speech Recognition Model"), desc, func() {
 		switch {

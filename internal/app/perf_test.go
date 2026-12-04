@@ -82,19 +82,74 @@ func TestNowPlayingFrameBudget(t *testing.T) {
 
 // Energy Saver and the desktop reduced-motion preference stop decorative stage frames.
 func TestReducedMotionStopsStageFrames(t *testing.T) {
-	for _, energySaver := range []bool{false, true} {
+	for _, still := range []string{"energy", "hidden", "minimized", "desktop"} {
 		a, tt, _ := playingApp()
 		a.nowPlaying, a.npPane = true, paneStage
 		a.settings.Smoke, a.settings.Fog, a.settings.GrowFromCover = true, true, true
-		a.settings.StageSparks, a.settings.LowPower = true, energySaver
-		if !energySaver {
+		a.settings.StageSparks = true
+		switch still {
+		case "energy":
+			a.settings.LowPower = true
+		case "hidden":
+			a.windowHidden = true
+		case "minimized":
+			a.windowMinimized = true
+		default:
 			tt.SetPreferences(ui.Preferences{ReduceMotion: true})
 		}
 		settled(tt)
 		tt.Advance(2 * time.Second)
 		if tt.FramePending() {
-			t.Errorf("energySaver=%v: reduced-motion stage still asks for frames", energySaver)
+			t.Errorf("%s: suspended stage still asks for frames", still)
 		}
+	}
+}
+
+// Energy Saver and an obscured window stop a playing retro player asking for paint.
+func TestSuspendedWindowStopsRetroFrames(t *testing.T) {
+	for _, still := range []string{"energy", "hidden", "minimized"} {
+		a := newTestApp()
+		a.settings.PlayerStyle = "vinyl"
+		a.pl.Cue([]music.Track{song("7", "宝船", "DOUDOU")})
+		a.pl.Hold(12 * time.Second)
+		a.nowPlaying, a.npPane = true, paneQueue
+		tt := ui.NewTester(a.view, 1200, 800)
+		settled(tt)
+		tt.Advance(2 * time.Second)
+		if !tt.FramePending() {
+			t.Fatalf("%s: the playing record did not ask for paint before suspension", still)
+		}
+		switch still {
+		case "energy":
+			a.settings.LowPower = true
+		case "hidden":
+			a.windowHidden = true
+		case "minimized":
+			a.windowMinimized = true
+		}
+		tt.Frame()
+		tt.Advance(50 * time.Millisecond)
+		if tt.FramePending() {
+			t.Errorf("%s: the playing record still asks for paint", still)
+		}
+	}
+}
+
+// Turning off wall sway brings displaced rows to rest without a long spring.
+func TestSuspendedWallSwaySettlesAtOnce(t *testing.T) {
+	a, tt, _ := playingApp()
+	a.nowPlaying, a.npPane = true, paneWall
+	tt.Frame()
+	tt.Advance(wallSwayHalf + time.Second)
+	tt.Frame()
+	if !tt.FramePending() {
+		t.Fatal("the playing wall did not ask for sway frames")
+	}
+	a.settings.LowPower = true
+	tt.Frame()
+	tt.Advance(20 * time.Millisecond)
+	if tt.FramePending() {
+		t.Error("the suspended wall still asks for settling frames")
 	}
 }
 
@@ -112,6 +167,25 @@ func TestHomeFrameBudget(t *testing.T) {
 	tt.Advance(time.Second)
 	if tt.FramePending() {
 		t.Error("Home asks for frames while idle")
+	}
+}
+
+// Lab's static preview and effect switches come to rest without a decorative loop.
+func TestLabFrameBudget(t *testing.T) {
+	a := newTestApp()
+	a.settingsPage = "experiments"
+	a.settings.Smoke, a.settings.Fog, a.settings.GrowFromCover = true, true, true
+	a.settings.StageSparks = true
+	tt := ui.NewTester(a.settingsView, 1200, 900)
+	settled(tt)
+	if _, ok := tt.Find("Demo Preview"); !ok {
+		t.Fatal("the Lab preview is missing")
+	}
+	tt.Advance(2 * time.Second)
+	tt.Frame()
+	tt.Advance(time.Second)
+	if tt.FramePending() {
+		t.Error("Lab asks for frames while its static preview is idle")
 	}
 }
 

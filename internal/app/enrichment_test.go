@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"testing"
 	"time"
 
@@ -68,7 +69,7 @@ func (p *enrichmentTestProvider) Artwork(ctx context.Context, req enrich.Request
 	}
 	candidate := p.candidate
 	if candidate.Title == "" {
-		candidate = enrich.CandidateIdentity{Title: req.Title, Artist: req.Artist, Album: req.Album, ReleaseMBID: req.Identity.ReleaseMBID}
+		candidate = enrich.CandidateIdentity{Title: req.Title, Artist: req.Artist, Album: req.Album, DurationMS: req.DurationMS, ReleaseMBID: req.Identity.ReleaseMBID}
 	}
 	return enrich.Answer[enrich.Artwork]{
 		Data: enrich.Artwork{URL: p.artwork, MIMEType: "image/jpeg", Width: 1000, Height: 1000}, Candidate: candidate,
@@ -124,6 +125,13 @@ func enrichmentTestService(t *testing.T, provider *enrichmentTestProvider) (*enr
 	return service, state
 }
 
+func enrichmentPower(t *testing.T, battery bool) {
+	t.Helper()
+	old := enrichmentOnBattery
+	enrichmentOnBattery = func() bool { return battery }
+	t.Cleanup(func() { enrichmentOnBattery = old })
+}
+
 func enrichmentVaultApp(t *testing.T) (*app, string, []byte) {
 	t.Helper()
 	a := newTestApp()
@@ -148,6 +156,173 @@ func enrichmentVaultApp(t *testing.T) (*app, string, []byte) {
 		}},
 	}
 	return a, path, before
+}
+
+// A newly indexed song requests missing lyrics and artwork, keeps ambiguous matches for review, and never changes its audio.
+func TestAutomaticEnrichmentFillsOnlyMissingInformation(t *testing.T) {
+	enrichmentPower(t, false)
+	a, path, before := enrichmentVaultApp(t)
+	provider := &enrichmentTestProvider{
+		calls: make(chan enrich.Request, 4), artwork: "https://example.invalid/cover.jpg",
+		candidate: enrich.CandidateIdentity{Title: "Song", Artist: "Artist", Album: "Album", DurationMS: 200000, RecordingID: "recording", ReleaseID: "album"},
+	}
+	service, state := enrichmentTestService(t, provider)
+	a.enrichment.service, a.enrichment.store = service, state
+	a.vault.snapshot.Tracks[0].Cover = false
+	a.vault.snapshot.Tracks[0].Lyrics = "missing"
+	complete := song("complete", "Complete", "Artist")
+	complete.Source = local.ID
+	a.vault.snapshot.Tracks = append(a.vault.snapshot.Tracks, local.VaultTrack{
+		Track: complete, Path: path, Available: "present", Cover: true, Lyrics: "present",
+	})
+	a.enrichment.newTracks = []string{"track", "complete"}
+	ch := posts(a)
+	a.startNewTrackEnrichment()
+	until(t, ch, func() bool { return !a.enrichment.running && a.enrichment.done == 2 })
+	if a.enrichment.autoApplied != 1 || a.enrichment.review != 1 || a.enrichment.failures != 0 || a.enrichment.skipped != 1 {
+		t.Fatalf("automatic task did not apply exact lyrics, review artwork and skip the complete song: %+v", a.enrichment)
+	}
+	if len(provider.calls) != 2 {
+		t.Fatalf("requested %d updates for one incomplete song", len(provider.calls))
+	}
+	for i := 0; i < 2; i++ {
+		if req := wait(t, provider.calls, "automatic request"); req.Identity.TrackID != "track" {
+			t.Fatalf("requested existing information for %q", req.Identity.TrackID)
+		}
+	}
+	after, err := os.ReadFile(path)
+	if err != nil || string(after) != string(before) {
+		t.Fatalf("automatic enrichment changed the audio: %q, err=%v", after, err)
+	}
+}
+
+// A network drop keeps pending songs and a connection return resumes them.
+func TestAutomaticEnrichmentResumesAfterNetworkReturn(t *testing.T) {
+	enrichmentPower(t, false)
+	a, _, _ := enrichmentVaultApp(t)
+	provider := &enrichmentTestProvider{calls: make(chan enrich.Request, 2)}
+	service, state := enrichmentTestService(t, provider)
+	a.enrichment.service, a.enrichment.store = service, state
+	a.enrichment.newTracks = []string{"track"}
+	a.setEnrichmentNetwork(mygo.NetworkStatus{Online: false})
+	if len(a.enrichment.newTracks) != 1 || a.enrichment.running {
+		t.Fatal("going offline lost pending work")
+	}
+
+	ch := posts(a)
+	a.setEnrichmentNetwork(mygo.NetworkStatus{Online: true})
+	until(t, ch, func() bool { return !a.enrichment.running && a.enrichment.done == 1 })
+	if got := wait(t, provider.calls, "request after reconnect"); got.Identity.TrackID != "track" {
+		t.Fatalf("reconnect requested %q", got.Identity.TrackID)
+	}
+	if len(a.enrichment.newTracks) != 0 || service.Offline() {
+		t.Fatal("reconnect left stale offline or pending state")
+	}
+}
+
+// Songs discovered during an automatic batch start after that batch finishes.
+func TestAutomaticEnrichmentContinuesWithTheNextBatch(t *testing.T) {
+	enrichmentPower(t, false)
+	a, _, _ := enrichmentVaultApp(t)
+	provider := &enrichmentTestProvider{
+		calls: make(chan enrich.Request, 4), started: make(chan struct{}, 4),
+	}
+	service, state := enrichmentTestService(t, provider)
+	a.enrichment.service, a.enrichment.store = service, state
+	second := a.vault.snapshot.Tracks[0]
+	second.Track.ID, second.Track.Name = "second", "Second"
+	a.vault.snapshot.Tracks = append(a.vault.snapshot.Tracks, second)
+	a.enrichment.newTracks = []string{"track"}
+	ch := posts(a)
+	a.startNewTrackEnrichment()
+	wait(t, provider.started, "the first batch")
+	a.enrichment.newTracks = []string{"second"}
+	until(t, ch, func() bool {
+		return !a.enrichment.running && a.enrichment.done == 1 && len(provider.calls) == 4
+	})
+	for _, want := range []string{"track", "track", "second", "second"} {
+		if got := wait(t, provider.calls, "continued request"); got.Identity.TrackID != want {
+			t.Fatalf("continued with %q, want %q", got.Identity.TrackID, want)
+		}
+	}
+}
+
+// Duplicate scan notifications never request the same song twice in a row.
+func TestAutomaticEnrichmentDeduplicatesPendingSongs(t *testing.T) {
+	if got := strings.Join(mergeTrackIDs([]string{"track", "", "track"}, []string{"second", "track"}), ","); got != "track,second" {
+		t.Fatalf("pending songs = %q", got)
+	}
+}
+
+// A song deleted before the library refresh leaves the queue, while songs discovered during that refresh stay pending.
+func TestAutomaticEnrichmentPrunesOnlyTracksMissingAtRefreshStart(t *testing.T) {
+	a := newTestApp()
+	a.enrichment.newTracks = []string{"deleted", "discovered-during-refresh"}
+	a.vault.newTracksAtStart = []string{"deleted"}
+	a.finishVault(0, local.VaultSnapshot{}, nil)
+	if got := strings.Join(a.enrichment.newTracks, ","); got != "discovered-during-refresh" {
+		t.Fatalf("pending songs after refresh = %q", got)
+	}
+}
+
+// Starting playback interrupts automatic work and keeps the current and remaining songs queued.
+func TestAutomaticEnrichmentPlaybackCancellationRequeuesCurrentTrack(t *testing.T) {
+	enrichmentPower(t, false)
+	a, _, _ := enrichmentVaultApp(t)
+	release := make(chan struct{})
+	provider := &enrichmentTestProvider{started: make(chan struct{}, 2), release: release}
+	service, state := enrichmentTestService(t, provider)
+	a.enrichment.service, a.enrichment.store = service, state
+	second := a.vault.snapshot.Tracks[0]
+	second.Track.ID, second.Track.Name = "second", "Second"
+	a.vault.snapshot.Tracks = append(a.vault.snapshot.Tracks, second)
+	a.enrichment.newTracks = []string{"track", "second", "track"}
+	a.pl.Cue([]music.Track{a.vault.snapshot.Tracks[0].Track})
+	a.startNewTrackEnrichment()
+	wait(t, provider.started, "the interrupted request")
+	a.pl.Hold(0)
+	a.playbackChanged()
+	if a.enrichment.running {
+		t.Fatal("playback left automatic enrichment running")
+	}
+	close(release)
+	if got := strings.Join(a.enrichment.newTracks, ","); got != "track,second" {
+		t.Fatalf("cancelled work was not kept in order: %q", got)
+	}
+}
+
+// Newly added songs wait for permission, AC power and a ready library snapshot.
+func TestAutomaticEnrichmentRespectsItsStartGates(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		battery bool
+		set     func(*app)
+	}{
+		{name: "battery", battery: true, set: func(*app) {}},
+		{name: "disabled", set: func(a *app) { a.settings.EnrichmentEnabled = false }},
+		{name: "low power", set: func(a *app) { a.settings.LowPower = true }},
+		{name: "offline", set: func(a *app) { a.settings.EnrichmentOffline = true }},
+		{name: "metered", set: func(a *app) { a.enrichment.networkKnown, a.enrichment.networkMetered = true, true }},
+		{name: "no snapshot", set: func(a *app) { a.vault.snapshot = nil }},
+		{name: "preparing", set: func(a *app) { a.enrichment.preparing = true }},
+		{name: "cache clear", set: func(a *app) { a.enrichment.cacheBusy = true }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			enrichmentPower(t, false)
+			if tc.battery {
+				enrichmentPower(t, true)
+			}
+			a, _, _ := enrichmentVaultApp(t)
+			service, state := enrichmentTestService(t, &enrichmentTestProvider{})
+			a.enrichment.service, a.enrichment.store = service, state
+			a.enrichment.newTracks = []string{"track"}
+			tc.set(a)
+			a.startNewTrackEnrichment()
+			if a.enrichment.running || len(a.enrichment.newTracks) != 1 {
+				t.Fatalf("gated work started or lost its pending song: %+v", a.enrichment)
+			}
+		})
+	}
 }
 
 // Turning off automatic enrichment disables manual updates until it is enabled again.
@@ -984,7 +1159,7 @@ func TestEnrichmentOfflineVaultFrame(t *testing.T) {
 	tt.SetDark(true)
 	tt.SetPreferences(ui.Preferences{ReduceMotion: true})
 	tt.Frame()
-	vaultReveal(t, tt, "Clear Enrichment Cache")
+	vaultReveal(t, tt, "Clear Saved Information")
 	settled(tt)
 	saveFrame(t, dir, "enrichment-offline-vault.png", tt.Image())
 }

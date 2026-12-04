@@ -81,7 +81,7 @@ func (a *app) browseHeader(c *ui.Context, page *music.Browse) {
 	}
 	about := func() {
 		for i, line := range lines {
-			t := ui.Text(c.Key(i), line).FontSize(13).TextColor(p.muted).MaxLines(2).LineHeight(1.45)
+			t := ui.Text(c.Key(i), line).FontSize(typeCaption).TextColor(p.muted).MaxLines(2).LineHeight(1.45)
 			if i == 0 {
 				t.Margin(2, 0, 0, 0)
 			}
@@ -96,24 +96,24 @@ func (a *app) browseHeader(c *ui.Context, page *music.Browse) {
 		}
 		ui.Column(c).Gap(4).Margin(0, 0, 18, 0).Children(func() {
 			if page.Subtitle != "" {
-				ui.Text(c, page.Subtitle).FontSize(12).FontWeight(600).TextColor(p.muted).LetterSpacing(0.4)
+				ui.Text(c, page.Subtitle).FontSize(typeCaption).FontWeight(weightSemibold).TextColor(p.muted).LetterSpacing(0.4)
 			}
-			ui.Text(c, page.Title).FontSize(30).FontWeight(700).LetterSpacing(-0.6)
+			ui.Text(c, page.Title).FontSize(typePageTitle).FontWeight(weightBold).LetterSpacing(-0.6)
 			about()
 		})
 		return
 	}
 	// As far below as an artist's sections are, as its first title keeps
 	// none of its own.
-	ui.Row(c).Gap(28).AlignItems(ui.End).Margin(0, 0, 34, 0).Children(func() {
+	ui.Row(c).Gap(space6).AlignItems(ui.End).Margin(0, 0, 34, 0).Children(func() {
 		ui.Box(c).Size(artistPhotoSize, artistPhotoSize).Radius(artistPhotoSize/2).Shadow(0, 18, 40, -10, p.cardShade).Children(func() {
 			a.coverFill(c, page.ImageURL, 600, artistPhotoSize/2)
 		})
-		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).Children(func() {
+		ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(space2).Children(func() {
 			if page.Subtitle != "" {
-				ui.Text(c, page.Subtitle).FontSize(12).FontWeight(600).TextColor(p.accent)
+				ui.Text(c, page.Subtitle).FontSize(typeCaption).FontWeight(weightSemibold).LetterSpacing(0.6).TextColor(p.accent)
 			}
-			ui.Text(c, page.Title).FontSize(30).FontWeight(800).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
+			ui.Text(c, page.Title).FontSize(typePageTitle).FontWeight(weightBold).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
 			about()
 		})
 	})
@@ -220,7 +220,7 @@ func (a *app) browseRows(c *ui.Context, page *music.Browse, pageID string, heade
 		case rowEmpty:
 			ui.Column(c).Margin(0, 12, cardRowGap, 12).Children(func() { a.empty(c, sec.Empty) })
 		default:
-			a.cardRow(c, sec, r, cols, pageID == "")
+			a.cardRow(c, sec, r, cols, pageID)
 		}
 	}).Grow(1).Padding(top+pageGap, pagePad-12, bottom+32, pagePad-12).ScrollbarInsets(top, 0, bottom, 0)
 }
@@ -232,13 +232,13 @@ func (a *app) browseTitle(c *ui.Context, sec *music.Section, first bool) {
 		margin = 0
 	}
 	ui.Row(c).Margin(margin, 12, 14, 12).AlignItems(ui.Baseline).Children(func() {
-		ui.Text(c, sec.Title).FontSize(19).FontWeight(700).LetterSpacing(-0.3).Grow(1).Shrink(1).MinWidth(0)
+		ui.Text(c, sec.Title).FontSize(typeSection).FontWeight(weightBold).LetterSpacing(-0.3).Grow(1).Shrink(1).MinWidth(0)
 		if sec.MorePage != "" {
 			more := ui.ButtonBase(c.Key("more")).Padding(2, 8).Radius(6).FocusRing(false).Label(T("See All"))
 			if more.Hovered() {
 				more.Background(a.pal.hover)
 			}
-			more.Children(func() { ui.Text(c, T("See All")).FontSize(13).TextColor(a.pal.muted) })
+			more.Children(func() { ui.Text(c, T("See All")).FontSize(typeCaption).TextColor(a.pal.muted) })
 			if more.Clicked() {
 				a.open(route{page: pageBrowse, id: sec.MorePage})
 			}
@@ -251,7 +251,12 @@ const cardRowGap = 28
 
 // cardRow is a row of a section's cards, which keep their columns whatever
 // the number in the last row.
-func (a *app) cardRow(c *ui.Context, sec *music.Section, r browseRow, cols int, shelf bool) {
+func (a *app) cardRow(c *ui.Context, sec *music.Section, r browseRow, cols int, pageID string) {
+	shelf := pageID == ""
+	if r.kind == rowArtists && pageID == "artists" {
+		a.artistShelfRow(c, sec.Artists[r.from:r.to], cols)
+		return
+	}
 	if shelf {
 		ui.ScrollHorizontal(c.Key("shelf")).Height(236).Margin(0, 0, cardRowGap, 0).PaddingX(12).Gap(20).Children(func() {
 			for i := r.from; i < r.to; i++ {
@@ -267,10 +272,67 @@ func (a *app) cardRow(c *ui.Context, sec *music.Section, r browseRow, cols int, 
 	})
 }
 
+// artistShelfRow stands the library's artists upright on a shelf, with their
+// names on plates below it. The covers remain the source's artist photos.
+func (a *app) artistShelfRow(c *ui.Context, artists []music.Artist, cols int) {
+	p := a.pal
+	w, _ := c.Size()
+	inner := w - navWidth(c) - 2*pagePad
+	cell := (inner - 20*float32(cols-1)) / float32(cols)
+	bookW := min(cell, 148)
+	bookH := bookW * 1.28
+
+	ui.Column(c.Key("artist-shelf")).Margin(0, 12, cardRowGap, 12).Children(func() {
+		ui.Grid(c).Columns(cols).GapX(20).Children(func() {
+			for i := range artists {
+				ar := &artists[i]
+				ui.Column(c.Key(ar.ID)).Height(bookH).AlignItems(ui.Center).Justify(ui.End).Children(func() {
+					book := ui.ButtonBase(c).Size(bookW, bookH).Radius(6).FocusRing(false).Label(ar.Name)
+					hovered := book.Hovered()
+					pose := ui.Pose{}
+					if hovered {
+						pose.Y = -5
+						book.Shadow(0, 16, 30, -8, p.cardShade)
+					} else {
+						book.Shadow(0, 3, 10, -3, p.cardShade)
+					}
+					book.AnimatePose(pose, motionSelect)
+					book.Children(func() {
+						a.coverFill(c, ar.ImageURL, 400, 6)
+						ui.Box(c).Absolute().Top(0).Left(0).Bottom(0).Width(10).PassThrough().LinearGradient(ui.LinearGradient{
+							Angle: 90,
+							Stops: []ui.GradientStop{
+								{Color: ui.RGBA(0, 0, 0, 0.28), At: 0},
+								{Color: ui.RGBA(0, 0, 0, 0), At: 1},
+							},
+						})
+						ui.Box(c).Absolute().Top(0).Left(0).Right(0).Bottom(0).PassThrough().Radius(6).Border(1, white.Alpha(0.14))
+					})
+					if book.Clicked() && a.can("artist") {
+						a.open(route{page: pageArtist, id: ar.ID})
+					}
+				})
+			}
+		})
+		ui.Box(c).Height(7).Shadow(0, 6, 12, -4, p.cardShade).Draw(func(painter *ui.Painter, r ui.Rect) {
+			painter.FillGradient(r, ui.LinearGradient{Angle: 90, Stops: []ui.GradientStop{
+				{Color: p.hairline, At: 0},
+				{Color: p.surface, At: 1},
+			}}, 3)
+			painter.Fill(ui.Rect{X: r.X, Y: r.Y, W: r.W, H: 1}, p.text.Alpha(0.18), 0)
+		})
+		ui.Grid(c).Columns(cols).GapX(20).Padding(7, 0, 0, 0).Children(func() {
+			for i := range artists {
+				ui.Text(c, artists[i].Name).FontSize(typeCaption).FontWeight(weightMedium).SingleLine().AlignSelf(ui.Center).MaxWidth(float32(max(1, cell-8)))
+			}
+		})
+	})
+}
+
 func (a *app) browseCard(c *ui.Context, sec *music.Section, r browseRow, i int) {
 	switch r.kind {
 	case rowAlbums:
-		a.albumCard(c.Key(sec.Albums[i].ID), &sec.Albums[i])
+		a.albumCard(c.Key(albumIdentity{a.library.id, sec.Albums[i].ID}), &sec.Albums[i])
 	case rowArtists:
 		a.artistCard(c.Key(sec.Artists[i].ID), &sec.Artists[i])
 	case rowPlaylists:
@@ -325,9 +387,9 @@ func (a *app) sectionPage(c *ui.Context) {
 		ui.Row(c).Gap(28).AlignItems(ui.End).Padding(0, 0, 26, 0).Children(func() {
 			a.dayCover(c, sec.Tracks, now)
 			ui.Column(c).Grow(1).Shrink(1).MinWidth(0).Gap(8).Children(func() {
-				ui.Text(c, i18n.Today(now)).FontSize(12).FontWeight(600).LetterSpacing(0.3).TextColor(p.muted).MaxLines(1)
-				ui.Text(c, title).FontSize(30).FontWeight(800).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
-				ui.Text(c, about).FontSize(13).TextColor(p.muted).MaxLines(2)
+				ui.Text(c, i18n.Today(now)).FontSize(typeCaption).FontWeight(weightSemibold).LetterSpacing(0.3).TextColor(p.muted).MaxLines(1)
+				ui.Text(c, title).FontSize(typePageTitle).FontWeight(weightBold).LetterSpacing(-0.6).MaxLines(2).LineHeight(1.2)
+				ui.Text(c, about).FontSize(typeCaption).TextColor(p.muted).MaxLines(2)
 				ui.Row(c).Gap(10).Margin(8, 0, 0, 0).Children(func() { a.playButtons(c, sec.Tracks) })
 			})
 		})

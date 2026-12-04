@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-27",
+  "executable_sha256": "d488649d091008bb3f5e34dc008ed5f71422c4b4d439df63c16379c707c7650d",
+  "pid": 46300,
+  "pid_absent_after_cleanup": true,
+  "window_close_method": "Alt+F4 hid the window to tray; exact PID terminated with psutil terminate and 10s wait",
+  "observed_flow": [
+    "Home loaded 300 indexed songs",
+    "Expand library insight",
+    "Pre-audit metrics showed Not scanned",
+    "Total Tracks opened Vault total filter",
+    "Read-only audit completed",
+    "Export enabled only after audit"
+  ],
+  "audit": {
+    "total": 300,
+    "available": 300,
+    "lyrics": 214,
+    "covers": 299,
+    "metadata_issues": 22,
+    "suspected_duplicates": 0,
+    "indexed_audio_data": 300,
+    "replay_gain": 231
+  },
+  "screenshot": {
+    "path": "native-vault-after-home-insight.png",
+    "width": 1158,
+    "height": 768,
+    "size_bytes": 146444,
+    "sha256": "296f283c2bdc10be2ac62398390ec5da2e456453176fc59abf4c359c29f1d160"
+  },
+  "limitations": [
+    "Screenshot contains real-library metadata; keep local and do not upload",
+    "Single Home insight to Vault smoke path only; not full native focus/resize or gesture acceptance",
+    "No panic after the fix; ordinary plain-LRC warnings remain in stderr.log",
+    "Audible playback, GPU, hot-plug and physical/system DPI not tested"
+  ]
+}

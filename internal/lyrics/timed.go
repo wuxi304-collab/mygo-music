@@ -33,6 +33,7 @@ func ParseTimed(text string) (*music.Lyrics, bool) {
 // format, or why nothing could be read from it.
 func ParseTimedInfo(text string) (*music.Lyrics, Meta, bool) {
 	var lines []music.LyricLine
+	var translations []music.LyricLine
 	sawQRC, sawWords, sawLineEnd := false, false, false
 	byStart := make(map[int64]int)
 
@@ -124,10 +125,14 @@ func ParseTimedInfo(text string) (*music.Lyrics, Meta, bool) {
 		}
 		if len(matches) == 0 {
 			// Do not intercept ordinary [start] LRC lines: the legacy parser
-			// handles those, including its established metadata/translation path.
+			// handles those, including its established metadata path. Keep a
+			// start-only row as a possible translation for timed lines beside it.
 			if hasLineEnd && startMatch != nil {
 				line.Text = strings.TrimSpace(body)
 				appendLine(line)
+			} else if startMatch != nil {
+				line.Text = strings.TrimSpace(body)
+				translations = append(translations, line)
 			}
 			continue
 		}
@@ -161,6 +166,22 @@ func ParseTimedInfo(text string) (*music.Lyrics, Meta, bool) {
 				line.End = line.Words[len(line.Words)-1].End
 			}
 			appendLine(line)
+		}
+	}
+
+	for _, translation := range translations {
+		best, bestGap := -1, int64(1500)
+		for i := range lines {
+			gap := lines[i].Start - translation.Start
+			if gap < 0 {
+				gap = -gap
+			}
+			if lines[i].Translation == "" && gap <= bestGap {
+				best, bestGap = i, gap
+			}
+		}
+		if best >= 0 {
+			lines[best].Translation = translation.Text
 		}
 	}
 

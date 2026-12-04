@@ -22,9 +22,8 @@ func (a *app) applyAudioDevice() {
 	}
 }
 
-// outputDescription says where music plays now, and at what format, for the
-// Output row. The format is the endpoint's, not the song's: a shared stream
-// is converted to it, so a 44.1 kHz file can play at a 48 kHz endpoint.
+// outputDescription says where music plays now. The endpoint's measured rate
+// and channels stay in Playback Details rather than the ordinary settings row.
 func (a *app) outputDescription() string {
 	o := player.CurrentAudioOutput()
 	switch {
@@ -33,5 +32,5 @@ func (a *app) outputDescription() string {
 	case o.Err != "":
 		return Tf("%s is not there, so music plays through the system's default.", o.Device.Name)
 	}
-	return Tf("Now through %s, at %d Hz and %d channels.", o.Device.Name, o.Format.Rate, o.Format.Channels)
+	return Tf("Now playing through %s.", o.Device.Name)
 }

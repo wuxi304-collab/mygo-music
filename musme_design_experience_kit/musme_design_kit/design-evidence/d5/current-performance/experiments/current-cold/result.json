@@ -1,0 +1,2139 @@
+{
+  "name": "current-cold",
+  "build": "current",
+  "scenario": "cold",
+  "duration_s": 30.0,
+  "binary": {
+    "label": "current",
+    "path": "C:\\Users\\wuxi3\\Desktop\\musme\\build\\windows-amd64\\musme.exe",
+    "size": 30258688,
+    "sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+    "expected_size": 30258688,
+    "expected_sha256": "bfd5e14d299ee74caad48983bb3f7e601921018fd243f1e94cbde153b4a615bc",
+    "verified": true
+  },
+  "profile": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\profiles\\current",
+  "artifact_directory": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\experiments\\current-cold",
+  "started_utc": "2026-11-28T02:18:04.156279+00:00",
+  "profile_setup": {
+    "cold": true,
+    "seeded_library_json": {
+      "folders": [
+        "C:\\Users\\wuxi3\\Desktop\\music"
+      ]
+    },
+    "profile_created": true
+  },
+  "environment": {
+    "APPDATA": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\profiles\\current\\appdata",
+    "LOCALAPPDATA": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\profiles\\current\\localappdata",
+    "MYGO_FRAME_STATS": "all",
+    "MYGO_UNCAPPED": null,
+    "MM_METRICS": null,
+    "MM_PLAY": null
+  },
+  "pid": 68276,
+  "launch_monotonic_s": 272553.2566034,
+  "process_create_time": 1795832284.3078673,
+  "time_to_first_visible_ms": 872.7197999833152,
+  "native_window_first_visible": {
+    "status": "TESTED",
+    "hwnd": 334874,
+    "pid": 68276,
+    "title": "musme",
+    "class_name": "MyGoWindow",
+    "outer_physical_rect": [
+      542,
+      282,
+      2017,
+      1257
+    ],
+    "client_physical_rect": [
+      551,
+      283,
+      2008,
+      1248
+    ],
+    "client_physical_width": 1457,
+    "client_physical_height": 965,
+    "GetDpiForWindow": 120,
+    "logical_width": 1165.6,
+    "logical_height": 772.0
+  },
+  "idle_settlement": {
+    "status": "NOT_TESTED",
+    "quiet_seconds": 2.0,
+    "minimum_after_visible_s": 30.0,
+    "maximum_after_visible_s": null,
+    "measurement_start_elapsed_s": null,
+    "unique_frames_during_observation": 0
+  },
+  "sampled_duration_after_visible_s": 30.0336259000469,
+  "native_window_final": {
+    "status": "TESTED",
+    "hwnd": 334874,
+    "pid": 68276,
+    "title": "musme",
+    "class_name": "MyGoWindow",
+    "outer_physical_rect": [
+      542,
+      282,
+      2017,
+      1257
+    ],
+    "client_physical_rect": [
+      551,
+      283,
+      2008,
+      1248
+    ],
+    "client_physical_width": 1457,
+    "client_physical_height": 965,
+    "GetDpiForWindow": 120,
+    "logical_width": 1165.6,
+    "logical_height": 772.0
+  },
+  "cleanup": {
+    "pid": 68276,
+    "graceful_window_close_attempted": true,
+    "exact_pid_terminate_used": true,
+    "exact_pid_kill_used": false,
+    "graceful_hwnd": 334874,
+    "exit_after_graceful_close": false,
+    "returncode": 1
+  },
+  "profile_inventory": {
+    "profile": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\profiles\\current",
+    "file_count": 297,
+    "entries": [
+      {
+        "relative_path": "appdata/musme/local/covers/00570570a60da86e.jpg",
+        "size": 163259,
+        "mtime_ns": 1795832284766186500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/00c0c9e8b767761c.jpg",
+        "size": 1332746,
+        "mtime_ns": 1795832285370932000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/01661d4b89809f58.jpg",
+        "size": 185925,
+        "mtime_ns": 1795832284979027800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0183cc18a6e5d9d1.jpg",
+        "size": 238822,
+        "mtime_ns": 1795832285157769400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/019623a7de288f15.jpg",
+        "size": 21319,
+        "mtime_ns": 1795832285439935000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/035c2658526edbbc.png",
+        "size": 496624,
+        "mtime_ns": 1795832284835981800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0367cebca01cf53a.jpg",
+        "size": 12302,
+        "mtime_ns": 1795832285065343300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/03dd5fe3c577a0d4.jpg",
+        "size": 806562,
+        "mtime_ns": 1795832284863575500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0482ea348628fd31.jpg",
+        "size": 74175,
+        "mtime_ns": 1795832285349809700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0517b6ec7ed6189a.jpg",
+        "size": 158480,
+        "mtime_ns": 1795832285386218100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/05834471e7d631ab.png",
+        "size": 2038220,
+        "mtime_ns": 1795832285391333900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/06bf15df14b60d5f.jpg",
+        "size": 246855,
+        "mtime_ns": 1795832285313635700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/082d78043d189071.jpg",
+        "size": 408684,
+        "mtime_ns": 1795832284914011100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0860f900a1642fed.jpg",
+        "size": 154583,
+        "mtime_ns": 1795832284931212700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/09f7513354857211.jpg",
+        "size": 159374,
+        "mtime_ns": 1795832284836529000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0b6c9160734aea03.png",
+        "size": 161488,
+        "mtime_ns": 1795832284943115800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0b9f23bd9be17e10.jpg",
+        "size": 124778,
+        "mtime_ns": 1795832284940319900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0c7fdad06bea58d4.jpg",
+        "size": 9344,
+        "mtime_ns": 1795832285436068300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0cd9e70be8444ba1.jpg",
+        "size": 136557,
+        "mtime_ns": 1795832285002007900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0d21934fd7fc837a.jpg",
+        "size": 9923,
+        "mtime_ns": 1795832285408141200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0dc9d1dfd7b977f0.jpg",
+        "size": 28724,
+        "mtime_ns": 1795832285001498900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/0fadbc44b0f87128.jpg",
+        "size": 59851,
+        "mtime_ns": 1795832285374380400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/11d84ab6eee95871.jpg",
+        "size": 90355,
+        "mtime_ns": 1795832285325134500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/12e2a2dcb7bb7fc2.jpg",
+        "size": 515612,
+        "mtime_ns": 1795832284942573100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/13d33a397070d795.jpg",
+        "size": 7759,
+        "mtime_ns": 1795832285383386800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/159ed4fd3253075e.png",
+        "size": 424317,
+        "mtime_ns": 1795832285076211300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/15a27bf0103aa878.jpg",
+        "size": 90683,
+        "mtime_ns": 1795832284776546200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/15cfcbe4d4e8625e.jpg",
+        "size": 32365,
+        "mtime_ns": 1795832285413627300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/163b1d77d46485d1.jpg",
+        "size": 204415,
+        "mtime_ns": 1795832284931212700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1695dbc81d1b54d9.png",
+        "size": 510046,
+        "mtime_ns": 1795832285437269500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/17347b75c06341b1.jpg",
+        "size": 217139,
+        "mtime_ns": 1795832285302551600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/199e52d026d4d313.png",
+        "size": 829310,
+        "mtime_ns": 1795832285265486400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1ae80855d43de8f1.jpg",
+        "size": 105117,
+        "mtime_ns": 1795832285222212700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1b591954576188d5.jpg",
+        "size": 271179,
+        "mtime_ns": 1795832284756631200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1bcfc2496e690b9b.jpg",
+        "size": 98615,
+        "mtime_ns": 1795832285010069900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1bd0d62ec9dce44b.jpg",
+        "size": 92939,
+        "mtime_ns": 1795832284920569000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1c3233ae08e24307.jpg",
+        "size": 372377,
+        "mtime_ns": 1795832285047272400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1c396e12a42bacc5.jpg",
+        "size": 257348,
+        "mtime_ns": 1795832284972310700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1e8e5415a0db9ec6.png",
+        "size": 619793,
+        "mtime_ns": 1795832285445774100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1eb5add33475526a.jpg",
+        "size": 12112,
+        "mtime_ns": 1795832285175097300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/1fbc163ce9f2d370.jpg",
+        "size": 25249,
+        "mtime_ns": 1795832285415762800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/207f7840aaa54711.jpg",
+        "size": 138667,
+        "mtime_ns": 1795832285139299700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/214198bf54bea3b8.jpg",
+        "size": 107342,
+        "mtime_ns": 1795832285007973200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2203c0c6c7201ff2.jpg",
+        "size": 86535,
+        "mtime_ns": 1795832285280810400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/245359e49a036b2d.jpg",
+        "size": 73961,
+        "mtime_ns": 1795832285088912300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/24e9010beb8e4cb6.jpg",
+        "size": 60384,
+        "mtime_ns": 1795832284921581800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/25eb306ad75f2e7f.jpg",
+        "size": 64813,
+        "mtime_ns": 1795832285444213800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/28f52f9318e2354d.jpg",
+        "size": 11110,
+        "mtime_ns": 1795832284795720000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/296738b4b6f542aa.jpg",
+        "size": 859397,
+        "mtime_ns": 1795832284978499000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2a530e45c2476272.png",
+        "size": 1035106,
+        "mtime_ns": 1795832285260372100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2c3f00f44cdf3e8c.png",
+        "size": 590953,
+        "mtime_ns": 1795832285357059100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2c96639cedb80d19.png",
+        "size": 443953,
+        "mtime_ns": 1795832285128691200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2ca87be39c985d63.jpg",
+        "size": 16632,
+        "mtime_ns": 1795832285187412400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2d104533fbc1b390.jpg",
+        "size": 21484,
+        "mtime_ns": 1795832285218525600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2d46ee2067c7a964.jpg",
+        "size": 12064,
+        "mtime_ns": 1795832285447874900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2e801ef7f0e1161a.jpg",
+        "size": 23051,
+        "mtime_ns": 1795832285266557000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/2ea74e688bc98ee8.png",
+        "size": 592241,
+        "mtime_ns": 1795832285438312100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/30bc6e9d26fa33bf.jpg",
+        "size": 325785,
+        "mtime_ns": 1795832285349272700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/32506903adc8946c.jpg",
+        "size": 767865,
+        "mtime_ns": 1795832285455899900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/339fa677325fd5ea.jpg",
+        "size": 118810,
+        "mtime_ns": 1795832285361131500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/34e4561ddcedee55.jpg",
+        "size": 18896,
+        "mtime_ns": 1795832285428650600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/35cc38d6238ab684.jpg",
+        "size": 85876,
+        "mtime_ns": 1795832285379798000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3624745a307b03e1.jpg",
+        "size": 124658,
+        "mtime_ns": 1795832285119919300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/366061794cd685cb.jpg",
+        "size": 120143,
+        "mtime_ns": 1795832285139845300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/38e1f8c15cf9a64e.jpg",
+        "size": 245076,
+        "mtime_ns": 1795832285415244800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/391c499d73086584.png",
+        "size": 969898,
+        "mtime_ns": 1795832284790828100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3c1f89e204048e11.jpg",
+        "size": 35653,
+        "mtime_ns": 1795832285235210000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3c4fc6961598fbbc.jpg",
+        "size": 434327,
+        "mtime_ns": 1795832285402048000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3c7843df2c373be1.jpg",
+        "size": 17707,
+        "mtime_ns": 1795832284917840400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3c799c39cf4a3968.jpg",
+        "size": 114854,
+        "mtime_ns": 1795832284953236300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3d030de2925d49f0.jpg",
+        "size": 296419,
+        "mtime_ns": 1795832285166327600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3dc21da18987cf34.png",
+        "size": 258214,
+        "mtime_ns": 1795832284857941300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3dcefd885e66a6b6.jpg",
+        "size": 39018,
+        "mtime_ns": 1795832285465135600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3e219006c1742933.jpg",
+        "size": 38274,
+        "mtime_ns": 1795832284880935300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/3e9d7ba529e0e498.jpg",
+        "size": 60569,
+        "mtime_ns": 1795832285428145700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4147d3b5ee6b5c55.jpg",
+        "size": 222976,
+        "mtime_ns": 1795832285399518600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/44fb1d3520b840bf.jpg",
+        "size": 219924,
+        "mtime_ns": 1795832284754555100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/45dde9b2979d97a7.jpg",
+        "size": 41018,
+        "mtime_ns": 1795832284804129300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/45eb1ae1b208acb8.png",
+        "size": 491405,
+        "mtime_ns": 1795832285360345900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/46ae461cd26073b6.jpg",
+        "size": 60984,
+        "mtime_ns": 1795832285291363700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/48a0000b2fd7799b.jpg",
+        "size": 48879,
+        "mtime_ns": 1795832285367176200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/48aa5aecdbc2b98a.jpg",
+        "size": 380660,
+        "mtime_ns": 1795832284832117900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/48c9765ca2d50884.jpg",
+        "size": 708004,
+        "mtime_ns": 1795832285016526200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/498468ce3d038259.png",
+        "size": 332296,
+        "mtime_ns": 1795832285124862600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4a6ec8d78c7f46a2.jpg",
+        "size": 243230,
+        "mtime_ns": 1795832284816903600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4b17c848770e8f38.jpg",
+        "size": 756672,
+        "mtime_ns": 1795832285432360200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4c33e7738241d338.jpg",
+        "size": 57795,
+        "mtime_ns": 1795832284829955700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4e4333619315c7e8.jpg",
+        "size": 217315,
+        "mtime_ns": 1795832285129770400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4ea6c1be2bd7226c.jpg",
+        "size": 11824,
+        "mtime_ns": 1795832285353110800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/4edb08c4455705b7.jpg",
+        "size": 174951,
+        "mtime_ns": 1795832285379798000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/50aa5fd9218c4d10.jpg",
+        "size": 1329787,
+        "mtime_ns": 1795832285085583000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/50caefc179e43f6c.jpg",
+        "size": 100098,
+        "mtime_ns": 1795832285101309300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/513c1acc9344a946.jpg",
+        "size": 104811,
+        "mtime_ns": 1795832285179174400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/51df84d020f451d6.jpg",
+        "size": 121388,
+        "mtime_ns": 1795832284886917900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/521cfd61fdc725c8.jpg",
+        "size": 1018956,
+        "mtime_ns": 1795832284972310700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/5288d5b2a10a462b.png",
+        "size": 1499061,
+        "mtime_ns": 1795832285283216900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/52c8438f1703707d.jpg",
+        "size": 273687,
+        "mtime_ns": 1795832285247620900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/53d65f37e2d5fbb4.jpg",
+        "size": 236909,
+        "mtime_ns": 1795832284974594400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/566a4402b0513ab6.jpg",
+        "size": 164311,
+        "mtime_ns": 1795832285214162500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/56c05c1237faad1f.jpg",
+        "size": 162103,
+        "mtime_ns": 1795832285195380400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/58456b445d38625c.jpg",
+        "size": 634242,
+        "mtime_ns": 1795832285448958300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/594e971c26a61719.jpg",
+        "size": 186021,
+        "mtime_ns": 1795832285256477500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/5afce9c7bda41629.jpg",
+        "size": 76240,
+        "mtime_ns": 1795832284997927100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/5d30fc662f7a39ce.jpg",
+        "size": 177248,
+        "mtime_ns": 1795832284945812200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6037c85f244fd024.jpg",
+        "size": 16374,
+        "mtime_ns": 1795832285459717500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/610366c46e59e4a1.jpg",
+        "size": 25384,
+        "mtime_ns": 1795832284912965500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/614915a6d1dfe369.jpg",
+        "size": 1248122,
+        "mtime_ns": 1795832285081270400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/61ec5cfbe58a4119.png",
+        "size": 428960,
+        "mtime_ns": 1795832285383386800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/64e176d2c47b5a3c.jpg",
+        "size": 401265,
+        "mtime_ns": 1795832284974594400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/685d88c4bcc2c5f6.png",
+        "size": 1877643,
+        "mtime_ns": 1795832285071427300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/689f04b981fff3f0.jpg",
+        "size": 95256,
+        "mtime_ns": 1795832284954314900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/69ce03868ace38bb.jpg",
+        "size": 130790,
+        "mtime_ns": 1795832285034218800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6a6d0b04458f8d47.png",
+        "size": 444722,
+        "mtime_ns": 1795832285337989700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6bee3d373a4dafd3.jpg",
+        "size": 98540,
+        "mtime_ns": 1795832285090541100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6bfe7c12f2a434be.jpg",
+        "size": 38527,
+        "mtime_ns": 1795832285410898300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6c1c85f0d712d600.jpg",
+        "size": 645904,
+        "mtime_ns": 1795832284893125600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6c4414434b34453e.jpg",
+        "size": 375303,
+        "mtime_ns": 1795832284875313900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6cd329daee472b89.jpg",
+        "size": 783255,
+        "mtime_ns": 1795832285035360000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6ebee3da6b31f204.jpg",
+        "size": 85863,
+        "mtime_ns": 1795832285384480000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6ec5f6f7ea325bbb.jpg",
+        "size": 177425,
+        "mtime_ns": 1795832284896039500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/6f2b410e902f6e1c.jpg",
+        "size": 3692,
+        "mtime_ns": 1795832285355384900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/702925627cb18294.jpg",
+        "size": 4866,
+        "mtime_ns": 1795832285298075400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/70b51c26889d0736.png",
+        "size": 899298,
+        "mtime_ns": 1795832284867067100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/70c165b0d298c658.jpg",
+        "size": 7831,
+        "mtime_ns": 1795832284873613300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7211569440cbbcc1.jpg",
+        "size": 130868,
+        "mtime_ns": 1795832284781149700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7289051fe47ffbe8.jpg",
+        "size": 56055,
+        "mtime_ns": 1795832285446296800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/730a82abdbb7b65b.png",
+        "size": 152200,
+        "mtime_ns": 1795832285329626800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7359bb4b509cca23.jpg",
+        "size": 45513,
+        "mtime_ns": 1795832285448434800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/752cf83c06b4eea0.jpg",
+        "size": 15429,
+        "mtime_ns": 1795832285337441300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/76315803237c41ab.jpg",
+        "size": 337546,
+        "mtime_ns": 1795832285370420000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7773aee220811d6d.jpg",
+        "size": 174547,
+        "mtime_ns": 1795832285242498800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7789ca3d0b48f248.jpg",
+        "size": 18028,
+        "mtime_ns": 1795832284851481600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/77da4dea1bd337fc.jpg",
+        "size": 33538,
+        "mtime_ns": 1795832285402048000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/783fda28e9e1c542.jpg",
+        "size": 31072,
+        "mtime_ns": 1795832284877596900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/797e5b4ca0b53f3e.jpg",
+        "size": 61921,
+        "mtime_ns": 1795832285389339300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7ade94f7ec38bf4c.jpg",
+        "size": 16193,
+        "mtime_ns": 1795832285463067100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7b0d092ddae35341.jpg",
+        "size": 229800,
+        "mtime_ns": 1795832285007973200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7b2143f2a87a03bf.jpg",
+        "size": 14452,
+        "mtime_ns": 1795832285249287400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7d5b58abac785a2a.jpg",
+        "size": 158051,
+        "mtime_ns": 1795832284764168000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/7e1c82ca1aab5873.jpg",
+        "size": 121533,
+        "mtime_ns": 1795832284783581200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/80490113d674dfed.png",
+        "size": 1095256,
+        "mtime_ns": 1795832285051834900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8092dc460b3ee7ad.jpg",
+        "size": 449856,
+        "mtime_ns": 1795832285046654900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/80a3ca433bc8ea9b.jpg",
+        "size": 8024,
+        "mtime_ns": 1795832285137700600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/81dc19a19ff9a4b5.jpg",
+        "size": 31298,
+        "mtime_ns": 1795832285124297000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/82456e0bf6c1da28.jpg",
+        "size": 108085,
+        "mtime_ns": 1795832285425709900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/83575a3534faad47.jpg",
+        "size": 128412,
+        "mtime_ns": 1795832285332346000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/86dcc5c3e799f650.jpg",
+        "size": 135017,
+        "mtime_ns": 1795832285277753100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8777a087641fcc28.jpg",
+        "size": 209134,
+        "mtime_ns": 1795832285290283100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/87a2be89dde3ec62.jpg",
+        "size": 402058,
+        "mtime_ns": 1795832285003914500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8875f81637a4a449.jpg",
+        "size": 524930,
+        "mtime_ns": 1795832285308288900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/89103d5f51aa87a6.jpg",
+        "size": 14418,
+        "mtime_ns": 1795832285353632300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/89aa8b95d4f11ae8.jpg",
+        "size": 136612,
+        "mtime_ns": 1795832284884379900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/89b2e7313208fefc.png",
+        "size": 1726923,
+        "mtime_ns": 1795832285324495900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/89b6a416c787c79c.jpg",
+        "size": 20249,
+        "mtime_ns": 1795832284915096400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8a375192853345ce.png",
+        "size": 1179282,
+        "mtime_ns": 1795832285320571800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8a845cc05a5c8ce3.jpg",
+        "size": 120815,
+        "mtime_ns": 1795832285062710900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8be9ce3559e32d59.jpg",
+        "size": 76785,
+        "mtime_ns": 1795832285293524600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8c510e4c2e73adf8.jpg",
+        "size": 863104,
+        "mtime_ns": 1795832285330678200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/8d6139b3ad25c5d0.jpg",
+        "size": 149575,
+        "mtime_ns": 1795832284879202200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9067e9da2c975374.jpg",
+        "size": 11457,
+        "mtime_ns": 1795832285215793000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9072ff47e32c2c21.png",
+        "size": 508837,
+        "mtime_ns": 1795832285308288900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/923b91843e3f5c83.jpg",
+        "size": 472099,
+        "mtime_ns": 1795832284882609400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/92631815aab66bd7.jpg",
+        "size": 424770,
+        "mtime_ns": 1795832285359776500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/931cd41b39805fff.jpg",
+        "size": 186383,
+        "mtime_ns": 1795832285219622100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/93f59910615191f5.jpg",
+        "size": 384925,
+        "mtime_ns": 1795832285239125700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/94c8f8291ff92444.jpg",
+        "size": 200505,
+        "mtime_ns": 1795832284949402300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/950039360231f571.jpg",
+        "size": 11100,
+        "mtime_ns": 1795832285229907100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/95a14cf1e5be76ad.jpg",
+        "size": 134697,
+        "mtime_ns": 1795832284951031300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/95ed4929d5426bcc.jpg",
+        "size": 21608,
+        "mtime_ns": 1795832285014884800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/977c98393c4e727d.jpg",
+        "size": 11246,
+        "mtime_ns": 1795832285329014500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/97fc2c58e35222ea.jpg",
+        "size": 199409,
+        "mtime_ns": 1795832284825477500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9875ddba95c50c40.jpg",
+        "size": 191203,
+        "mtime_ns": 1795832284823654700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/98e4d78afffa118b.jpg",
+        "size": 110703,
+        "mtime_ns": 1795832284947233600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/994098ef424146f5.jpg",
+        "size": 20271,
+        "mtime_ns": 1795832284936043000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/99f6b0b9336fb4d5.jpg",
+        "size": 501699,
+        "mtime_ns": 1795832284906305900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9a0867bdac2d36d6.png",
+        "size": 601404,
+        "mtime_ns": 1795832284987931200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9a7c83ab312658ae.jpg",
+        "size": 258664,
+        "mtime_ns": 1795832284911896200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9a81ad27415d64b3.jpg",
+        "size": 29282,
+        "mtime_ns": 1795832285118394700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9b1a6ca6866c338a.png",
+        "size": 1771462,
+        "mtime_ns": 1795832285329626800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9b6457afd638294c.png",
+        "size": 253408,
+        "mtime_ns": 1795832285412574300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9c5646393e19875d.jpg",
+        "size": 124824,
+        "mtime_ns": 1795832285105852100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9cc611db2796266d.jpg",
+        "size": 30510,
+        "mtime_ns": 1795832285122118000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9d349f109b890cd8.jpg",
+        "size": 200458,
+        "mtime_ns": 1795832284980082300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9d6cfaffe59f78f7.jpg",
+        "size": 53296,
+        "mtime_ns": 1795832285262701500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9d827be6213bfbfa.jpg",
+        "size": 6741,
+        "mtime_ns": 1795832285206393000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/9f569e7404f4f58b.png",
+        "size": 215303,
+        "mtime_ns": 1795832285194843800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a34f2a5c7f4a4bac.jpg",
+        "size": 190110,
+        "mtime_ns": 1795832284815126200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a38e442e7a73d5fc.png",
+        "size": 670351,
+        "mtime_ns": 1795832285179174400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a3ac23dbf3827e39.png",
+        "size": 838565,
+        "mtime_ns": 1795832285332870600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a469a8609023133e.jpg",
+        "size": 386404,
+        "mtime_ns": 1795832284961387700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a64518cbb7804f3c.jpg",
+        "size": 80550,
+        "mtime_ns": 1795832285024298800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a68db55715a755bc.jpg",
+        "size": 433552,
+        "mtime_ns": 1795832284855050600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a6b732ceb15e0059.jpg",
+        "size": 53730,
+        "mtime_ns": 1795832284870161200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a6f63439df5fade0.jpg",
+        "size": 194865,
+        "mtime_ns": 1795832285285345200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a8212a81626dcbfa.jpg",
+        "size": 1864244,
+        "mtime_ns": 1795832285087827400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/a84dea498a52b81e.jpg",
+        "size": 35815,
+        "mtime_ns": 1795832285291910700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/aaabd67f9fee7e08.jpg",
+        "size": 37603,
+        "mtime_ns": 1795832284941999900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ab20f86ea9cffa4c.jpg",
+        "size": 10262,
+        "mtime_ns": 1795832285134510000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ae42c8b950523943.jpg",
+        "size": 49912,
+        "mtime_ns": 1795832285116199900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/af901aa9168022cd.jpg",
+        "size": 37908,
+        "mtime_ns": 1795832285277753100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/afa4857dfd2ac06f.jpg",
+        "size": 247878,
+        "mtime_ns": 1795832285095073700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b0a4f12e678a2ec1.png",
+        "size": 589254,
+        "mtime_ns": 1795832284920569000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b0cb981f90a0a1f6.jpg",
+        "size": 25399,
+        "mtime_ns": 1795832285009029500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b0e617ac9126a1bb.png",
+        "size": 213262,
+        "mtime_ns": 1795832285324495900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b1d56319dcf18409.jpg",
+        "size": 203100,
+        "mtime_ns": 1795832285038116400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b2daa193702eaa2a.jpg",
+        "size": 51014,
+        "mtime_ns": 1795832284775438700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b3912b666c8f1284.jpg",
+        "size": 14748,
+        "mtime_ns": 1795832285259841500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b3b95bbb86b00fd9.jpg",
+        "size": 37914,
+        "mtime_ns": 1795832285044406100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b51f4ac76b60df8b.png",
+        "size": 1811772,
+        "mtime_ns": 1795832285439935000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b65199dc97845d70.jpg",
+        "size": 228976,
+        "mtime_ns": 1795832285051834900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b896edbf29a5c8b2.jpg",
+        "size": 51083,
+        "mtime_ns": 1795832285109385100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b8acf57e75eea928.jpg",
+        "size": 102956,
+        "mtime_ns": 1795832284991858100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b9278f52b4697a60.jpg",
+        "size": 46877,
+        "mtime_ns": 1795832284986726600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b97007449ab33978.png",
+        "size": 1337644,
+        "mtime_ns": 1795832285442022300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b972aa9bdad2ef4a.jpg",
+        "size": 536719,
+        "mtime_ns": 1795832285381811400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/b9bb53a15cb19d0c.jpg",
+        "size": 1159066,
+        "mtime_ns": 1795832285117845900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/bbc31e6fd96fa1e5.jpg",
+        "size": 552273,
+        "mtime_ns": 1795832285208709000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/bd4ccdc600a966a1.jpg",
+        "size": 40311,
+        "mtime_ns": 1795832284896039500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/bdae62e97005824d.jpg",
+        "size": 79054,
+        "mtime_ns": 1795832284951565100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c04b313bd5f7fd09.jpg",
+        "size": 36284,
+        "mtime_ns": 1795832284956437000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c070d6343634e21c.png",
+        "size": 1162239,
+        "mtime_ns": 1795832284904591400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c0e303d27f2b1f37.jpg",
+        "size": 10606,
+        "mtime_ns": 1795832284800049300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c423ac6fa8f847e2.jpg",
+        "size": 36218,
+        "mtime_ns": 1795832285249831700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c4f782946475d96b.jpg",
+        "size": 2060326,
+        "mtime_ns": 1795832284823654700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c6a1d0fa0c74ed7e.jpg",
+        "size": 373525,
+        "mtime_ns": 1795832284867067100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c717c9977ee0918e.jpg",
+        "size": 67093,
+        "mtime_ns": 1795832285011660700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/c89f03af897adf02.png",
+        "size": 432759,
+        "mtime_ns": 1795832285332870600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ca39373154f0a623.jpg",
+        "size": 164613,
+        "mtime_ns": 1795832284840394000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ca5e0bbc48b9d43c.jpg",
+        "size": 166253,
+        "mtime_ns": 1795832284948326200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ca91c701d7db911d.jpg",
+        "size": 679985,
+        "mtime_ns": 1795832284784139500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/cb320a27e3f3f0c3.png",
+        "size": 597385,
+        "mtime_ns": 1795832285404825800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/cbafc3d8252cf2b8.jpg",
+        "size": 352882,
+        "mtime_ns": 1795832284984439000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/cd9395f0ab86d3cb.jpg",
+        "size": 155889,
+        "mtime_ns": 1795832285004455700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ce8114d36219ec41.png",
+        "size": 761647,
+        "mtime_ns": 1795832285019978100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ced536436a921c39.jpg",
+        "size": 648631,
+        "mtime_ns": 1795832285254068400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/cf5c0ea66dbc68e4.jpg",
+        "size": 110156,
+        "mtime_ns": 1795832285425709900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/cf95dac8e8222ec6.jpg",
+        "size": 236873,
+        "mtime_ns": 1795832285440460700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d096a7c9a1f3d282.png",
+        "size": 1387724,
+        "mtime_ns": 1795832285209238200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d23d23d825bba80b.jpg",
+        "size": 16089,
+        "mtime_ns": 1795832285191726100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d2aef74cf1f705d0.jpg",
+        "size": 38602,
+        "mtime_ns": 1795832285363534800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d2da37ba5b11c1fb.jpg",
+        "size": 148791,
+        "mtime_ns": 1795832284848534200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d34e64b5da3069fe.jpg",
+        "size": 8720,
+        "mtime_ns": 1795832285138244700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d36fbe69db5ab4a7.jpg",
+        "size": 149802,
+        "mtime_ns": 1795832285355384900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d3af1b5226febf15.jpg",
+        "size": 52132,
+        "mtime_ns": 1795832285155770700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d42523ec2c340b77.png",
+        "size": 1688276,
+        "mtime_ns": 1795832284790828100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d60e58ccc66e02d6.jpg",
+        "size": 17228,
+        "mtime_ns": 1795832285222212700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d6381f0297499381.png",
+        "size": 316195,
+        "mtime_ns": 1795832285357583100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d7cb94d6faac8b1c.png",
+        "size": 189765,
+        "mtime_ns": 1795832285467998000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d8d34e7185f029a6.jpg",
+        "size": 94889,
+        "mtime_ns": 1795832285161913900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/d9eff43357382750.jpg",
+        "size": 1008970,
+        "mtime_ns": 1795832285433922500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/dc9f341e2c926c9b.jpg",
+        "size": 114397,
+        "mtime_ns": 1795832285082480600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/dca741a0621a569e.jpg",
+        "size": 76373,
+        "mtime_ns": 1795832285167407900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/dd4a55416e92808d.jpg",
+        "size": 1685121,
+        "mtime_ns": 1795832285397431300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/dd9439e5b545aff9.jpg",
+        "size": 101942,
+        "mtime_ns": 1795832284809512700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/df036023779aaf26.jpg",
+        "size": 76281,
+        "mtime_ns": 1795832285332346000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/df71f5c4f4e0c82d.jpg",
+        "size": 84079,
+        "mtime_ns": 1795832285405991200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e170238cf77091d4.jpg",
+        "size": 32547,
+        "mtime_ns": 1795832285434495400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e4adff8250572519.png",
+        "size": 1522709,
+        "mtime_ns": 1795832284909099700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e4cf2e847ed270f6.jpg",
+        "size": 896032,
+        "mtime_ns": 1795832285024298800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e656c99780a6083a.jpg",
+        "size": 152864,
+        "mtime_ns": 1795832285013250000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e692be411fdeb7a8.jpg",
+        "size": 75551,
+        "mtime_ns": 1795832285443680500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e6d1b873679d8fcf.jpg",
+        "size": 236336,
+        "mtime_ns": 1795832284838172000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e8777768d7fd621b.jpg",
+        "size": 428366,
+        "mtime_ns": 1795832284936572100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/e92030c5ada5867c.png",
+        "size": 447102,
+        "mtime_ns": 1795832284988463600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ebae158efeb6d57c.jpg",
+        "size": 17056,
+        "mtime_ns": 1795832285104789000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ebbf090341483af3.jpg",
+        "size": 104192,
+        "mtime_ns": 1795832285390415000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ebf4cc4e9533c667.jpg",
+        "size": 158155,
+        "mtime_ns": 1795832284895622100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ec6485de4b363ce5.jpg",
+        "size": 85902,
+        "mtime_ns": 1795832284959636200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ed125092783f9c33.png",
+        "size": 133639,
+        "mtime_ns": 1795832285252975100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ed1f0059db4906f9.jpg",
+        "size": 101669,
+        "mtime_ns": 1795832285288011300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/edcc1de895b12ad0.jpg",
+        "size": 136663,
+        "mtime_ns": 1795832285037099500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ee8dc49cd6e773e2.jpg",
+        "size": 1188785,
+        "mtime_ns": 1795832285172324400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ef71a28e03fbee7b.jpg",
+        "size": 14610,
+        "mtime_ns": 1795832284904591400
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ef866045df3883ed.jpg",
+        "size": 109175,
+        "mtime_ns": 1795832284871306300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f07319354ce32af7.jpg",
+        "size": 772116,
+        "mtime_ns": 1795832284759651800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f099c6bf48da300d.png",
+        "size": 232908,
+        "mtime_ns": 1795832284962752500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f0e211837189e00f.jpg",
+        "size": 445153,
+        "mtime_ns": 1795832284826562700
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f1109858df702fb8.png",
+        "size": 790354,
+        "mtime_ns": 1795832285213623100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f2eecf610c1df6ac.jpg",
+        "size": 881245,
+        "mtime_ns": 1795832285178643300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f3307814e04fb5bb.jpg",
+        "size": 1371747,
+        "mtime_ns": 1795832284776546200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f37046cb3d899265.jpg",
+        "size": 106134,
+        "mtime_ns": 1795832284979027800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f39e19744cf013b6.jpg",
+        "size": 247175,
+        "mtime_ns": 1795832285006608800
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f57dcc1dca0dcd79.jpg",
+        "size": 156476,
+        "mtime_ns": 1795832284773799900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f5d4b1a713c3bcc2.png",
+        "size": 175224,
+        "mtime_ns": 1795832285457902500
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f5def5c3d75b9634.jpg",
+        "size": 172084,
+        "mtime_ns": 1795832284884379900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f735c23bd7e71da1.jpg",
+        "size": 777668,
+        "mtime_ns": 1795832284753388100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f7fd54a44c8fbd7c.jpg",
+        "size": 141056,
+        "mtime_ns": 1795832285152191300
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/f841295ead980c58.jpg",
+        "size": 74448,
+        "mtime_ns": 1795832285238017000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/fdeec37be5b6f78f.jpg",
+        "size": 402544,
+        "mtime_ns": 1795832285459137900
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/fdf6c09298aa034e.jpg",
+        "size": 51159,
+        "mtime_ns": 1795832285131809000
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/fe2d9c877285cae9.png",
+        "size": 1758994,
+        "mtime_ns": 1795832285169636200
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/fe3ebb99eb7063a1.png",
+        "size": 581970,
+        "mtime_ns": 1795832285091609600
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ff2866f54b2e91f9.jpg",
+        "size": 1022854,
+        "mtime_ns": 1795832285444734100
+      },
+      {
+        "relative_path": "appdata/musme/local/covers/ff5e2599b266bf4d.jpg",
+        "size": 227919,
+        "mtime_ns": 1795832285156391900
+      },
+      {
+        "relative_path": "appdata/musme/local/index.json",
+        "size": 175373,
+        "mtime_ns": 1795832285473787200
+      },
+      {
+        "relative_path": "appdata/musme/local/library.json",
+        "size": 67,
+        "mtime_ns": 1795832284158179400
+      },
+      {
+        "relative_path": "localappdata/MyGo/ShaderCache/e5620f0649660dbbda4f44f96620a5dc74584ef07b674501a53042d5438d5de1.dxbc",
+        "size": 42632,
+        "mtime_ns": 1795832285235210000
+      }
+    ]
+  },
+  "samples_summary": {
+    "sample_count": 120,
+    "sample_errors": [],
+    "sample_interval_target_s": 0.25,
+    "cpu_seconds_delta_after_visible": 1.765625,
+    "cpu_percent_mean_after_visible": 5.858834037639425,
+    "working_set_peak_bytes": 339382272,
+    "working_set_mean_bytes": 163423061.33333334,
+    "private_bytes_available": true,
+    "private_peak_bytes": 352301056,
+    "threads_peak": 87,
+    "handles_peak": 609,
+    "sample_artifact": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\performance\\d5-settled-final-20261128\\experiments\\current-cold\\samples.jsonl"
+  },
+  "frame_stats": {
+    "parser_pattern": "mygo: frame (\\d+) took ([0-9]+(?:\\.[0-9]+)?) ms:",
+    "parser_saw_frames": true,
+    "observed_log_lines": 56,
+    "parse_errors": [],
+    "duplicate_frame_numbers": [],
+    "repaint_record_count": 0,
+    "first_two_frame_numbers": [
+      1,
+      2
+    ],
+    "missing_frame_number_count": 0,
+    "missing_frame_numbers_first_100": [],
+    "frame_number_min": 1,
+    "frame_number_max": 54,
+    "all": {
+      "count": 54,
+      "unique_frame_count": 54,
+      "p50_ms": 3.3,
+      "p95_ms": 13.8,
+      "max_ms": 272.8,
+      "mean_ms": 9.274074074074074
+    },
+    "excluding_first_two": {
+      "count": 52,
+      "unique_frame_count": 52,
+      "p50_ms": 3.3,
+      "p95_ms": 9.0,
+      "max_ms": 24.0,
+      "mean_ms": 4.167307692307692
+    },
+    "first_two": [
+      {
+        "number": 1,
+        "took_ms": 272.8
+      },
+      {
+        "number": 2,
+        "took_ms": 11.3
+      }
+    ],
+    "startup_definition": "observed through 5.0s after first visible window",
+    "startup": {
+      "count": 54,
+      "unique_frame_count": 54,
+      "p50_ms": 3.3,
+      "p95_ms": 13.8,
+      "max_ms": 272.8,
+      "mean_ms": 9.274074074074074
+    },
+    "post_startup": {
+      "count": 0,
+      "unique_frame_count": 0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "max_ms": null,
+      "mean_ms": null
+    },
+    "post_startup_excluding_first_two": {
+      "count": 0,
+      "unique_frame_count": 0,
+      "p50_ms": null,
+      "p95_ms": null,
+      "max_ms": null,
+      "mean_ms": null
+    },
+    "active_excluding_first_two": {
+      "count": 52,
+      "unique_frame_count": 52,
+      "p50_ms": 3.3,
+      "p95_ms": 9.0,
+      "max_ms": 24.0,
+      "mean_ms": 4.167307692307692
+    },
+    "final_window_definition": "last 10.0s of sampled run",
+    "final_window_actual_s": 10.0,
+    "final_window_frames": 0,
+    "final_window_frame_records": 0,
+    "final_window_fps": 0.0,
+    "idle_bound_fps": 3.0,
+    "frames": [
+      {
+        "number": 1,
+        "took_ms": 272.8,
+        "observed_elapsed_since_launch_s": 0.8567336000269279,
+        "observed_epoch_ns": 1795832285015744300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 1 took 272.8 ms: build 11.6, layout 33.4, paint 39.0, present 188.8 (drawn on the GPU: 255 instances in 23 batches (0 opaque; by class general 8, plain 5, fill 5, shadow 1, glyph 1, subpixel 2, image 1), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 41011 allocations, 64256.4 KB, 75 text layouts; GC: 11 cycles ended, 3.1 ms of assists"
+      },
+      {
+        "number": 2,
+        "took_ms": 11.3,
+        "observed_elapsed_since_launch_s": 0.9796666000038385,
+        "observed_epoch_ns": 1795832285138675600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 2 took 11.3 ms: build 0.0, layout 0.6, paint 3.7, present 6.4 (drawn on the GPU: 94 instances in 8 batches (0 opaque; by class general 4, plain 2, fill 0, shadow 0, glyph 1, subpixel 1, image 0), 0 ops culled, 0 opaque cores), other 0.5; meanwhile the process made about 3250 allocations, 4507.8 KB, 4 text layouts; GC: 1 cycles ended, 0.5 ms of assists"
+      },
+      {
+        "number": 3,
+        "took_ms": 24.0,
+        "observed_elapsed_since_launch_s": 1.336371199984569,
+        "observed_epoch_ns": 1795832285495377700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 3 took 24.0 ms: build 4.6, layout 13.7, paint 2.9, present 1.2 (drawn on the GPU: 369 instances in 77 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 1, subpixel 2, image 6), 0 ops culled, 0 opaque cores), other 1.6; meanwhile the process made about 51034 allocations, 56410.1 KB, 35 text layouts; GC: 3 cycles ended, 3.3 ms of assists"
+      },
+      {
+        "number": 4,
+        "took_ms": 2.8,
+        "observed_elapsed_since_launch_s": 1.3393844999955036,
+        "observed_epoch_ns": 1795832285498389100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 4 took 2.8 ms: build 0.5, layout 1.1, paint 0.0, present 1.1 (drawn on the GPU: redrew 1000×647 at 404,318, 364 instances in 77 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 1, subpixel 2, image 6), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 26446 allocations, 1792.2 KB, 4 text layouts; no GC"
+      },
+      {
+        "number": 5,
+        "took_ms": 13.8,
+        "observed_elapsed_since_launch_s": 1.3533836000133306,
+        "observed_epoch_ns": 1795832285512388300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 5 took 13.8 ms: build 0.5, layout 0.6, paint 1.0, present 8.2 (drawn on the GPU: redrew 1205×253 at 252,712, 359 instances in 81 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 8), 0 ops culled, 0 opaque cores), other 3.4; meanwhile the process made about 28781 allocations, 36146.6 KB, 3 text layouts; no GC"
+      },
+      {
+        "number": 6,
+        "took_ms": 6.3,
+        "observed_elapsed_since_launch_s": 1.3606608000118285,
+        "observed_epoch_ns": 1795832285519667100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 6 took 6.3 ms: build 3.8, layout 0.0, paint 0.0, present 2.5 (drawn on the GPU: redrew 1205×242 at 252,723, 359 instances in 81 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 8), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 11486 allocations, 704.5 KB, 0 text layouts; GC: 1 cycles ended, 0.0 ms of assists"
+      },
+      {
+        "number": 7,
+        "took_ms": 2.2,
+        "observed_elapsed_since_launch_s": 1.3628247000160627,
+        "observed_epoch_ns": 1795832285521829200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 7 took 2.2 ms: build 0.0, layout 0.0, paint 0.5, present 1.0 (drawn on the GPU: redrew 1205×253 at 252,712, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.6; meanwhile the process made about 308 allocations, 34.6 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 8,
+        "took_ms": 1.6,
+        "observed_elapsed_since_launch_s": 1.3655426999903284,
+        "observed_epoch_ns": 1795832285524547200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 8 took 1.6 ms: build 0.0, layout 0.5, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.5; meanwhile the process made about 814 allocations, 45.2 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 9,
+        "took_ms": 1.0,
+        "observed_elapsed_since_launch_s": 1.3688954000244848,
+        "observed_epoch_ns": 1795832285527900700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 9 took 1.0 ms: build 0.0, layout 0.5, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 2 allocations, 1.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 10,
+        "took_ms": 3.8,
+        "observed_elapsed_since_launch_s": 1.545523700013291,
+        "observed_epoch_ns": 1795832285704528700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 10 took 3.8 ms: build 2.8, layout 0.0, paint 0.5, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 617 allocations, 343.2 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 11,
+        "took_ms": 1.2,
+        "observed_elapsed_since_launch_s": 1.5463114000158384,
+        "observed_epoch_ns": 1795832285705315700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 11 took 1.2 ms: build 0.5, layout 0.0, paint 0.0, present 0.7 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 12488 allocations, 710.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 12,
+        "took_ms": 1.6,
+        "observed_elapsed_since_launch_s": 1.5477283000363968,
+        "observed_epoch_ns": 1795832285706732100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 12 took 1.6 ms: build 0.5, layout 0.0, paint 0.6, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.5; meanwhile the process made about 331 allocations, 294.5 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 13,
+        "took_ms": 1.1,
+        "observed_elapsed_since_launch_s": 1.5490694000036456,
+        "observed_epoch_ns": 1795832285708073300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 13 took 1.1 ms: build 0.0, layout 0.5, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 998 allocations, 42.1 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 14,
+        "took_ms": 1.2,
+        "observed_elapsed_since_launch_s": 1.5500980000360869,
+        "observed_epoch_ns": 1795832285709102200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 14 took 1.2 ms: build 0.0, layout 0.0, paint 0.0, present 1.2 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 475 allocations, 52.5 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 15,
+        "took_ms": 2.6,
+        "observed_elapsed_since_launch_s": 1.550764399988111,
+        "observed_epoch_ns": 1795832285709768100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 15 took 2.6 ms: build 0.5, layout 0.5, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 1.1; meanwhile the process made about 723 allocations, 46.5 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 16,
+        "took_ms": 7.0,
+        "observed_elapsed_since_launch_s": 1.551716000016313,
+        "observed_epoch_ns": 1795832285710719700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 16 took 7.0 ms: build 1.0, layout 2.0, paint 1.0, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 3.0; meanwhile the process made about 758 allocations, 41.6 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 17,
+        "took_ms": 2.4,
+        "observed_elapsed_since_launch_s": 1.5523947000037879,
+        "observed_epoch_ns": 1795832285711398200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 17 took 2.4 ms: build 0.6, layout 0.0, paint 0.0, present 0.7 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 1.1; meanwhile the process made about 9711 allocations, 671.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 18,
+        "took_ms": 6.1,
+        "observed_elapsed_since_launch_s": 1.5532557999831624,
+        "observed_epoch_ns": 1795832285712259800,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 18 took 6.1 ms: build 0.5, layout 3.6, paint 0.5, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 361 instances in 83 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 10), 0 ops culled, 0 opaque cores), other 1.5; meanwhile the process made about 12441 allocations, 14219.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 19,
+        "took_ms": 4.2,
+        "observed_elapsed_since_launch_s": 1.554071600025054,
+        "observed_epoch_ns": 1795832285713075600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 19 took 4.2 ms: build 0.6, layout 0.5, paint 0.0, present 2.1 (drawn on the GPU: redrew 1205×253 at 252,712, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 1589 allocations, 53.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 20,
+        "took_ms": 6.4,
+        "observed_elapsed_since_launch_s": 1.5564480000175536,
+        "observed_epoch_ns": 1795832285715452600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 20 took 6.4 ms: build 0.5, layout 0.6, paint 0.0, present 1.2 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 4.1; meanwhile the process made about 10 allocations, 74.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 21,
+        "took_ms": 4.5,
+        "observed_elapsed_since_launch_s": 1.5569565999903716,
+        "observed_epoch_ns": 1795832285715959900,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 21 took 4.5 ms: build 1.0, layout 0.0, paint 0.0, present 2.5 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 352 allocations, 34.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 22,
+        "took_ms": 3.2,
+        "observed_elapsed_since_launch_s": 1.559391400020104,
+        "observed_epoch_ns": 1795832285718397400,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 22 took 3.2 ms: build 0.5, layout 0.6, paint 0.0, present 1.0 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 78 allocations, 2.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 23,
+        "took_ms": 2.3,
+        "observed_elapsed_since_launch_s": 1.5676105000311509,
+        "observed_epoch_ns": 1795832285726615600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 23 took 2.3 ms: build 0.6, layout 0.5, paint 0.0, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.2; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 24,
+        "took_ms": 3.3,
+        "observed_elapsed_since_launch_s": 1.582276400004048,
+        "observed_epoch_ns": 1795832285741281900,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 24 took 3.3 ms: build 0.6, layout 1.1, paint 0.0, present 1.0 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 0.6; meanwhile the process made about 1009 allocations, 39.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 25,
+        "took_ms": 4.8,
+        "observed_elapsed_since_launch_s": 1.5907305000000633,
+        "observed_epoch_ns": 1795832285749736400,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 25 took 4.8 ms: build 1.8, layout 1.0, paint 0.5, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 360 allocations, 52.1 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 26,
+        "took_ms": 9.0,
+        "observed_elapsed_since_launch_s": 1.6075968000222929,
+        "observed_epoch_ns": 1795832285766602100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 26 took 9.0 ms: build 1.9, layout 1.0, paint 2.1, present 0.8 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 3.3; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 27,
+        "took_ms": 2.1,
+        "observed_elapsed_since_launch_s": 1.613935500034131,
+        "observed_epoch_ns": 1795832285772940700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 27 took 2.1 ms: build 0.5, layout 0.5, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 0.5; meanwhile the process made about 921 allocations, 39.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 28,
+        "took_ms": 4.1,
+        "observed_elapsed_since_launch_s": 1.6212146999896504,
+        "observed_epoch_ns": 1795832285780220500,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 28 took 4.1 ms: build 0.6, layout 1.5, paint 1.0, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 362 instances in 84 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 11), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 352 allocations, 47.2 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 29,
+        "took_ms": 5.4,
+        "observed_elapsed_since_launch_s": 1.905335900024511,
+        "observed_epoch_ns": 1795832286064341100,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 29 took 5.4 ms: build 1.2, layout 0.0, paint 0.8, present 0.0 (drawn on the GPU: redrew 1205×253 at 252,712, 360 instances in 82 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 9), 0 ops culled, 0 opaque cores), other 3.4; meanwhile the process made about 810 allocations, 39.2 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 30,
+        "took_ms": 2.8,
+        "observed_elapsed_since_launch_s": 1.9596124000381678,
+        "observed_epoch_ns": 1795832286118617900,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 30 took 2.8 ms: build 0.5, layout 0.7, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 360 instances in 82 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 9), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 405 allocations, 45.3 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 31,
+        "took_ms": 3.7,
+        "observed_elapsed_since_launch_s": 1.9605749000329524,
+        "observed_epoch_ns": 1795832286119579200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 31 took 3.7 ms: build 2.0, layout 0.0, paint 0.6, present 0.0 (drawn on the GPU: redrew 1205×253 at 252,712, 358 instances in 80 batches (0 opaque; by class general 13, plain 9, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 1.1; meanwhile the process made about 4 allocations, 864.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 32,
+        "took_ms": 6.1,
+        "observed_elapsed_since_launch_s": 1.9610993000096641,
+        "observed_epoch_ns": 1795832286120102900,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 32 took 6.1 ms: build 1.7, layout 0.0, paint 2.9, present 0.4 (drawn on the GPU: redrew 1205×253 at 252,712, 356 instances in 78 batches (0 opaque; by class general 13, plain 7, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 5 allocations, 908.9 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 33,
+        "took_ms": 2.1,
+        "observed_elapsed_since_launch_s": 1.962465799995698,
+        "observed_epoch_ns": 1795832286121470000,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 33 took 2.1 ms: build 0.6, layout 0.5, paint 0.5, present 0.5 (drawn on the GPU: redrew 1205×253 at 252,712, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 0.0; meanwhile the process made about 1968 allocations, 7.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 34,
+        "took_ms": 5.2,
+        "observed_elapsed_since_launch_s": 1.9632504000328481,
+        "observed_epoch_ns": 1795832286122254400,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 34 took 5.2 ms: build 0.5, layout 0.5, paint 0.5, present 1.0 (drawn on the GPU: redrew 1205×242 at 252,723, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 2.6; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 35,
+        "took_ms": 3.0,
+        "observed_elapsed_since_launch_s": 1.9637190999928862,
+        "observed_epoch_ns": 1795832286122722600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 35 took 3.0 ms: build 1.0, layout 0.0, paint 1.0, present 0.0 (drawn on the GPU: redrew 1205×242 at 252,723, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 1.0; meanwhile the process made about 807 allocations, 45.5 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 36,
+        "took_ms": 2.7,
+        "observed_elapsed_since_launch_s": 1.9641737000201829,
+        "observed_epoch_ns": 1795832286123177300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 36 took 2.7 ms: build 0.0, layout 0.6, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 1.6; meanwhile the process made about 3 allocations, 25.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 37,
+        "took_ms": 3.6,
+        "observed_elapsed_since_launch_s": 1.9650935999816284,
+        "observed_epoch_ns": 1795832286124097300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 37 took 3.6 ms: build 0.5, layout 0.0, paint 0.0, present 0.5 (drawn on the GPU: redrew 1205×242 at 252,723, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 2.6; meanwhile the process made about 1167 allocations, 49.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 38,
+        "took_ms": 4.1,
+        "observed_elapsed_since_launch_s": 1.9655282000312582,
+        "observed_epoch_ns": 1795832286124531800,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 38 took 4.1 ms: build 0.5, layout 0.5, paint 0.0, present 1.3 (drawn on the GPU: redrew 1205×242 at 252,723, 354 instances in 76 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 7), 0 ops culled, 0 opaque cores), other 1.8; meanwhile the process made about 539 allocations, 40.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 39,
+        "took_ms": 2.9,
+        "observed_elapsed_since_launch_s": 1.9659056999953464,
+        "observed_epoch_ns": 1795832286124909200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:05 mygo: frame 39 took 2.9 ms: build 0.4, layout 0.0, paint 0.0, present 1.0 (drawn on the GPU: redrew 1205×242 at 252,723, 353 instances in 75 batches (0 opaque; by class general 13, plain 5, fill 5, shadow 41, glyph 2, subpixel 3, image 6), 0 ops culled, 0 opaque cores), other 1.4; meanwhile the process made about 355 allocations, 43.9 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 40,
+        "took_ms": 3.8,
+        "observed_elapsed_since_launch_s": 1.9663659000070766,
+        "observed_epoch_ns": 1795832286125369400,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 40 took 3.8 ms: build 1.3, layout 0.6, paint 0.5, present 0.7 (drawn on the GPU: redrew 1205×242 at 252,723, 352 instances in 74 batches (0 opaque; by class general 13, plain 4, fill 5, shadow 41, glyph 2, subpixel 3, image 6), 0 ops culled, 0 opaque cores), other 0.6; meanwhile the process made about 227 allocations, 37.3 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 41,
+        "took_ms": 3.6,
+        "observed_elapsed_since_launch_s": 1.9711499999975786,
+        "observed_epoch_ns": 1795832286130156200,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 41 took 3.6 ms: build 0.0, layout 0.7, paint 1.0, present 0.0 (drawn on the GPU: unchanged), other 1.9; meanwhile the process made about 10 allocations, 31.9 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 42,
+        "took_ms": 1.8,
+        "observed_elapsed_since_launch_s": 1.9975088000064716,
+        "observed_epoch_ns": 1795832286156514600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 42 took 1.8 ms: build 0.0, layout 0.7, paint 0.5, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 58 allocations, 42.7 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 43,
+        "took_ms": 3.3,
+        "observed_elapsed_since_launch_s": 2.0302684000344016,
+        "observed_epoch_ns": 1795832286189274500,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 43 took 3.3 ms: build 0.8, layout 1.9, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 93 allocations, 44.3 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 44,
+        "took_ms": 3.0,
+        "observed_elapsed_since_launch_s": 2.065400400024373,
+        "observed_epoch_ns": 1795832286224406300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 44 took 3.0 ms: build 2.2, layout 0.0, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 0.8; meanwhile the process made about 2 allocations, 0.3 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 45,
+        "took_ms": 5.7,
+        "observed_elapsed_since_launch_s": 2.0966587000293657,
+        "observed_epoch_ns": 1795832286255664300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 45 took 5.7 ms: build 4.1, layout 0.0, paint 0.0, present 1.1 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 572 allocations, 35.7 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 46,
+        "took_ms": 5.0,
+        "observed_elapsed_since_launch_s": 2.125642400002107,
+        "observed_epoch_ns": 1795832286284647700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 46 took 5.0 ms: build 2.2, layout 0.0, paint 0.6, present 0.0 (drawn on the GPU: unchanged), other 2.3; meanwhile the process made about 0 allocations, 0.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 47,
+        "took_ms": 7.0,
+        "observed_elapsed_since_launch_s": 2.148395400028676,
+        "observed_epoch_ns": 1795832286307401400,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 47 took 7.0 ms: build 0.0, layout 0.5, paint 3.1, present 1.8 (drawn on the GPU: unchanged), other 1.6; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 48,
+        "took_ms": 1.1,
+        "observed_elapsed_since_launch_s": 2.2058671999839135,
+        "observed_epoch_ns": 1795832286364872500,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 48 took 1.1 ms: build 0.5, layout 0.0, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 0.6; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 49,
+        "took_ms": 5.2,
+        "observed_elapsed_since_launch_s": 2.206980700022541,
+        "observed_epoch_ns": 1795832286365985300,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 49 took 5.2 ms: build 1.2, layout 0.0, paint 0.5, present 0.0 (drawn on the GPU: unchanged), other 3.5; meanwhile the process made about 1 allocations, 24.0 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 50,
+        "took_ms": 1.7,
+        "observed_elapsed_since_launch_s": 2.207797800016124,
+        "observed_epoch_ns": 1795832286366802000,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 50 took 1.7 ms: build 0.5, layout 0.6, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 60 allocations, 39.7 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 51,
+        "took_ms": 2.2,
+        "observed_elapsed_since_launch_s": 2.22962490003556,
+        "observed_epoch_ns": 1795832286388630700,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 51 took 2.2 ms: build 0.5, layout 0.0, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 1.7; meanwhile the process made about 80 allocations, 31.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 52,
+        "took_ms": 1.6,
+        "observed_elapsed_since_launch_s": 2.2481686000246555,
+        "observed_epoch_ns": 1795832286407174600,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 52 took 1.6 ms: build 0.0, layout 0.5, paint 0.6, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 398 allocations, 36.8 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 53,
+        "took_ms": 4.6,
+        "observed_elapsed_since_launch_s": 2.276301100035198,
+        "observed_epoch_ns": 1795832286435307000,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:06 mygo: frame 53 took 4.6 ms: build 2.8, layout 0.6, paint 0.6, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 12 allocations, 27.4 KB, 0 text layouts; no GC"
+      },
+      {
+        "number": 54,
+        "took_ms": 2.9,
+        "observed_elapsed_since_launch_s": 4.932366600027308,
+        "observed_epoch_ns": 1795832289091371800,
+        "stream": "stderr",
+        "line": "2026/11/28 10:18:09 mygo: frame 54 took 2.9 ms: build 1.9, layout 0.5, paint 0.0, present 0.0 (drawn on the GPU: unchanged), other 0.5; meanwhile the process made about 3843 allocations, 494.8 KB, 0 text layouts; GC: 1 cycles ended, 0.0 ms of assists"
+      }
+    ]
+  },
+  "metrics": {
+    "status": "NOT_TESTED",
+    "reason": "MM_METRICS and MM_PLAY=3 are enabled only for playback"
+  },
+  "errors": [],
+  "active_frame_verdict": "PASS",
+  "idle_verdict": "NOT_TESTED",
+  "idle_reason": "cold includes startup or loading; only the idle scenario is gated on settled idle frames",
+  "playback_verdict": "NOT_TESTED",
+  "underrun_verdict": "NOT_TESTED",
+  "gpu_utilization_verdict": "NOT_TESTED",
+  "audible_playback_verdict": "NOT_TESTED",
+  "measured_verdict": "PASS",
+  "finished_utc": "2026-11-28T02:18:39.166241+00:00"
+}

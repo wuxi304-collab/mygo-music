@@ -120,6 +120,11 @@ func (s *Source) saveIndex(entries map[string]entry, ghosts []entry) error {
 
 // Rescan starts a scan on its own goroutine, in place of one under way.
 func (s *Source) Rescan() {
+	s.refreshFolderWatches()
+	s.rescan()
+}
+
+func (s *Source) rescan() {
 	ctx, cancel := context.WithCancel(context.Background())
 	done := make(chan struct{})
 	s.mu.Lock()

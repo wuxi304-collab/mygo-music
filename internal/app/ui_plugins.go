@@ -128,16 +128,40 @@ func (a *app) pluginsPage(c *ui.Context) {
 			if a.route.id == communityTab {
 				tab = 1
 			}
-			if segmented(c.Key("tab"), &tab, T("Installed"), T("Community")) {
+			if segmented(c.Key("tab"), a.pal, &tab, T("Installed"), T("Community")) {
 				a.choosePluginsTab(tab == 1)
 			}
 			ui.Box(c).Margin(0, -8, 0, 0).Children(func() { a.installMenu(c, p) })
 		})
+		a.pluginSecurity(c, p)
 		if a.route.id == communityTab {
 			a.communityPlugins(c, p)
 		} else {
 			a.installedPlugins(c, p)
 		}
+	})
+}
+
+// pluginSecurity gives the short safety guidance needed before installing a plugin.
+func (a *app) pluginSecurity(c *ui.Context, p palette) {
+	updates := T("Updates are off.")
+	if a.updates {
+		updates = T("Updates are on.")
+	}
+	card := ui.Column(c.Key("plugin-security")).Role(ui.RoleRegion).Label(T("Plugin Safety")).
+		Description(T("Only install plugins you trust")).Padding(16).Gap(8).Radius(12).Background(p.surface).Border(1, p.hairline).Margin(0, 0, 18, 0)
+	card.Children(func() {
+		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
+			ui.Icon(c, iconShield).Size(18, 18).TextColor(p.accent)
+			ui.Text(c, T("Plugin Safety")).FontSize(14).FontWeight(700)
+		})
+		ui.Text(c, T("Installed plugin files are checked before use.")).FontSize(11.5).TextColor(p.text).LineHeight(1.4)
+		ui.Text(c, T("The publisher's identity is not verified.")).FontSize(11.5).TextColor(p.text).LineHeight(1.4)
+		ui.Text(c, T("Only install plugins you trust.")).FontSize(11.5).TextColor(p.text).LineHeight(1.4)
+		ui.Row(c).Gap(16).AlignItems(ui.Center).Margin(4, 0, 0, 0).Children(func() {
+			ui.Text(c, T("Plugin updates")).FontSize(11.5).FontWeight(650).TextColor(p.muted)
+			ui.Text(c, updates).FontSize(11.5).TextColor(p.text)
+		})
 	})
 }
 

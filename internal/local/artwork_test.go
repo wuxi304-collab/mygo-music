@@ -3,6 +3,7 @@ package local
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"image"
 	"image/color"
 	"image/jpeg"
@@ -77,6 +78,51 @@ func TestCoverProvenance(t *testing.T) {
 	}
 	if got := sources["Bare"]; got != "none" {
 		t.Errorf("a file with no artwork: %q", got)
+	}
+}
+
+// An older index with no cover provenance is re-read while keeping every stable track ID.
+func TestCoverProvenanceBackfillsExistingIndex(t *testing.T) {
+	dir, cache := t.TempDir(), t.TempDir()
+	write(t, filepath.Join(dir, "bare", "bare.mp3"), mp3With(t, [2]string{"TIT2", "Bare"}))
+	s := New(cache)
+	s.AddFolders(dir)
+	wait(t, s)
+	before := songNamed(t, s, "Bare").ID
+	indexPath := filepath.Join(cache, "index.json")
+	b, err := os.ReadFile(indexPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var index indexFile
+	if err := json.Unmarshal(b, &index); err != nil {
+		t.Fatal(err)
+	}
+	if len(index.Tracks) != 1 || index.Tracks[0].CoverSource == "" || index.Tracks[0].Format == "" {
+		t.Fatalf("unexpected fixture index: %+v", index)
+	}
+	for i := range index.Tracks {
+		index.Tracks[i].CoverSource, index.Tracks[i].Format = "", ""
+	}
+	b, err = json.Marshal(index)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(indexPath, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s = New(cache)
+	s.AddFolders(dir)
+	wait(t, s)
+	if got := songNamed(t, s, "Bare").ID; got != before {
+		t.Fatalf("backfill changed track ID: %q -> %q", before, got)
+	}
+	snapshot, err := s.VaultSnapshot(context.Background(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(snapshot.Tracks) != 1 || snapshot.Tracks[0].CoverSource != "none" || snapshot.Tracks[0].Track.Album.Name != "" {
+		t.Fatalf("provenance was not backfilled: %+v", snapshot.Tracks)
 	}
 }
 

@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"math"
 	"runtime"
 	"time"
 
@@ -12,24 +13,31 @@ import (
 
 // palette holds the app's colors, for the light and the dark appearance.
 type palette struct {
-	dark      bool
-	bg        ui.Color // the content's background
-	surface   ui.Color
-	sidebar   ui.Color // under the sidebar where no material shows
-	text      ui.Color
-	muted     ui.Color
-	faint     ui.Color
-	hairline  ui.Color
-	hover     ui.Color
-	press     ui.Color
-	accent    ui.Color
-	onAccent  ui.Color
-	selection ui.Color
-	focus     ui.Color
-	success   ui.Color
-	warning   ui.Color
-	danger    ui.Color
-	cardShade ui.Color
+	dark        bool
+	bg          ui.Color // the content's background
+	surface     ui.Color
+	sidebar     ui.Color // under the sidebar where no material shows
+	text        ui.Color
+	muted       ui.Color
+	faint       ui.Color
+	hairline    ui.Color
+	hover       ui.Color
+	press       ui.Color
+	accent      ui.Color
+	onAccent    ui.Color
+	onSelection ui.Color
+	selection   ui.Color
+	focus       ui.Color
+	success     ui.Color
+	warning     ui.Color
+	danger      ui.Color
+	cardShade   ui.Color
+
+	segmentTrack      ui.Color
+	segmentCapsule    ui.Color
+	segmentDivider    ui.Color
+	segmentShadow     ui.Color
+	segmentShadowSoft ui.Color
 }
 
 // useAccent binds the native widgets to the product's Copper identity.
@@ -40,61 +48,138 @@ func useAccent(t *ui.Theme, p palette) {
 	if p.dark {
 		t.AccentHover, t.AccentPressed = p.accent.MixOklab(white, 0.15), p.accent.MixOklab(black, 0.15)
 	}
-	t.Background, t.Surface = p.bg, ui.Hex("#FCFBF9")
+	t.Background, t.Surface = p.bg, p.surface
 	t.SurfaceHover, t.SurfacePressed = p.hover, p.press
-	if p.dark {
-		t.Surface = ui.Hex("#232426")
-	}
 	t.Border, t.Text, t.TextMuted = p.hairline, p.text, p.muted
 	t.InactiveAccent, t.Selection, t.Focus = p.accent, p.selection, p.focus
 	t.Danger, t.Warning, t.Success = p.danger, p.warning, p.success
 	t.Scrollbar, t.ScrollbarWidth = p.faint, 8
-	t.Radius, t.Spacing = 8, 4
+	t.Radius, t.Spacing = radiusControl, space1
 	t.FocusRingWidth, t.FocusRingOffset = 2, 2
 }
 
 func paletteFor(t *ui.Theme) palette {
 	if t.Dark {
 		return palette{
-			dark:      true,
-			bg:        ui.Hex("#171819"),
-			surface:   ui.Hex("#232426"),
-			sidebar:   ui.Hex("#1D1E20"),
-			text:      ui.Hex("#F1EFEB"),
-			muted:     ui.Hex("#A09D96"),
-			faint:     ui.Hex("#7F7D78"),
-			hairline:  ui.Hex("#3B3C3E"),
-			hover:     ui.Hex("#2E3032"),
-			press:     ui.Hex("#393027"),
-			accent:    ui.Hex("#D5A072"),
-			onAccent:  ui.Hex("#211A15"),
-			selection: ui.Hex("#393027"),
-			focus:     ui.Hex("#E2AD80"),
-			success:   ui.Hex("#70C6A3"),
-			warning:   ui.Hex("#E8B56A"),
-			danger:    ui.Hex("#F18D89"),
-			cardShade: ui.RGBA(0, 0, 0, 0.28),
+			dark:              true,
+			bg:                ui.Hex("#171819"),
+			surface:           ui.Hex("#232426"),
+			sidebar:           ui.Hex("#1D1E20"),
+			text:              ui.Hex("#F1EFEB"),
+			muted:             ui.Hex("#A09D96"),
+			faint:             ui.Hex("#7F7D78"),
+			hairline:          ui.Hex("#3B3C3E"),
+			hover:             ui.Hex("#2E3032"),
+			press:             ui.Hex("#393027"),
+			accent:            ui.Hex("#D5A072"),
+			onAccent:          ui.Hex("#211A15"),
+			onSelection:       ui.Hex("#D5A072"),
+			selection:         ui.Hex("#393027"),
+			focus:             ui.Hex("#E2AD80"),
+			success:           ui.Hex("#70C6A3"),
+			warning:           ui.Hex("#E8B56A"),
+			danger:            ui.Hex("#F18D89"),
+			cardShade:         ui.RGBA(0, 0, 0, 0.28),
+			segmentTrack:      ui.Hex("#2B2C2E"),
+			segmentCapsule:    ui.Hex("#3B3C3E"),
+			segmentDivider:    ui.Hex("#505153"),
+			segmentShadow:     ui.RGBA(0, 0, 0, 0.2),
+			segmentShadowSoft: ui.RGBA(0, 0, 0, 0.06),
 		}
 	}
 	return palette{
-		bg:        ui.Hex("#F7F5F2"),
-		surface:   ui.Hex("#FCFBF9"),
-		sidebar:   ui.Hex("#F0EDE9"),
-		text:      ui.Hex("#242321"),
-		muted:     ui.Hex("#746F69"),
-		faint:     ui.Hex("#8A857E"),
-		hairline:  ui.Hex("#DEDAD4"),
-		hover:     ui.Hex("#EEEAE5"),
-		press:     ui.Hex("#EDE0D4"),
-		accent:    ui.Hex("#A05C32"),
-		onAccent:  ui.Hex("#FFFFFF"),
-		selection: ui.Hex("#EDE0D4"),
-		focus:     ui.Hex("#9A522D"),
-		success:   ui.Hex("#29735C"),
-		warning:   ui.Hex("#956012"),
-		danger:    ui.Hex("#B63D3D"),
-		cardShade: ui.RGBA(0, 0, 0, 0.1),
+		bg:                ui.Hex("#F7F5F2"),
+		surface:           ui.Hex("#FCFBF9"),
+		sidebar:           ui.Hex("#F0EDE9"),
+		text:              ui.Hex("#242321"),
+		muted:             ui.Hex("#746F69"),
+		faint:             ui.Hex("#8A857E"),
+		hairline:          ui.Hex("#DEDAD4"),
+		hover:             ui.Hex("#EEEAE5"),
+		press:             ui.Hex("#EDE0D4"),
+		accent:            ui.Hex("#A05C32"),
+		onAccent:          ui.Hex("#FFFFFF"),
+		onSelection:       ensureTextContrast(ui.Hex("#A05C32"), 4.5, ui.Hex("#EDE0D4")),
+		selection:         ui.Hex("#EDE0D4"),
+		focus:             ui.Hex("#9A522D"),
+		success:           ui.Hex("#29735C"),
+		warning:           ui.Hex("#956012"),
+		danger:            ui.Hex("#B63D3D"),
+		cardShade:         ui.RGBA(0, 0, 0, 0.1),
+		segmentTrack:      ui.Hex("#E7E2DC"),
+		segmentCapsule:    ui.Hex("#FCFBF9"),
+		segmentDivider:    ui.Hex("#CFC9C2"),
+		segmentShadow:     ui.RGBA(0, 0, 0, 0.2),
+		segmentShadowSoft: ui.RGBA(0, 0, 0, 0.06),
 	}
+}
+
+func adaptivePalette(p palette, tint ui.Color) palette {
+	if tint.A == 0 {
+		return p
+	}
+	gray := uint8(0.2126*float32(tint.R) + 0.7152*float32(tint.G) + 0.0722*float32(tint.B))
+	tint = tint.Mix(ui.RGB(gray, gray, gray), 0.35)
+	p.bg = p.bg.Mix(tint, 0.055)
+	p.surface = p.surface.Mix(tint, 0.075)
+	p.sidebar = p.sidebar.Mix(tint, 0.09)
+	p.hover = p.hover.Mix(tint, 0.1)
+	p.press = p.press.Mix(tint, 0.12)
+	p.selection = p.selection.Mix(tint, 0.12)
+	p.onSelection = ensureTextContrast(p.onSelection, 4.5, p.selection)
+	p.segmentTrack = p.surface.Mix(p.bg, 0.35)
+	p.segmentCapsule = p.surface
+	p.segmentDivider = p.hairline.Mix(p.text, 0.08)
+	p.text = ensureTextContrast(p.text, 4.5, p.bg, p.surface)
+	p.muted = ensureTextContrast(p.muted, 4.5, p.bg, p.surface)
+	p.faint = ensureTextContrast(p.faint, 3, p.bg, p.surface)
+	// Links keep the copper identity unless the artwork tints the page or a
+	// card dark enough to cost them their 4.5:1.
+	p.accent = ensureTextContrast(p.accent, 4.5, p.bg, p.surface)
+	return p
+}
+
+func colorLuminance(c ui.Color) float64 {
+	linear := func(v uint8) float64 {
+		s := float64(v) / 255
+		if s <= 0.04045 {
+			return s / 12.92
+		}
+		return math.Pow((s+0.055)/1.055, 2.4)
+	}
+	return 0.2126*linear(c.R) + 0.7152*linear(c.G) + 0.0722*linear(c.B)
+}
+
+func contrastRatio(a, b ui.Color) float64 {
+	la, lb := colorLuminance(a), colorLuminance(b)
+	if la < lb {
+		la, lb = lb, la
+	}
+	return (la + 0.05) / (lb + 0.05)
+}
+
+func ensureTextContrast(fg ui.Color, min float64, backgrounds ...ui.Color) ui.Color {
+	worst := func(c ui.Color) float64 {
+		ratio := math.Inf(1)
+		for _, bg := range backgrounds {
+			ratio = math.Min(ratio, contrastRatio(c, bg))
+		}
+		return ratio
+	}
+	if worst(fg) >= min {
+		return fg
+	}
+	target := ui.RGB(0, 0, 0)
+	if worst(ui.RGB(255, 255, 255)) > worst(target) {
+		target = ui.RGB(255, 255, 255)
+	}
+	for i := 1; i <= 20; i++ {
+		candidate := fg.Mix(target, float32(i)/20)
+		if worst(candidate) >= min {
+			return candidate
+		}
+	}
+	return target
 }
 
 // applyDesignTheme follows accessibility preferences without adopting the desktop accent.
@@ -106,7 +191,7 @@ func applyDesignTheme(c *ui.Context, t *ui.Theme, p palette) {
 		t.TextMuted = t.TextMuted.Mix(t.Text, 0.4)
 		t.Focus = t.Focus.Alpha(1)
 	}
-	t.FontSize = 14 * prefs.TextScale
+	t.FontSize = typeBody * prefs.TextScale
 	if runtime.GOOS == "windows" {
 		t.Font = "Segoe UI Variable"
 	}
@@ -115,20 +200,24 @@ func applyDesignTheme(c *ui.Context, t *ui.Theme, p palette) {
 }
 
 var (
-	motionHover  = ui.Animation{Duration: 120 * time.Millisecond}
-	motionSelect = ui.Animation{Duration: 160 * time.Millisecond}
+	motionHover  = ui.Animation{Duration: motionHoverDuration}
+	motionSelect = ui.Animation{Duration: motionSelectDuration}
 )
 
+func (a *app) motionSuspended() bool {
+	return a.settings.LowPower || a.windowHidden || a.windowMinimized
+}
+
 func (a *app) reducedMotion(c *ui.Context) bool {
-	return c.Preferences().ReduceMotion || a.settings.LowPower
+	return c.Preferences().ReduceMotion || a.motionSuspended()
 }
 
 func (a *app) fogEnabled(c *ui.Context) bool {
-	return a.settings.Fog && !a.reducedMotion(c)
+	return a.settings.Fog && !a.reducedMotion(c) && !a.stageMinimal()
 }
 
 func (a *app) smokeEnabled(c *ui.Context) bool {
-	return a.settings.Smoke && !a.reducedMotion(c)
+	return a.settings.Smoke && !a.reducedMotion(c) && !a.stageMinimal()
 }
 
 func (a *app) sparksEnabled(c *ui.Context) bool {
@@ -177,8 +266,8 @@ func playPause(c *ui.Context, b ui.Element, playing bool, size float32) {
 // roundButton is the button of iconButton, without its icon.
 func roundButton(c *ui.Context, size float32, color ui.Color, label string) ui.Element {
 	t := c.Theme()
-	target := max(40, size+16)
-	b := ui.ButtonBase(c).Size(target, target).Center().Radius(999).Label(label).TextColor(color)
+	target := max(minHitTarget, size+16)
+	b := ui.ButtonBase(c).Size(target, target).Center().Radius(radiusPill).Label(label).TextColor(color)
 	bg := ui.Transparent
 	if b.Hovered() {
 		bg = t.SurfaceHover
@@ -194,7 +283,7 @@ func roundButton(c *ui.Context, size float32, color ui.Color, label string) ui.E
 
 // pillButton is a rounded button with an icon and a label.
 func pillButton(c *ui.Context, icon *ui.SVG, label string, bg, fg ui.Color) ui.Element {
-	b := ui.ButtonBase(c).Height(40).PaddingX(18).Gap(8).Radius(999).AlignItems(ui.Center).TextColor(fg)
+	b := ui.ButtonBase(c).Height(minHitTarget).PaddingX(18).Gap(space2).Radius(radiusPill).AlignItems(ui.Center).TextColor(fg)
 	fill := bg
 	if b.Hovered() {
 		fill = bg.Mix(ui.RGB(255, 255, 255), 0.12)
@@ -209,7 +298,7 @@ func pillButton(c *ui.Context, icon *ui.SVG, label string, bg, fg ui.Color) ui.E
 		if icon != nil {
 			ui.Icon(c, icon).Size(14, 14)
 		}
-		ui.Text(c, label).FontSize(14).FontWeight(600).SingleLine()
+		ui.Text(c, label).FontSize(typeBody).FontWeight(weightSemibold).SingleLine()
 	})
 	return b
 }
@@ -225,7 +314,7 @@ func (a *app) cover(c *ui.Context, url string, px int, size, radius float32) ui.
 	}
 	box.Children(func() {
 		if in < 1 {
-			ui.Icon(c, iconWave).Size(size*0.42, size*0.42).TextColor(p.muted).Opacity(1 - in)
+			ui.Image(c, coverBlank).Absolute().Top(0).Left(0).Right(0).Bottom(0).Fit(ui.Cover).Radius(radius).Opacity(1 - in)
 		}
 		artImage(c, bmp, radius, in)
 	})
@@ -335,7 +424,7 @@ func drawBars(p *ui.Painter, r ui.Rect, st *barState, n int, color ui.Color, min
 // width in a small gray track, divided by hairlines, the one chosen raised
 // on a capsule that slides to the next as it changes. It reports whether
 // the user chose another.
-func segmented(c *ui.Context, selected *int, labels ...string) bool {
+func segmented(c *ui.Context, p palette, selected *int, labels ...string) bool {
 	t := c.Theme()
 	const height, inset, radius = 24, 2, 6
 	width := float32(0)
@@ -343,37 +432,33 @@ func segmented(c *ui.Context, selected *int, labels ...string) bool {
 		w, _ := c.MeasureText(0, ui.Span{Text: l, Size: 13})
 		width = max(width, w+26)
 	}
-	track, capsule, divider := ui.Hex("#E7E2DC"), ui.Hex("#FCFBF9"), ui.Hex("#CFC9C2")
-	if t.Dark {
-		track, capsule, divider = ui.Hex("#2B2C2E"), ui.Hex("#3B3C3E"), ui.Hex("#505153")
-	}
 	before := *selected
 	parts := ui.SegmentedBase(c, selected, len(labels))
 	at := parts.Track.AnimateTo("at", float32(*selected), ui.Animation{Spring: ui.SpringOptions{Duration: 280 * time.Millisecond, Bounce: 0.08}})
 	n := len(labels)
 	dark := t.Dark
-	parts.Track.Height(height).Padding(inset).Radius(radius).Background(track).Draw(func(p *ui.Painter, r ui.Rect) {
+	parts.Track.Height(height).Padding(inset).Radius(radius).Background(p.segmentTrack).Draw(func(painter *ui.Painter, r ui.Rect) {
 		// Hairlines between segments, but beside the capsule.
 		for i := 1; i < n; i++ {
 			if d := float32(i) - at; d > -1 && d < 2 {
 				continue
 			}
 			x := r.X + inset + float32(i)*width
-			p.Fill(ui.Rect{X: x - 0.5, Y: r.Y + 6, W: 1, H: r.H - 12}, divider, 0)
+			painter.Fill(ui.Rect{X: x - 0.5, Y: r.Y + 6, W: 1, H: r.H - 12}, p.segmentDivider, 0)
 		}
 		pill := ui.Rect{X: r.X + inset + at*width, Y: r.Y + inset, W: width, H: r.H - 2*inset}
 		if !dark {
-			p.Shadow(pill, radius-1, 0, 0.5, 1, 0, ui.RGBA(0, 0, 0, 0.2))
-			p.Shadow(pill, radius-1, 0, 1, 3, 0, ui.RGBA(0, 0, 0, 0.06))
+			painter.Shadow(pill, radius-1, 0, 0.5, 1, 0, p.segmentShadow)
+			painter.Shadow(pill, radius-1, 0, 1, 3, 0, p.segmentShadowSoft)
 		}
-		p.Fill(pill, capsule, radius-1)
+		painter.Fill(pill, p.segmentCapsule, radius-1)
 	}).Children(func() {
 		for i, l := range labels {
 			seg := parts.Segment(i).Width(width).Height(height - 2*inset).Center().Radius(radius - 1)
 			if seg.Pressed() && i != *selected {
-				seg.Background(divider)
+				seg.Background(p.segmentDivider)
 			}
-			seg.Children(func() { ui.Text(c, l).FontSize(13).TextColor(t.Text).SingleLine() })
+			seg.Children(func() { ui.Text(c, l).FontSize(typeBody).TextColor(t.Text).SingleLine() })
 		}
 	})
 	return *selected != before
@@ -395,9 +480,9 @@ func (a *app) pageFoot(c *ui.Context, pg *paged, next func()) {
 	foot.Children(func() {
 		switch {
 		case pg.loading:
-			ui.Text(c, T("Loading…")).FontSize(12.5).TextColor(a.pal.muted)
+			ui.Text(c, T("Loading…")).FontSize(typeCaption).TextColor(a.pal.muted)
 		case pg.err != "":
-			ui.Text(c, pg.err).FontSize(12.5).TextColor(a.pal.muted)
+			ui.Text(c, pg.err).FontSize(typeCaption).TextColor(a.pal.muted)
 			if ui.Button(c.Key("retry"), T("Retry")).Clicked() {
 				next()
 			}

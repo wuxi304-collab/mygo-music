@@ -9,6 +9,7 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -62,7 +63,7 @@ func TestDesignD5Matrix(t *testing.T) {
 							t.Fatal(err)
 						}
 					case "signal":
-						if err := tt.Click("Open Signal"); err != nil {
+						if err := tt.Click("Show Playback Details"); err != nil {
 							t.Fatal(err)
 						}
 					case "lens":
@@ -146,6 +147,243 @@ func TestDesignD5Matrix(t *testing.T) {
 	}
 }
 
+// Supplemental captures cover the remediation's security, quality, failure,
+// disabled, unavailable and long-text states in both themes.
+func TestDesignSupplementalMatrix(t *testing.T) {
+	dir := framesDir(t)
+	defer i18n.SetLanguage(i18n.English)
+	states := []string{"plugins-installed", "plugins-community", "quality-lossless", "quality-high", "quality-standard", "quality-unknown", "lyrics-read-error", "last-source-disabled", "unavailable-track", "long-metadata"}
+	manifest := make([]d5Evidence, 0, len(states)*2)
+	for _, state := range states {
+		for _, theme := range []string{"light", "dark"} {
+			name := fmt.Sprintf("d5-%s-%s-1440x900", state, theme)
+			t.Run(name, func(t *testing.T) {
+				a := newTestApp()
+				view := a.view
+				anchor := ""
+				switch state {
+				case "plugins-installed", "plugins-community":
+					a.route = route{page: pagePlugins, src: "fake"}
+					if state == "plugins-installed" {
+						addOther(a)
+					} else {
+						a.route.id = communityTab
+					}
+					anchor = "Plugin Safety"
+				case "last-source-disabled":
+					a.route = route{page: pagePlugins, src: "fake"}
+					anchor = "Enable fake — last enabled source"
+				case "quality-lossless", "quality-high", "quality-standard", "quality-unknown":
+					a.pl.Cue([]music.Track{song("quality", "Declared Quality")})
+					if state != "quality-unknown" {
+						a.pl.SetStream(&music.Stream{Type: "flac", Quality: strings.TrimPrefix(state, "quality-")})
+					}
+					anchor = "Show Playback Details"
+				case "lyrics-read-error":
+					a.pl.Cue([]music.Track{song("lyrics", "Unreadable Words")})
+					a.pl.SetLyrics(lyrics.Build("[00:01.00]original words\n", ""))
+					a.pl.SetLyricsInfo(lyrics.Meta{Source: "song.lrc", Format: "LRC", Reason: "the source could not read them", Detail: "The source returned HTTP 403 while reading song.lrc"})
+					a.lyricTools = true
+					view = func(c *ui.Context) { a.lyricToolsDialog(c) }
+					anchor = "Lyric Details"
+				case "unavailable-track", "long-metadata":
+					tr := song("state", "Track State")
+					if state == "unavailable-track" {
+						tr.Unavailable = true
+					} else {
+						tr.Name = "A very long recording title that must remain inside the player and track list " + strings.Repeat("without hiding controls ", 8)
+						tr.Artists = []music.Artist{{Name: strings.Repeat("A long artist credit ", 12)}}
+					}
+					a.library.likedList = []music.Track{tr}
+					a.library.likedPaged.loaded = true
+					a.route = route{page: pageLiked, src: "fake"}
+					anchor = tr.Name
+				}
+				tt := ui.NewTesterWith(view, 1440, 900, ui.TesterOptions{Dark: theme == "dark"})
+				settled(tt)
+				if state == "last-source-disabled" {
+					tt.Scroll(1100, 700, 0, 800)
+					settled(tt)
+					explained := false
+					for _, node := range tt.AccessAll() {
+						if node.Role == ui.RoleSwitch && node.Disabled && node.Checked && node.Description != "" {
+							explained = true
+						}
+					}
+					if !explained {
+						t.Fatal("last-source switch has no disabled reason")
+					}
+				}
+				d5Geometry(t, tt, 1440, 900, anchor)
+				filename := name + ".png"
+				saveFrame(t, dir, filename, tt.Image())
+				data, err := os.ReadFile(filepath.Join(dir, filename))
+				if err != nil {
+					t.Fatal(err)
+				}
+				cfg, err := png.DecodeConfig(bytes.NewReader(data))
+				if err != nil {
+					t.Fatal(err)
+				}
+				sum := sha256.Sum256(data)
+				manifest = append(manifest, d5Evidence{Filename: filename, Surface: state, Theme: theme,
+					LogicalWidth: 1440, LogicalHeight: 900, PixelWidth: cfg.Width, PixelHeight: cfg.Height,
+					SHA256: hex.EncodeToString(sum[:]), TestName: t.Name(), GenerationTime: time.Now().UTC().Format(time.RFC3339Nano)})
+			})
+		}
+	}
+	if len(manifest) != len(states)*2 {
+		t.Fatalf("generated %d supplemental entries, want %d", len(manifest), len(states)*2)
+	}
+	data, err := json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	data = append(data, '\n')
+	if err := os.WriteFile(filepath.Join(dir, "d5-supplemental-manifest.json"), data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Headless raster coverage exercises 125% and 150% DPI without claiming a physical display test.
+func TestDesignDpiMatrix(t *testing.T) {
+	dir := framesDir(t)
+	defer i18n.SetLanguage(i18n.English)
+	manifest := make([]d5Evidence, 0, 3*2*2)
+	for _, surface := range []string{"home", "playback-stage", "signal"} {
+		for _, theme := range []string{"light", "dark"} {
+			for _, scale := range []float32{1.25, 1.5} {
+				name := fmt.Sprintf("d5-%s-%s-%gx-1440x900", surface, theme, scale)
+				t.Run(name, func(t *testing.T) {
+					a, view, anchor := d5Surface(t, surface)
+					tt := ui.NewTesterWith(view, 1440, 900, ui.TesterOptions{Dark: theme == "dark"})
+					tt.SetScale(scale)
+					settled(tt)
+					switch surface {
+					case "playback-stage":
+						if err := tt.Click("Stage"); err != nil {
+							t.Fatal(err)
+						}
+					case "signal":
+						if err := tt.Click("Show Playback Details"); err != nil {
+							t.Fatal(err)
+						}
+					}
+					settled(tt)
+					d5SurfaceState(t, a, tt, surface)
+					d5Geometry(t, tt, 1440, 900, anchor)
+					img := tt.Image()
+					wantWidth, wantHeight := int(1440*scale), int(900*scale)
+					if got := img.Bounds().Size(); got.X != wantWidth || got.Y != wantHeight {
+						t.Fatalf("image size %v, want %dx%d at %gx", got, wantWidth, wantHeight, scale)
+					}
+					filename := name + ".png"
+					saveFrame(t, dir, filename, img)
+					data, err := os.ReadFile(filepath.Join(dir, filename))
+					if err != nil {
+						t.Fatal(err)
+					}
+					cfg, err := png.DecodeConfig(bytes.NewReader(data))
+					if err != nil {
+						t.Fatal(err)
+					}
+					sum := sha256.Sum256(data)
+					manifest = append(manifest, d5Evidence{Filename: filename, Surface: surface, Theme: theme,
+						LogicalWidth: 1440, LogicalHeight: 900, PixelWidth: cfg.Width, PixelHeight: cfg.Height,
+						SHA256: hex.EncodeToString(sum[:]), TestName: t.Name(), GenerationTime: time.Now().UTC().Format(time.RFC3339Nano)})
+				})
+			}
+		}
+	}
+	data, err := json.MarshalIndent(manifest, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	data = append(data, '\n')
+	if err := os.WriteFile(filepath.Join(dir, "d5-dpi-manifest.json"), data, 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Target captures render the Chinese Local Home and Lab in both themes so
+// visual changes are compared against the supplied reference, not an empty Home.
+func TestDesignTargetFrames(t *testing.T) {
+	dir := framesDir(t)
+	defer i18n.SetLanguage(i18n.English)
+	i18n.SetLanguage(i18n.Chinese)
+	var evidence []d5Evidence
+	for _, surface := range []string{"home", "lab"} {
+		for _, theme := range []string{"light", "dark"} {
+			sizes := []d5Size{{1672, 941}, {1440, 900}}
+			if surface == "lab" {
+				sizes[0] = d5Size{1448, 1086}
+			}
+			for _, size := range sizes {
+				name := fmt.Sprintf("target-%s-%s-%dx%d", surface, theme, size.width, size.height)
+				t.Run(name, func(t *testing.T) {
+					a := localApp(t)
+					a.account = &music.Account{ID: "1", Name: "Alex"}
+					tracks := framesTracks(a)
+					for i := range tracks {
+						tracks[i].Source = local.ID
+					}
+					added := make([]music.Track, 5)
+					for i := range added {
+						added[i] = tracks[i]
+						added[i].Source = local.ID
+						added[i].Album.ID = fmt.Sprintf("target-album-%d", i+1)
+						added[i].Album.Name = []string{"Polar Night", "Blue Hour", "After the Rain", "Northbound", "Still Water"}[i]
+						added[i].Album.Artists = tracks[i].Artists
+					}
+					a.library.home = &music.Browse{Sections: []music.Section{
+						{Title: T("Recently Added"), Tracks: added},
+						{Title: T("Featured Albums")},
+					}}
+					a.library.recent = added
+					a.pl.Cue(tracks)
+					a.pl.SetStream(&music.Stream{Type: "flac", Quality: "lossless"})
+					a.pl.SetLyrics(lyrics.Build("[00:01.00]First line\n[00:02.00]Second line", ""))
+					a.pl.Hold(75 * time.Second)
+					view, anchor := a.view, T("Continue Listening")
+					if surface == "lab" {
+						a.settingsPage = "experiments"
+						a.settings.Smoke, a.settings.GrowFromCover = true, false
+						a.settings.LyricsStage = true
+						view, anchor = a.settingsView, T("Demo Preview")
+					}
+					tt := ui.NewTesterWith(view, size.width, size.height, ui.TesterOptions{Dark: theme == "dark"})
+					settled(tt)
+					d5Geometry(t, tt, size.width, size.height, anchor)
+					filename := name + ".png"
+					saveFrame(t, dir, filename, tt.Image())
+					data, err := os.ReadFile(filepath.Join(dir, filename))
+					if err != nil {
+						t.Fatal(err)
+					}
+					cfg, err := png.DecodeConfig(bytes.NewReader(data))
+					if err != nil {
+						t.Fatal(err)
+					}
+					sum := sha256.Sum256(data)
+					evidence = append(evidence, d5Evidence{Filename: filename, Surface: surface, Theme: theme,
+						LogicalWidth: size.width, LogicalHeight: size.height, PixelWidth: cfg.Width, PixelHeight: cfg.Height,
+						SHA256: hex.EncodeToString(sum[:]), TestName: t.Name(), GenerationTime: time.Now().UTC().Format(time.RFC3339Nano)})
+				})
+			}
+		}
+	}
+	if len(evidence) != 8 {
+		t.Fatalf("captured %d target surfaces, want 8", len(evidence))
+	}
+	data, err := json.MarshalIndent(evidence, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "target-manifest.json"), append(data, '\n'), 0o600); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func d5Surface(t *testing.T, surface string) (*app, func(*ui.Context), string) {
 	t.Helper()
 	switch surface {
@@ -160,9 +398,10 @@ func d5Surface(t *testing.T, surface string) (*app, func(*ui.Context), string) {
 		a.liked = map[string]bool{"1": true}
 		a.pl.Cue(tracks)
 		a.pl.SetLyrics(nil)
+		a.pl.SetStream(&music.Stream{Type: "flac", Quality: "lossless"})
 		a.pl.Seek(75 * time.Second)
 		if surface == "signal" {
-			return a, a.view, "Signal Fields"
+			return a, a.view, "Show Playback Details"
 		}
 		return a, a.view, "Continue Listening"
 	case "song-list":
@@ -252,7 +491,11 @@ func d5Geometry(t *testing.T, tt *ui.Tester, width, height int, anchor string) {
 		t.Fatalf("missing substantive element %q", anchor)
 	}
 	r := info.Bounds
-	if info.Offscreen || r.W < 40 || r.H < 12 || r.X < -0.5 || r.Y < -0.5 || r.X+r.W > float32(width)+0.5 || r.Y+r.H > float32(height)+0.5 {
+	minWidth, minHeight := float32(40), float32(12)
+	if info.Role == ui.RoleSwitch {
+		minWidth, minHeight = 32, 20
+	}
+	if info.Offscreen || r.W < minWidth || r.H < minHeight || r.X < -0.5 || r.Y < -0.5 || r.X+r.W > float32(width)+0.5 || r.Y+r.H > float32(height)+0.5 {
 		t.Fatalf("substantive element %q is not visibly inside %dx%d: %+v", anchor, width, height, info)
 	}
 	img := tt.Image()

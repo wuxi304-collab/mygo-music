@@ -47,7 +47,13 @@ func (a *app) scrubber(c *ui.Context, st *scrubState, track, fill ui.Color, heig
 		return false
 	})
 	pressed := st.held
+	canceled := s.PressCanceled()
+	if canceled {
+		st.held, st.active = false, false
+		st.v = pl.Position().Seconds()
+	}
 	switch {
+	case canceled:
 	case pressed:
 		st.active = true
 	case st.active:
@@ -332,8 +338,11 @@ func (a *app) volumeSlider(c *ui.Context, color, track ui.Color, width float32) 
 }
 
 // transport is the row of controls: shuffle, previous, play, next, repeat.
+// Nothing in the queue, previous, play and next do nothing, so they show
+// disabled rather than as controls that ignore a click.
 func (a *app) transport(c *ui.Context, color, dim, on ui.Color, size float32) {
 	pl := a.pl
+	idle := pl.Current() == nil && len(pl.Queue()) == 0
 	ui.Row(c).Gap(size * 0.5).AlignItems(ui.Center).Justify(ui.Center).Children(func() {
 		shuffle := dim
 		if pl.Shuffle() {
@@ -342,13 +351,21 @@ func (a *app) transport(c *ui.Context, color, dim, on ui.Color, size float32) {
 		if iconButton(c.Key("shuffle"), iconShuffle, size*0.62, shuffle, T("Shuffle")).Clicked() {
 			pl.ToggleShuffle()
 		}
-		if iconButton(c.Key("prev"), iconPrev, size*0.85, color, T("Previous")).Clicked() {
+		prev := iconButton(c.Key("prev"), iconPrev, size*0.85, color, T("Previous"))
+		play := playButton(c.Key("play"), pl.Playing(), size*1.25, color)
+		next := iconButton(c.Key("next"), iconNext, size*0.85, color, T("Next"))
+		for _, b := range []ui.Element{prev, play, next} {
+			if idle {
+				b.Disabled(true).Opacity(0.35)
+			}
+		}
+		if prev.Clicked() {
 			pl.Prev()
 		}
-		if playButton(c.Key("play"), pl.Playing(), size*1.25, color).Clicked() {
+		if play.Clicked() {
 			pl.TogglePlay()
 		}
-		if iconButton(c.Key("next"), iconNext, size*0.85, color, T("Next")).Clicked() {
+		if next.Clicked() {
 			pl.Next()
 		}
 		repeat, ricon := dim, iconRepeat
@@ -369,7 +386,7 @@ func (a *app) transport(c *ui.Context, color, dim, on ui.Color, size float32) {
 func (a *app) playerBar(c *ui.Context) {
 	p := a.pal
 	pl := a.pl
-	tr := pl.Current()
+	tr := a.displayTrack(pl.Current())
 	a.tickTimes(c)
 	// Over the foot of the page: while content is under it, its edge frosts
 	// it, with a hairline along the top.
@@ -377,18 +394,22 @@ func (a *app) playerBar(c *ui.Context) {
 		Material(glass.ScrollEdge{Hard: true, Bottom: true, Background: p.bg})
 	edge.Opacity(edgeShown(edge, a.underBottom))
 	// The controls keep the middle, between sides that share what is left:
-	// narrower, the middle gives up to 140 DIPs, and what plays keeps room
+	// narrower, the middle gives up to 160 DIPs, and what plays keeps room
 	// for its cover, some of its title and its heart.
-	const controls = 4*32 + 3*4 // signal, lyrics, queue and the speaker
-	ui.Row(c).Absolute().Left(0).Right(0).Bottom(0).Height(playerBarHeight).PaddingX(20).Gap(20).AlignItems(ui.Center).Children(func() {
-		// What plays.
-		ui.Row(c).Grow(1).Basis(0).MinWidth(150).Children(func() {
+	// The right group reserves room for the quality badge, which is one
+	// icon until there is a measurement, and three 40-DIP controls, so
+	// compact windows never squeeze their targets.
+	const controls = 3 * 40
+	ui.Row(c).Absolute().Left(0).Right(0).Bottom(0).Height(playerBarHeight).PaddingX(space5).Gap(space5).AlignItems(ui.Center).Children(func() {
+		// What plays. Narrow, the title keeps room for a few characters
+		// rather than going to an ellipsis after the cover.
+		ui.Row(c).Grow(1).Basis(0).MinWidth(170).Children(func() {
 			if tr == nil {
 				ui.Row(c).Gap(12).AlignItems(ui.Center).Children(func() {
-					ui.Box(c).Size(48, 48).Radius(8).Background(p.hover).Center().Children(func() {
+					ui.Box(c).Size(48, 48).Radius(radiusControl).Background(p.hover).Center().Children(func() {
 						ui.Icon(c, iconWave).Size(18, 18).TextColor(p.muted)
 					})
-					ui.Text(c, T("Not Playing")).FontSize(13).TextColor(p.muted)
+					ui.Text(c, T("Not Playing")).FontSize(typeBody).TextColor(p.muted)
 				})
 				return
 			}
@@ -407,14 +428,14 @@ func (a *app) playerBar(c *ui.Context) {
 				mini.Children(func() {
 					a.cover(c, tr.Album.ImageURL, 120, 48, npFromRadius).Shadow(0, 2, 8, 0, p.cardShade)
 					if hovered {
-						ui.Box(c).Absolute().Top(0).Left(0).Right(0).Bottom(0).Radius(8).Center().
+						ui.Box(c).Absolute().Top(0).Left(0).Right(0).Bottom(0).Radius(radiusControl).Center().
 							Background(ui.RGBA(0, 0, 0, 0.35)).TextColor(ui.RGB(255, 255, 255)).Children(func() {
 							ui.Icon(c, iconDown).Size(18, 18).Rotate(180)
 						})
 					}
 				})
 				ui.Column(c).Shrink(1).MinWidth(0).Gap(3).Children(func() {
-					ui.Text(c, tr.Name).FontSize(13.5).FontWeight(600).SingleLine()
+					ui.Text(c, tr.Name).FontSize(typeBody).FontWeight(weightSemibold).SingleLine()
 					// What it is waiting on shows in place of the artists.
 					var sub string
 					color := p.muted
@@ -422,17 +443,17 @@ func (a *app) playerBar(c *ui.Context) {
 					case pl.Loading():
 						sub = T("Buffering…")
 					case pl.Err() != "":
-						sub, color = pl.Err(), p.accent
+						sub, color = T("This song can't play right now"), p.accent
 					case pl.OutputErr() != "":
 						// The song plays, and nothing is heard: the output
 						// device did not open, and the position runs on
 						// over silence.
-						sub, color = Tf("No sound: %s", pl.OutputErr()), p.accent
+						sub, color = T("Sound output isn't working. Check your speakers or headphones."), p.accent
 					}
 					if sub == "" {
-						a.artistLinks(c, tr, p.muted, p.text).FontSize(12).SingleLine()
+						a.artistLinks(c, tr, p.muted, p.text).FontSize(typeCaption).SingleLine()
 					} else {
-						ui.Text(c, sub).FontSize(12).TextColor(color).SingleLine()
+						ui.Text(c, sub).FontSize(typeCaption).TextColor(color).SingleLine()
 					}
 				})
 			})
@@ -443,18 +464,18 @@ func (a *app) playerBar(c *ui.Context) {
 		})
 
 		// Controls over the progress.
-		ui.Column(c).Width(440).Shrink(1).MinWidth(300).Gap(0).AlignItems(ui.Stretch).Children(func() {
+		ui.Column(c).Width(440).Shrink(1).MinWidth(280).Gap(0).AlignItems(ui.Stretch).Children(func() {
 			a.transport(c, p.text, p.muted, p.accent, 18)
 			ui.Row(c).Gap(10).AlignItems(ui.Center).Margin(-4, 0, 0, 0).Children(func() {
-				ui.Text(c, clock(pl.Position())).FontSize(10.5).FontFeatures("tnum").TextColor(p.faint).Width(34).TextAlign(ui.End)
+				ui.Text(c, clock(pl.Position())).FontSize(typeMicro).FontFeatures("tnum").TextColor(p.faint).Width(38).TextAlign(ui.End)
 				a.scrubber(c.Key("bar-scrub"), &a.barScrub, p.press, p.text.Alpha(0.75), 40, p.accent).Grow(1)
-				ui.Text(c, clock(pl.Duration())).FontSize(10.5).FontFeatures("tnum").TextColor(p.faint).Width(34)
+				ui.Text(c, clock(pl.Duration())).FontSize(typeMicro).FontFeatures("tnum").TextColor(p.faint).Width(38)
 			})
 		})
 
 		// Lyrics, queue, measured output and volume.
-		ui.Row(c).Grow(1).Basis(0).MinWidth(controls).Justify(ui.End).AlignItems(ui.Center).Gap(4).Children(func() {
-			a.signalButton(c)
+		ui.Row(c).Grow(1).Basis(0).MinWidth(controls + 56).Justify(ui.End).AlignItems(ui.Center).Gap(space1).Children(func() {
+			a.qualityBadge(c, pl.Stream(), p.accent, false)
 			lyr := p.muted
 			if a.nowPlaying {
 				lyr = p.accent

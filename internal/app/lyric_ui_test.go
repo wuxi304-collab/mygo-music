@@ -27,15 +27,62 @@ func TestLyricOffsetShiftsWords(t *testing.T) {
 	}
 }
 
-// A source's short reason is shown in the listener's language, and one the
-// app does not know is kept rather than replaced with a blank.
+// A source's known short reason is shown in the listener's language, while an
+// unknown parser message stays out of the ordinary lyric view.
 func TestLyricReasonShown(t *testing.T) {
 	defer i18n.SetLanguage(i18n.English)
-	if got := lyricReason("no timed lines"); got != "No timed lines" {
-		t.Errorf("reason %q", got)
+	if got := lyricReason("no timed lines"); got == "" {
+		t.Errorf("known reason became %q", got)
 	}
-	if got := lyricReason("something new"); !strings.Contains(got, "something new") {
-		t.Errorf("unknown reason became %q", got)
+	if got := lyricReason("something new"); got != "Lyrics are temporarily unavailable" {
+		t.Errorf("unknown reason leaked into the ordinary view as %q", got)
+	}
+}
+
+// Empty lyrics are not called instrumental, and an unfinished lookup stays unknown.
+func TestLyricStatusDoesNotInferInstrumental(t *testing.T) {
+	defer i18n.SetLanguage(i18n.English)
+	if got := lyricStatus(lyrics.Meta{}, false, false); got != "Not checked" {
+		t.Fatalf("unfinished lookup: %q", got)
+	}
+	if got := lyricStatus(lyrics.Meta{}, true, false); got != "No lyrics found" {
+		t.Fatalf("empty lookup: %q", got)
+	}
+	if got := lyricStatus(lyrics.Meta{Reason: "instrumental"}, true, false); got != "Instrumental" {
+		t.Fatalf("explicit instrumental: %q", got)
+	}
+	if lyricReason("the file could not be read") == lyricReason("the source answered no lyrics") {
+		t.Fatal("read failure and missing lyrics have the same explanation")
+	}
+}
+
+// Lyrics Tools exposes source provenance, parser detail and a reason for disabled Apply.
+func TestLyricToolsShowProvenanceAndApplyReason(t *testing.T) {
+	defer i18n.SetLanguage(i18n.English)
+	a := newTestApp()
+	a.pl.Cue(framesTracks(a))
+	a.pl.SetLyrics(lyrics.Build("[00:01.00]words\n", ""))
+	a.pl.SetLyricsInfo(lyrics.Meta{Source: "song.lrc", Format: "LRC", Reason: "the source could not read them", Detail: "service said 403"})
+	a.lyricTools = true
+	tt := ui.NewTester(func(c *ui.Context) { a.lyricToolsDialog(c) }, 1180, 780)
+	settled(tt)
+	if _, ok := tt.AccessByRole(ui.RoleRegion, "Lyric Details"); !ok {
+		t.Fatal("lyric provenance region is missing")
+	}
+	for _, text := range []string{"song.lrc", "LRC", "service said 403"} {
+		if _, ok := tt.Find(text); !ok {
+			t.Fatalf("lyric provenance is missing %q", text)
+		}
+	}
+	if err := tt.Click("Edit Current Line"); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	a.openLyricDraft()
+	tt.Frame()
+	apply, ok := tt.AccessByRole(ui.RoleButton, "Apply to This Playback")
+	if !ok || apply.Description != "Edit a line before applying" {
+		t.Fatalf("disabled apply has no visible reason: %+v present=%v", apply, ok)
 	}
 }
 

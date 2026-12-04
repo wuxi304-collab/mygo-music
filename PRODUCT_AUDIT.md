@@ -67,7 +67,7 @@ The request requires causes to be separated before any bulk download. The old co
 | Data association is wrong | Album images are taken from the first track with art (`finishAlbum`), track images from their own entry | Not a known defect; album-level sharing is intentional |
 | Online artwork was never fetched | Vault count of tracks without art; enrichment artwork task | Available via **Find Missing Covers** |
 
-What cannot be concluded here: the user's actual library index lives in the app data directory, outside this project, so this audit does not claim a count or a percentage. The Vault now produces that count locally and honestly. It is a read-only measurement; no music file is modified.
+Current-tree follow-up, measured on 2026-11-30: the installed version-5 index holds 307 tracks (238 FLAC, 50 MP3, 19 M4A). Of these, 301 have a cover or sidecar reference and six have neither; every referenced cache/sidecar file exists. All 307 existing records have blank `CoverSource` and `Format`, so this installed index cannot yet classify them. An isolated scan into a temporary cache re-read all 307 tracks and classified **301 embedded, 0 sidecar, 6 none, 0 unreadable, 0 unrecorded**. The six confirmed coverless files are 胡歌 — 逍遥叹, Disney/Shakira — Zoo, ZxKAI&SLXUGHTER — NO BATIDÃO (Explicit), 山内惠介 — この世は祭り, 拾光里 — 一直下雨的星期天 (拾光里Remix), and 松原健之 — 愛が泣く 日本海. The scan verified all 835 source files unchanged in size and modification time. This separates absent artwork from extraction failure; native display-time decoding still requires screenshot verification and is not claimed here.
 
 Also fixed: an older index without provenance is re-read once on the next scan (the same path already used when a kept cover file is gone), so the explanation arrives without discarding stable track IDs.
 
@@ -128,3 +128,16 @@ The repository already contains strong evidence documents (`RELEASE_ACCEPTANCE.m
 ## 10. Rollback
 
 Every phase is a separate commit on `musme/2.0`. `git checkout <phase>^` restores the previous phase. The audited starting point is `b295dba` plus the pre-existing uncommitted changes, which are preserved rather than rewritten.
+
+## 11. Current-tree follow-up (2026-11-30)
+
+| Check | Result |
+|---|---|
+| New files while running | Recursive folder watches coalesce filesystem hints into one rescan. A native temporary-file probe changed Home from 307 → 308 → 307 without a manual rescan; the probe file and its ghost index record were removed afterward. |
+| Selected-state contrast | The light Copper accent measured 3.98:1 on the selected surface. A separate `onSelection` token now preserves the action accent while keeping selected text at or above 4.5:1 in light, dark and adaptive palettes. |
+| Idle repaint regressions | Home, catalog pages with breadcrumbs, Now Playing, retro players, suspension and the static Lab preview have deterministic requested-frame tests. Album Adaptive verifies that a track change settles without another repaint loop. These tests do not measure GPU frame cost. |
+| Automatic queue lifecycle | A track deleted before the refreshed snapshot no longer blocks automatic enrichment forever. `TestAutomaticEnrichmentPrunesOnlyTracksMissingAtRefreshStart` proves only IDs already pending when the refresh began are pruned; IDs discovered during the refresh remain queued. |
+| Customer-visible technical noise | Sign-in failures, lyric import/save/load/apply/export failures, saved draft paths, ordinary library-update status, lyric-tool explanations and caption-model descriptions now use customer language. Raw sign-in and lyric-workbench errors stay in logs; explicit quality, source and security details remain available. Three focused regression tests passed with `-count=5`. |
+| Verification after these changes | `go test ./internal/...`, `go tool mygo vet .` and `git diff --check` pass. The Windows/amd64 dev binary was rebuilt and restarted; native Music Library and expanded update options were inspected with the real 307-track library. Playback was left paused. |
+| Verification | `go test ./internal/...`, new targeted tests with `-count=5`, and `go tool mygo vet .` pass. The Windows/amd64 test binary was rebuilt and the native Home/Lab surfaces were reopened successfully. |
+| Remaining limits | Native `MYGO_FRAME_STATS` capture for the new surfaces, race testing (no cgo/gcc toolchain), candidate pickers, full-track waveform peaks, and the earlier unexplained one-time empty-window observation remain open. |

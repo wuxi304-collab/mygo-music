@@ -2,7 +2,6 @@ package app
 
 import (
 	"slices"
-	"time"
 
 	"github.com/egoist/mygo/ui"
 
@@ -43,23 +42,23 @@ func (a *app) queueDrawerView(c *ui.Context) {
 	for row, index := range order {
 		rows[row].index = -1
 		if index >= 0 && index < len(queue) {
-			rows[row] = drawerRow{index: index, track: queue[index], key: queueTrackKey(&queue[index])}
+			rows[row] = drawerRow{index: index, track: *a.displayTrack(&queue[index]), key: queueTrackKey(&queue[index])}
 		}
 	}
 	ui.DialogBase(c.Key("queue-drawer"), &a.queueOpen, func(backdrop, panel ui.Element) {
 		w, _ := c.Size()
 		backdrop.Background(ui.RGBA(0, 0, 0, 0.28))
 		panel.Absolute().Right(12).Top(12).Bottom(12).Width(min(400, w-24)).Padding(18).Gap(14).
-			Background(p.surface).Border(1, p.hairline).Radius(16).
+			Background(p.surface).Border(1, p.hairline).Radius(radiusHero).
 			Shadow(0, 18, 48, -12, ui.RGBA(0, 0, 0, 0.32))
 		if !a.reducedMotion(c) {
-			animation := ui.Animation{Duration: 220 * time.Millisecond}
+			animation := ui.Animation{Duration: motionDrawerDuration}
 			panel.Transition(ui.ElementTransition{Animation: &animation, Enter: &ui.Motion{XPercent: 8, Opacity: 0}, Exit: &ui.Motion{XPercent: 5, Opacity: 0}})
 		}
 		ui.Row(c).AlignItems(ui.Center).Gap(10).Children(func() {
 			ui.Column(c).Grow(1).Gap(2).Children(func() {
-				ui.Text(c, T("Queue")).FontSize(20).FontWeight(750)
-				ui.Text(c, i18n.Songs(len(order))).FontSize(12).TextColor(p.muted)
+				ui.Text(c, T("Queue")).FontSize(typeSection).FontWeight(weightBold)
+				ui.Text(c, i18n.Songs(len(order))).FontSize(typeCaption).TextColor(p.muted)
 			})
 			if pillButton(c.Key("close-queue"), iconX, T("Close"), p.hover, p.text).Clicked() {
 				a.queueOpen = false
@@ -90,7 +89,7 @@ func (a *app) queueDrawerView(c *ui.Context) {
 			index := rows[row].index
 			tr := &rows[row].track
 			playing := row == at
-			item := ui.ButtonBase(c.Key(queueButtonKey{queueTrackKey(tr)})).Height(58).PaddingX(8).Gap(11).Radius(10).AlignItems(ui.Center).FocusRing(false).Label(tr.Name).
+			item := ui.ButtonBase(c.Key(queueButtonKey{queueTrackKey(tr)})).Height(trackRowH).PaddingX(8).Gap(11).Radius(radiusControl).AlignItems(ui.Center).FocusRing(false).Label(tr.Name).
 				ContextMenu(a.queuedSongItems(tr, index, row))
 			if playing {
 				item.Background(p.accent.Alpha(0.12))
@@ -101,10 +100,13 @@ func (a *app) queueDrawerView(c *ui.Context) {
 				item.Opacity(0.45)
 			}
 			item.Children(func() {
+				if playing {
+					ui.Box(c).Absolute().Left(1).Top(17).Size(3, 18).Radius(2).Background(p.accent)
+				}
 				a.cover(c, tr.Album.ImageURL, 84, 40, 6)
 				ui.Column(c).Grow(1).MinWidth(0).Gap(3).Children(func() {
-					ui.Text(c, tr.Name).FontSize(13.5).FontWeight(600).SingleLine()
-					ui.Text(c, tr.ArtistNames()).FontSize(12).TextColor(p.muted).SingleLine()
+					ui.Text(c, tr.Name).FontSize(typeBody).FontWeight(weightSemibold).SingleLine()
+					ui.Text(c, tr.ArtistNames()).FontSize(typeCaption).TextColor(p.muted).SingleLine()
 				})
 				if playing {
 					ui.Icon(c, iconVolume).Size(14, 14).TextColor(p.accent)
@@ -115,7 +117,7 @@ func (a *app) queueDrawerView(c *ui.Context) {
 			}
 		}).Grow(1).MinHeight(0).Gap(3)
 		ui.Row(c).AlignItems(ui.Center).Gap(10).Children(func() {
-			ui.Text(c, T("Right-click a song for queue actions.")).FontSize(11.5).TextColor(p.muted).Grow(1).Shrink(1)
+			ui.Text(c, T("Right-click a song for queue actions.")).FontSize(typeCaption).TextColor(p.muted).Grow(1).Shrink(1)
 			clear := pillButton(c.Key("clear-upcoming"), iconTrash, T("Clear Upcoming"), p.hover, p.text)
 			if at < 0 || at+1 >= len(order) {
 				clear.Disabled(true).Opacity(0.45)

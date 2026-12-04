@@ -23,6 +23,8 @@ import (
 //
 //	TrackID         the logical track: what likes, playlists and history name.
 //	                Made once and never changed.
+//	UUID            the canonical RFC 4122 identity used by enrichment. It is
+//	                separate from TrackID and follows the same logical track.
 //	RecordingID     which recording it is, from what the tags say. Advisory:
 //	                it groups, it never merges. Two rips of one song share it
 //	                and are still two tracks.
@@ -62,6 +64,17 @@ func newTrackID() string {
 		panic(fmt.Sprintf("local: no randomness for a track ID: %v", err))
 	}
 	return hex.EncodeToString(b[:])
+}
+
+func newUUID() string {
+	var b [16]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		panic(fmt.Sprintf("local: no randomness for a canonical UUID: %v", err))
+	}
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("%08x-%04x-%04x-%04x-%012x",
+		b[:4], b[4:6], b[6:8], b[8:10], b[10:])
 }
 
 // sampleHash reads a file's start, middle and end, and hashes them with where
@@ -139,6 +152,7 @@ func fold(s string) string {
 // scans and across a file being read again.
 type identity struct {
 	ID          string `json:"id,omitempty"`
+	UUID        string `json:"uuid,omitempty"`
 	RecordingID string `json:"recordingId,omitempty"`
 	FileID      string `json:"fileId,omitempty"`
 	SampleHash  string `json:"sampleHash,omitempty"`
@@ -155,9 +169,13 @@ type identity struct {
 // changed.
 func carryIdentity(e *entry, was *entry) {
 	e.ID = was.ID
+	e.UUID = was.UUID
 	e.RecordingID = was.RecordingID
 	e.Version = was.Version
 	e.LegacyID = was.LegacyID
+	if e.Added == 0 {
+		e.Added = was.Added
+	}
 	// A file whose tags now say it is a different recording is recorded as
 	// another version of the same track, not merged into it silently.
 	if now := recordingID(e); now != "" && was.RecordingID != "" && now != was.RecordingID {

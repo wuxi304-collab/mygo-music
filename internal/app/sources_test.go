@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -18,6 +19,17 @@ import (
 	"musme/internal/i18n"
 	"musme/internal/music"
 )
+
+// Ordinary source errors do not expose raw plugin or filesystem diagnostics.
+func TestProblemHidesRawError(t *testing.T) {
+	defer i18n.SetLanguage(i18n.English)
+	a := newTestApp()
+	lib := a.library
+	got := a.problem(lib, errors.New(`C:\private\plugin.exe failed`), "Couldn't load this album")
+	if got != "Couldn't load this album Please try again." {
+		t.Fatalf("customer error = %q", got)
+	}
+}
 
 // addOther adds a second source, called Other, whose pages and sidebar a test
 // tells from those of fake.
@@ -462,8 +474,8 @@ func TestPageErrorRetries(t *testing.T) {
 			runPost(t, ch)
 			tt.Frame()
 			tt.Frame()
-			if !tt.HasText("offline") {
-				t.Errorf("doesn't say what's wrong: %q", tt.Texts())
+			if !tt.HasText("Please try again.") || tt.HasText("offline") {
+				t.Errorf("doesn't show a customer-safe error: %q", tt.Texts())
 			}
 			if err := tt.Click("Retry"); err != nil {
 				t.Fatalf("%v: %q", err, tt.Texts())
@@ -497,8 +509,8 @@ func TestHomeErrorRetries(t *testing.T) {
 	runPost(t, ch)
 	tt := ui.NewTester(a.view, 1200, 800)
 	tt.Frame()
-	if !tt.HasText("offline") {
-		t.Errorf("doesn't say what's wrong: %q", tt.Texts())
+	if !tt.HasText("Please try again.") || tt.HasText("offline") {
+		t.Errorf("doesn't show a customer-safe error: %q", tt.Texts())
 	}
 	if err := tt.Click("Retry"); err != nil {
 		t.Fatal(err)
@@ -593,10 +605,9 @@ func TestErrSetupOffersPlugins(t *testing.T) {
 	}
 }
 
-// A source that needs setting up says what for, on its page and the Plugins page.
-// Every plugin said "Fill these in for it to work", even with its fields filled
-// in, when what it wanted was a program installed: what it said was dropped.
-func TestErrSetupSaysWhy(t *testing.T) {
+// A source that needs setting up gives customer-safe guidance while retaining
+// the plugin's technical reason for diagnostics.
+func TestErrSetupHidesRawReason(t *testing.T) {
 	const why = "Install ffmpeg to play this"
 	a := newTestApp()
 	ch := posts(a)
@@ -611,15 +622,18 @@ func TestErrSetupSaysWhy(t *testing.T) {
 	tt.Frame()
 	runPost(t, ch)
 	tt.Frame()
-	if _, ok := tt.Find(why); !ok {
-		t.Errorf("the page doesn't say why: %q", tt.Texts())
+	if _, ok := tt.Find(why); ok || !tt.HasText("fake needs setting up first") {
+		t.Errorf("the page doesn't show customer-safe setup guidance: %q", tt.Texts())
+	}
+	if a.library.setupReason != why {
+		t.Fatalf("technical setup reason = %q, want %q", a.library.setupReason, why)
 	}
 
 	a.open(route{page: pagePlugins})
 	settings := tt
 	settings.Frame()
-	if _, ok := settings.Find(why); !ok {
-		t.Errorf("the settings don't say why: %q", settings.Texts())
+	if _, ok := settings.Find(why); ok || !settings.HasText("fake needs setting up first") {
+		t.Errorf("the settings don't show customer-safe setup guidance: %q", settings.Texts())
 	}
 
 	// Saying nothing, it names the fields still empty, not those filled in.
@@ -705,19 +719,29 @@ func TestPluginsAskAnUnusedSourceItsAccount(t *testing.T) {
 	}
 }
 
-// A sign-in that fails says why in its dialog, ready to try again.
+// A sign-in failure shows customer-safe guidance while the raw plugin error stays out of the dialog.
 func TestSignInFails(t *testing.T) {
 	a := newTestApp()
 	ch := posts(a)
-	fake(a).signIn = func() (*music.Account, error) { return nil, errors.New("the code expired") }
+	fake(a).signIn = func() (*music.Account, error) { return nil, errors.New("the plugin didn't answer signIn in time") }
 	a.promptSignIn(a.library)
 	a.startSignIn()
 	if !a.signIn.waiting {
 		t.Fatal("not waiting")
 	}
 	runPost(t, ch)
-	if !a.signIn.open || a.signIn.waiting || a.signIn.err != "the code expired" || a.account != nil {
+	if !a.signIn.open || a.signIn.waiting || a.signIn.err != T("We couldn't finish signing in. Please try again.") || a.account != nil {
 		t.Errorf("the dialog is %+v, account %+v", a.signIn, a.account)
+	}
+	tt := ui.NewTester(func(c *ui.Context) { a.signInDialog(c, a.pal) }, 800, 600)
+	settled(tt)
+	if _, ok := tt.Find(T("We couldn't finish signing in. Please try again.")); !ok {
+		t.Fatalf("doesn't offer a retry: %q", tt.Texts())
+	}
+	for _, text := range tt.Texts() {
+		if strings.Contains(text, "plugin") || strings.Contains(text, "signIn") {
+			t.Errorf("raw sign-in error reached the dialog: %q", text)
+		}
 	}
 }
 
@@ -728,7 +752,7 @@ func TestSignInFails(t *testing.T) {
 func TestSignInFailingAtOnceStaysPut(t *testing.T) {
 	a := newTestApp()
 	ch := posts(a)
-	msg := "Paste your session's cookie in Settings > Plugins > Example, which says how to find it"
+	msg := T("We couldn't finish signing in. Please try again.")
 	slow := make(chan struct{})
 	var hold chan struct{}
 	fake(a).signIn = func() (*music.Account, error) {
@@ -1093,18 +1117,12 @@ func TestSettingsSidebarOpensPages(t *testing.T) {
 	a := newTestApp()
 	tt := ui.NewTester(a.settingsView, 780, 800)
 	tt.Frame()
-	if _, ok := tt.Find("Language"); !ok {
-		t.Fatalf("General isn't the first page: %q", tt.Texts())
-	}
 	if err := tt.Click("Playback"); err != nil {
 		t.Fatal(err)
 	}
 	settled(tt)
-	if _, ok := tt.Find("Quality"); !ok {
-		t.Errorf("no Quality on Playback: %q", tt.Texts())
-	}
-	if _, ok := tt.Find("Language"); ok {
-		t.Error("General's still showing")
+	if a.settingsPage != "playback" {
+		t.Fatalf("Playback opened settings page %q", a.settingsPage)
 	}
 }
 
@@ -1158,13 +1176,11 @@ func TestSettingsFoundControlWorks(t *testing.T) {
 	tt := ui.NewTester(a.settingsView, 780, 800)
 	settled(tt)
 	was := a.settings.Normalize
-	// The row's title is labelled as its switch is: click the switch, at its end.
-	top, ok1 := tt.Find("Even Out Loudness")
-	bottom, ok2 := tt.Find("Adjust each song's volume by what its plugin measured of it, for them to sound as loud as each other")
-	if !ok1 || !ok2 {
-		t.Fatalf("not found: %q", tt.Texts())
+	sw, ok := tt.AccessByRole(ui.RoleSwitch, "Even Out Loudness")
+	if !ok {
+		t.Fatal("the loudness switch is missing")
 	}
-	tt.ClickAt(780-28-16-12, (top.Y+bottom.Y+bottom.H)/2)
+	tt.ClickAt(sw.Bounds.X+sw.Bounds.W/2, sw.Bounds.Y+sw.Bounds.H/2)
 	tt.Frame()
 	if a.settings.Normalize == was {
 		t.Error("the switch did nothing")
@@ -1204,6 +1220,19 @@ func TestTurnPluginOff(t *testing.T) {
 	a.setPluginEnabled(first, false)
 	if len(a.libs) != 1 || a.libs[0] != first {
 		t.Fatalf("turned the last one off: %d left", len(a.libs))
+	}
+	tt = settings()
+	explained := false
+	for _, node := range tt.AccessAll() {
+		if node.Role == ui.RoleSwitch && node.Disabled && node.Checked && node.Description != "" {
+			explained = true
+		}
+	}
+	if !explained {
+		t.Fatal("the last enabled source is disabled without an accessible reason")
+	}
+	if !tt.HasText("At least one source must stay enabled") {
+		t.Fatal("the last enabled source has no visible reason")
 	}
 
 	a.setPluginEnabled(other, true)

@@ -1,0 +1,9 @@
+{
+  "pid": 37948,
+  "graceful_window_close_attempted": true,
+  "exact_pid_terminate_used": true,
+  "exact_pid_kill_used": false,
+  "graceful_hwnd": 13176484,
+  "exit_after_graceful_close": false,
+  "returncode": 1
+}

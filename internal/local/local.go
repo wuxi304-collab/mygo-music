@@ -22,6 +22,7 @@ import (
 	"strings"
 	"sync"
 	"sync/atomic"
+	"unicode"
 
 	"musme/internal/i18n"
 	"musme/internal/lyrics"
@@ -70,6 +71,7 @@ type Source struct {
 	indexDirty bool          // an old index needs its first-indexed times saved
 	newTracks  []string      // tracks first indexed by the latest completed scan
 	saves      int64         // counts changes to lib, for writing the latest
+	watch      folderWatchState
 
 	// saveMu keeps writes of library.json in order, without holding up mu.
 	saveMu sync.Mutex
@@ -202,10 +204,22 @@ func (s *Source) Account() (*music.Account, error) { return nil, nil }
 // tokens are what a query's words must each match, in lower case.
 func tokens(query string) []string { return strings.Fields(strings.ToLower(query)) }
 
-func matches(text string, words []string) bool {
+// compact strips the spaces and punctuation from a query, so "mylove" still
+// finds "My Love", as typing a space can be swallowed by the player's Space.
+func compact(query string) string {
+	var b strings.Builder
+	for _, r := range strings.ToLower(query) {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			b.WriteRune(r)
+		}
+	}
+	return b.String()
+}
+
+func matches(text string, words []string, compactQuery string) bool {
 	for _, w := range words {
 		if !strings.Contains(text, w) {
-			return false
+			return compactQuery != "" && strings.Contains(compact(text), compactQuery)
 		}
 	}
 	return true
@@ -218,15 +232,22 @@ func pageOf[T any](all []T, offset int) ([]T, bool) {
 	return all[offset:end], end < len(all)
 }
 
+// AllTracks returns every track in the catalog, in catalog order, for
+// looking across the whole library rather than a page of it.
+func (s *Source) AllTracks() []music.Track {
+	return publicTracks(s.cat.Load().items)
+}
+
 func (s *Source) Search(query string, kind music.SearchKind, offset int) (*music.SearchResult, error) {
 	words := tokens(query)
+	compactQuery := compact(query)
 	cat := s.cat.Load()
 	res := &music.SearchResult{}
 	switch kind {
 	case music.SearchTracks:
 		var found []*item
 		for _, it := range cat.items {
-			if matches(it.search, words) {
+			if matches(it.search, words, compactQuery) {
 				found = append(found, it)
 			}
 		}
@@ -235,7 +256,7 @@ func (s *Source) Search(query string, kind music.SearchKind, offset int) (*music
 	case music.SearchAlbums:
 		var found []*album
 		for _, al := range cat.albums {
-			if matches(strings.ToLower(al.Name), words) {
+			if matches(strings.ToLower(al.Name), words, compactQuery) {
 				found = append(found, al)
 			}
 		}
@@ -244,7 +265,7 @@ func (s *Source) Search(query string, kind music.SearchKind, offset int) (*music
 	case music.SearchArtists:
 		var found []music.Artist
 		for _, a := range cat.artists {
-			if matches(strings.ToLower(a.Name), words) {
+			if matches(strings.ToLower(a.Name), words, compactQuery) {
 				found = append(found, a.Artist)
 			}
 		}
@@ -253,7 +274,7 @@ func (s *Source) Search(query string, kind music.SearchKind, offset int) (*music
 		var found []music.Playlist
 		lists, _ := s.Playlists()
 		for _, p := range lists {
-			if matches(strings.ToLower(p.Name), words) {
+			if matches(strings.ToLower(p.Name), words, compactQuery) {
 				found = append(found, p)
 			}
 		}

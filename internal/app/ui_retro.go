@@ -49,7 +49,7 @@ func (a *app) retroPlayer(c *ui.Context, style string, tr *music.Track, art *art
 // playback, has turned at pos, and asks for the next paint while it plays;
 // asked for less motion, it stays still.
 func (a *app) spinning(p *ui.Painter, speed float64) float32 {
-	if p.Preferences().ReduceMotion {
+	if p.Preferences().ReduceMotion || a.motionSuspended() {
 		return 0
 	}
 	if a.pl.Playing() {
@@ -87,7 +87,7 @@ func (a *app) turntable(c *ui.Context, art *artwork, size float32, tint ui.Color
 	if pl.Playing() {
 		on = 1
 	}
-	if c.Preferences().ReduceMotion {
+	if a.reducedMotion(c) {
 		on = deck.Jump("arm", on)
 	} else {
 		on = deck.AnimateTo("arm", on, ui.Animation{Spring: ui.SpringOptions{Duration: 900 * time.Millisecond, Bounce: 0.08}})

@@ -1,14 +1,17 @@
 package app
 
 import (
+	"encoding/binary"
 	"fmt"
 	"image"
 	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
 	"github.com/egoist/mygo/ui"
 
+	"musme/internal/i18n"
 	"musme/internal/local"
 	"musme/internal/lyrics"
 	"musme/internal/music"
@@ -259,6 +262,24 @@ func TestRetroPlayerFrames(t *testing.T) {
 	}
 }
 
+// d2HomeApp is Home over a small library and a song part-way through, the
+// state the D2 frames look at.
+func d2HomeApp(t *testing.T) *app {
+	t.Helper()
+	a := newTestApp()
+	without(a, "isLiked")
+	a.account = &music.Account{ID: "1", Name: "Alex"}
+	a.liked = map[string]bool{"1": true}
+	a.local = local.New(t.TempDir())
+	tracks := framesTracks(a)
+	a.library.recent = tracks
+	a.library.mine = []music.Playlist{{ID: "10", Name: "Evening Walks", ImageURL: "cover:0", Mine: true}}
+	a.pl.Cue(tracks)
+	a.pl.SetLyrics(nil)
+	a.pl.Seek(75 * time.Second)
+	return a
+}
+
 // With MM_FRAMES set, saves Listening Home and Signal in light, dark and compact layouts.
 func TestD2HomeFrames(t *testing.T) {
 	dir := framesDir(t)
@@ -270,30 +291,121 @@ func TestD2HomeFrames(t *testing.T) {
 		{"d2-home-light.png", 1440, 900, false, false},
 		{"d2-home-dark.png", 1440, 900, true, false},
 		{"d2-home-narrow.png", 900, 700, false, false},
+		{"d2-home-narrow-dark.png", 900, 700, true, false},
 		{"d2-signal-light.png", 1440, 900, false, true},
 		{"d2-signal-dark.png", 1440, 900, true, true},
 		{"d2-signal-narrow.png", 900, 700, false, true},
 	} {
-		a := newTestApp()
-		without(a, "isLiked")
-		a.account = &music.Account{ID: "1", Name: "Alex"}
-		a.liked = map[string]bool{"1": true}
-		a.local = local.New(t.TempDir())
-		tracks := framesTracks(a)
-		a.library.recent = tracks
-		a.library.mine = []music.Playlist{{ID: "10", Name: "Evening Walks", ImageURL: "cover:0", Mine: true}}
-		a.pl.Cue(tracks)
-		a.pl.SetLyrics(nil)
-		a.pl.Seek(75 * time.Second)
+		a := d2HomeApp(t)
 		tt := ui.NewTester(a.view, spec.width, spec.height)
 		tt.SetDark(spec.dark)
 		settled(tt)
 		if spec.signal {
-			if err := tt.Click("Signal"); err != nil {
+			if err := tt.Click("Show Playback Details"); err != nil {
 				t.Fatal(err)
 			}
 			settled(tt)
 		}
+		saveFrame(t, dir, spec.name, tt.Image())
+	}
+}
+
+// d2HomeLibraryApp is d2HomeApp with one song indexed in its local library, so
+// the Home strip names it rather than offering to scan.
+func d2HomeLibraryApp(t *testing.T) *app {
+	t.Helper()
+	a := d2HomeApp(t)
+	wav := make([]byte, 46)
+	copy(wav, "RIFF")
+	binary.LittleEndian.PutUint32(wav[4:], 38)
+	copy(wav[8:], "WAVEfmt ")
+	binary.LittleEndian.PutUint32(wav[16:], 16)
+	binary.LittleEndian.PutUint16(wav[20:], 1)
+	binary.LittleEndian.PutUint16(wav[22:], 1)
+	binary.LittleEndian.PutUint32(wav[24:], 8000)
+	binary.LittleEndian.PutUint32(wav[28:], 8000)
+	binary.LittleEndian.PutUint16(wav[32:], 1)
+	binary.LittleEndian.PutUint16(wav[34:], 8)
+	copy(wav[36:], "data")
+	binary.LittleEndian.PutUint32(wav[40:], 2)
+	wav[44], wav[45] = 128, 128
+	folder := t.TempDir()
+	if err := os.WriteFile(filepath.Join(folder, "silence.wav"), wav, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	a.local.AddFolders(folder)
+	deadline := time.Now().Add(5 * time.Second)
+	for (a.local.Scanning() || a.local.TrackCount() == 0) && time.Now().Before(deadline) {
+		time.Sleep(10 * time.Millisecond)
+	}
+	if got := a.local.TrackCount(); got != 1 {
+		t.Fatalf("indexed %d songs, want 1", got)
+	}
+	return a
+}
+
+// With MM_FRAMES set, saves the non-empty local library strip in light, dark and compact layouts.
+func TestD2HomeLibraryFrames(t *testing.T) {
+	dir := framesDir(t)
+	for _, spec := range []struct {
+		name          string
+		width, height int
+		dark          bool
+	}{
+		{"d2-home-library-light.png", 1440, 900, false},
+		{"d2-home-library-dark.png", 1440, 900, true},
+		{"d2-home-library-narrow.png", 900, 700, false},
+	} {
+		a := d2HomeLibraryApp(t)
+		tt := ui.NewTester(a.view, spec.width, spec.height)
+		tt.SetDark(spec.dark)
+		settled(tt)
+		saveFrame(t, dir, spec.name, tt.Image())
+	}
+}
+
+// With MM_FRAMES set, saves Home's shortcuts and library row in a wider
+// pseudo-locale in light, dark and compact layouts.
+func TestD2HomePseudoFrames(t *testing.T) {
+	dir := framesDir(t)
+	defer i18n.SetLanguage(i18n.English)
+	i18n.SetLanguage(i18n.Pseudo)
+	for _, spec := range []struct {
+		name          string
+		width, height int
+		dark          bool
+	}{
+		{"d2-home-pseudo-light.png", 1440, 900, false},
+		{"d2-home-pseudo-dark.png", 1440, 900, true},
+		{"d2-home-pseudo-narrow.png", 900, 700, false},
+	} {
+		a := d2HomeLibraryApp(t)
+		tt := ui.NewTester(a.view, spec.width, spec.height)
+		tt.SetDark(spec.dark)
+		settled(tt)
+		saveFrame(t, dir, spec.name, tt.Image())
+	}
+}
+
+// With MM_FRAMES set, saves Home in Chinese in light, dark and compact layouts.
+func TestD2HomeChineseFrames(t *testing.T) {
+	dir := framesDir(t)
+	defer i18n.SetLanguage(i18n.English)
+	i18n.SetLanguage(i18n.Chinese)
+	for _, spec := range []struct {
+		name          string
+		width, height int
+		dark          bool
+	}{
+		{"d2-home-zh-light.png", 1440, 900, false},
+		{"d2-home-zh-dark.png", 1440, 900, true},
+		{"d2-home-zh-narrow.png", 900, 700, false},
+		{"d2-home-zh-narrow-dark.png", 900, 700, true},
+	} {
+		a := d2HomeApp(t)
+		tt := ui.NewTester(a.view, spec.width, spec.height)
+		tt.SetDark(spec.dark)
+		settled(tt)
 		saveFrame(t, dir, spec.name, tt.Image())
 	}
 }

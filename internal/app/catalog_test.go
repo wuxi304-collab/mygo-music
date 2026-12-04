@@ -12,6 +12,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 
+	"musme/internal/local"
 	"musme/internal/music"
 )
 
@@ -328,6 +329,62 @@ func TestSuggestionSearches(t *testing.T) {
 	tt.Frame()
 	if a.route.page != pageSearch || a.route.query != "迷跡波 Live" || !slices.Equal(a.settings.SearchHistory, []string{"迷跡波 Live"}) {
 		t.Fatalf("opened %+v, history %q", a.route, a.settings.SearchHistory)
+	}
+}
+
+// Choosing a found lyric starts a new song at that line instead of its start.
+func TestLyricSearchChoiceStartsAtLine(t *testing.T) {
+	a := newTestApp()
+	tr := song("found", "Found Song")
+	lineAt := 73 * time.Second
+	a.playSuggestedTrack(tr, true, lineAt)
+	if got := a.pl.Position(); got != lineAt {
+		t.Fatalf("new song position = %v, want %v", got, lineAt)
+	}
+	if !a.nowPlaying || a.npPane != paneLyrics {
+		t.Fatal("lyric choice did not open Now Playing on lyrics")
+	}
+}
+
+// Choosing a line of the song already loaded seeks it without replacing the
+// queue; a lyric offset moves the requested position with the displayed line.
+func TestLyricSearchChoiceSeeksCurrentSong(t *testing.T) {
+	a := newTestApp()
+	tr := song("current", "Current Song")
+	a.pl.Cue([]music.Track{tr})
+	a.pl.Hold(12 * time.Second)
+	a.settings.LyricOffset = 250
+	a.playSuggestedTrack(tr, true, 73*time.Second)
+	want := 73250 * time.Millisecond
+	if got := a.pl.Position(); got != want {
+		t.Fatalf("current song position = %v, want %v", got, want)
+	}
+	if cur := a.pl.Current(); cur == nil || cur.ID != tr.ID {
+		t.Fatalf("current track changed to %+v", cur)
+	}
+}
+
+// A lyric result row is the real search-page control, not just the helper:
+// clicking it must use the line's timestamp.
+func TestLyricSearchRowClickSeeksToLine(t *testing.T) {
+	a := localApp(t)
+	tr := song("local-1", "Searchable Song")
+	tr.Source = local.ID
+	hit := lyricHit{track: tr, line: "a unique searchable line", text: "a unique searchable line", at: 91 * time.Second}
+	a.route = route{page: pageSearch, src: local.ID, query: "unique", kind: searchLyricsKind}
+	a.query, a.searched = "unique", a.route
+	a.library.searches[a.route] = &searchData{page: paged{loaded: true}}
+	a.lyricSearch = lyricSearchState{ready: true, hits: []lyricHit{hit}}
+	tt := ui.NewTester(a.view, 1200, 800)
+	settled(tt)
+	a.lyricSearch.ready = true
+	tt.Frame()
+	if err := tt.Click(hit.line); err != nil {
+		t.Fatal(err)
+	}
+	tt.Frame()
+	if got := a.pl.Position(); got != hit.at {
+		t.Fatalf("click position = %v, want %v", got, hit.at)
 	}
 }
 

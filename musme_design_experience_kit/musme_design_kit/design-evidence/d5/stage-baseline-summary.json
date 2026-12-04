@@ -1,0 +1,102 @@
+{
+  "generatedAt": "2026-11-26T19:03:53.695459+00:00",
+  "method": "Nearest-rank percentiles over every logged frame after frame 1; normal 60 Hz cap.",
+  "fixture": {
+    "library": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\stage-performance\\20261126T190226Z\\stage-library",
+    "audio": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\stage-performance\\20261126T190226Z\\stage-library\\Falkenstein - Die alte Norne.mp3",
+    "sidecar": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\stage-performance\\20261126T190226Z\\stage-library\\Falkenstein - Die alte Norne.lrc",
+    "source": "C:\\Users\\wuxi3\\Desktop\\music\\Falkenstein - Die alte Norne.mp3",
+    "sourceBytes": 4337837,
+    "sourceSha256": "ddc06499ae49f833eecc81f8b0bbe0a016678c0e55abba85968ba32755d27858",
+    "copySha256": "ddc06499ae49f833eecc81f8b0bbe0a016678c0e55abba85968ba32755d27858",
+    "settings": {
+      "language": "en",
+      "appearance": "system",
+      "quality": "high",
+      "volume": 0,
+      "normalize": true,
+      "notchActivity": true,
+      "appIcon": "dock-and-menubar",
+      "cacheMB": 2048,
+      "lyricsSize": 30,
+      "lyricsStage": true,
+      "stageStyle": "partita",
+      "stageSparks": true,
+      "lowPower": false
+    },
+    "sidecarNote": "Synthetic timed LRC in a temporary copy; the source audio is unchanged."
+  },
+  "results": [
+    {
+      "name": "baseline",
+      "exe": "C:\\Users\\wuxi3\\Desktop\\musme\\.tmp\\d5\\baseline\\build\\windows-amd64\\musme.exe",
+      "pid": 41644,
+      "sha256": "a4db228860aa509c925b17c7babe3166f35d88f1abdcc3c047f271e28f1a0382",
+      "startupSeconds": 0.16988370000035502,
+      "window": {
+        "hwnd": 1049920,
+        "physical": {
+          "width": 1180,
+          "height": 780
+        },
+        "logical": {
+          "width": 944.0,
+          "height": 624.0
+        },
+        "dpi": 120,
+        "scalePercent": 125
+      },
+      "sampleSeconds": 35.485421299992595,
+      "process": {
+        "cpuPercentMean": 24.907246376811592,
+        "cpuPercentMax": 66.6,
+        "workingSetBytesMax": 314748928,
+        "privateBytesMax": 261365760,
+        "threadsMax": 98,
+        "handlesMax": 768
+      },
+      "frames": {
+        "window": "sample only; startup and opening transition excluded",
+        "total": 7212,
+        "afterFirst": 7212,
+        "p50Ms": 0.5,
+        "p95Ms": 1.1,
+        "maxMs": 8.6,
+        "firstMs": 0.0,
+        "phaseP95Ms": {
+          "build": 0.5,
+          "layout": 0.5,
+          "paint": 0.5,
+          "present": 0.6,
+          "other": 0.5
+        }
+      },
+      "stageGate": "PASS",
+      "playback": {
+        "samples": 43,
+        "decodedFrames": 1933312,
+        "underruns": 0,
+        "peak": 0.999969482421875,
+        "positionSeconds": 42.62,
+        "deviceOpen": true,
+        "deviceError": "",
+        "deviceName": "扬声器 (Realtek(R) Audio)",
+        "deviceFormat": {
+          "Rate": 48000,
+          "Channels": 2,
+          "Bits": 32,
+          "Float": true
+        },
+        "goroutinesMax": 8,
+        "heapBytesMax": 28082976
+      },
+      "playbackGate": "PASS"
+    }
+  ],
+  "limits": [
+    "No GPU counter",
+    "No audible listening",
+    "Synthetic LRC beside one copied real audio file"
+  ],
+  "selection_note": "Only the accepted baseline result is retained; the current result from this combined run was rejected because Stage was not opened."
+}

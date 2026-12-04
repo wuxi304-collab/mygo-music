@@ -340,6 +340,148 @@ func TestMigrationFromPathIDs(t *testing.T) {
 	}
 }
 
+// Canonical UUIDs are RFC 4122 identities separate from the existing TrackID.
+func TestCanonicalUUIDFormatAndUniqueness(t *testing.T) {
+	first, second := newUUID(), newUUID()
+	if len(first) != 36 || first[14] != '4' || first[19] != '8' && first[19] != '9' && first[19] != 'a' && first[19] != 'b' {
+		t.Fatalf("invalid UUID %q", first)
+	}
+	if first == second {
+		t.Fatal("two calls made the same UUID")
+	}
+	if len(newTrackID()) != 32 {
+		t.Fatal("TrackID shape changed")
+	}
+}
+
+// A canonical UUID follows a logical track through a rename without replacing its TrackID.
+func TestCanonicalUUIDSurvivesRename(t *testing.T) {
+	dir := t.TempDir()
+	path := write(t, filepath.Join(dir, "before.mp3"), mp3With(t, [2]string{"TIT2", "Song"}, [2]string{"TPE1", "Artist"}))
+	s := scanned(t, dir)
+	before := songNamed(t, s, "Song")
+	if before.UUID == "" {
+		t.Fatal("track has no canonical UUID")
+	}
+	if err := os.Rename(path, filepath.Join(dir, "after.mp3")); err != nil {
+		t.Fatal(err)
+	}
+	rescan(t, s)
+	after := songNamed(t, s, "Song")
+	if after.UUID != before.UUID || after.ID != before.ID {
+		t.Fatalf("before id=%q uuid=%q; after id=%q uuid=%q", before.ID, before.UUID, after.ID, after.UUID)
+	}
+}
+
+// A version 4 index gains stable UUIDs without inventing first-index times.
+func TestMigrationFromV4AddsCanonicalUUID(t *testing.T) {
+	data, folder := t.TempDir(), t.TempDir()
+	old := indexFile{Version: 4, Tracks: []entry{{identity: identity{ID: "stable"}, Path: filepath.Join(folder, "gone.mp3"), Title: "Gone"}}}
+	b, err := json.Marshal(old)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(data, "index.json")
+	if err := os.WriteFile(path, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := New(data)
+	first := s.cat.Load().byID["stable"]
+	if first.UUID == "" || first.Added != 0 {
+		t.Fatalf("entry=%+v", first.entry)
+	}
+	if got := readIndexVersion(t, path); got != 4 {
+		t.Fatalf("index changed before a completed scan: %d", got)
+	}
+	s.AddFolders(folder)
+	wait(t, s)
+	again := New(data)
+	if got := again.cat.Load().byID["stable"].UUID; got != first.UUID {
+		t.Fatalf("UUID changed across completed migration: %q != %q", got, first.UUID)
+	}
+}
+
+// A version 3 index keeps unknown first-index times unknown and saves the new version only after a completed scan.
+func TestMigrationFromV3KeepsIndexTimesUnknown(t *testing.T) {
+	data, folder := t.TempDir(), t.TempDir()
+	old := indexFile{Version: 3, Tracks: []entry{{
+		identity: identity{ID: "stable"}, Path: filepath.Join(folder, "gone.mp3"), Title: "Gone",
+	}}}
+	b, err := json.Marshal(old)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(data, "index.json"), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := New(data)
+	if got := s.cat.Load().byID["stable"].Added; got != 0 {
+		t.Fatal("version 3 invented a first-index time")
+	}
+	if got := readIndexVersion(t, filepath.Join(data, "index.json")); got != 3 {
+		t.Fatalf("index version %d before a scan, want the old file untouched", got)
+	}
+	s.AddFolders(folder)
+	wait(t, s)
+	if got := readIndexVersion(t, filepath.Join(data, "index.json")); got != indexVersion {
+		t.Fatalf("index version %d after a scan, want %d", got, indexVersion)
+	}
+	var saved indexFile
+	raw, err := os.ReadFile(filepath.Join(data, "index.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(raw, &saved); err != nil {
+		t.Fatal(err)
+	}
+	if len(saved.Tracks) != 1 || saved.Tracks[0].Added != 0 {
+		t.Fatalf("unknown first-index time was not preserved: %+v", saved.Tracks)
+	}
+	if s.indexDirty {
+		t.Fatal("a successful migration save stayed dirty")
+	}
+}
+
+// A failed migration write stays dirty so a later completed scan retries it.
+func TestMigrationRetriesIndexSaveAfterFailure(t *testing.T) {
+	data, folder := t.TempDir(), t.TempDir()
+	old := indexFile{Version: 3, Tracks: []entry{{identity: identity{ID: "stable"}, Path: filepath.Join(folder, "gone.mp3"), Title: "Gone"}}}
+	b, err := json.Marshal(old)
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(data, "index.json")
+	if err := os.WriteFile(path, b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	s := New(data)
+	backup := path + ".saved"
+	if err := os.Rename(path, backup); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(path, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	s.AddFolders(folder)
+	wait(t, s)
+	if !s.indexDirty {
+		t.Fatal("a failed migration write was marked complete")
+	}
+	if err := os.Remove(path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(backup, path); err != nil {
+		t.Fatal(err)
+	}
+	rescan(t, s)
+	if s.indexDirty {
+		t.Fatal("the successful retry stayed dirty")
+	}
+	if got := readIndexVersion(t, path); got != indexVersion {
+		t.Fatalf("index version %d after retry, want %d", got, indexVersion)
+	}
+}
+
 // readIndexVersion reads the version an index file says it is.
 func readIndexVersion(t *testing.T, path string) int {
 	t.Helper()

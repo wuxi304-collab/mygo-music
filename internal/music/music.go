@@ -31,6 +31,9 @@ type Album struct {
 
 type Track struct {
 	ID string `json:"id"`
+	// UUID is the optional canonical identity used for enrichment. Source IDs
+	// remain authoritative for playback and source operations.
+	UUID string `json:"uuid,omitempty"`
 	// Source is the ID of the source the track came from, which it plays
 	// through. The source's own answers leave it out; it's filled in for them.
 	Source   string   `json:"source,omitempty"`
@@ -264,19 +267,24 @@ type Lyrics struct {
 	// Source says where the words came from, as "Embedded tag" or the name
 	// of the sidecar, and Format which of the timed shapes they were in.
 	// Reason says why there are none. All are for the listener to see; no
-	// code decides what to play from them.
-	Source string `json:"source,omitempty"`
-	Format string `json:"format,omitempty"`
-	Reason string `json:"reason,omitempty"`
+	// code decides what to play from them. Instrumental is set only when the
+	// source explicitly reports a track without words.
+	Source       string `json:"source,omitempty"`
+	Format       string `json:"format,omitempty"`
+	Reason       string `json:"reason,omitempty"`
+	Instrumental bool   `json:"instrumental,omitempty"`
 }
 
 // LyricLine is a line of timed lyrics, in milliseconds from the track's start.
 type LyricLine struct {
-	Start       int64       `json:"start"`
-	End         int64       `json:"end,omitempty"`
-	Text        string      `json:"text,omitempty"` // its words joined, if left out
-	Translation string      `json:"translation,omitempty"`
-	Words       []LyricWord `json:"words,omitempty"`
+	Start           int64       `json:"start"`
+	End             int64       `json:"end,omitempty"`
+	Text            string      `json:"text,omitempty"` // its words joined, if left out
+	Translation     string      `json:"translation,omitempty"`
+	Transliteration string      `json:"transliteration,omitempty"`
+	Singer          string      `json:"singer,omitempty"`
+	Harmony         string      `json:"harmony,omitempty"`
+	Words           []LyricWord `json:"words,omitempty"`
 }
 
 // LyricWord is a word of a line, as it's sung.

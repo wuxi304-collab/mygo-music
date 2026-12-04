@@ -1,6 +1,7 @@
 package local
 
 import (
+	"context"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -61,6 +62,17 @@ func TestRealLibraryScanEvidence(t *testing.T) {
 		case ".mp3", ".flac", ".m4a", ".ogg", ".wav", ".aac":
 		default:
 			t.Logf("  %-6s %d (unexpected)", ext, n)
+		}
+	}
+
+	snapshot, err := s.VaultSnapshot(context.Background(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Logf("cover evidence: %s", snapshot.Metrics[VaultCovers].Detail)
+	for _, track := range snapshot.Tracks {
+		if !track.Cover {
+			t.Logf("no cover: %q — %q — source=%s", track.Track.Name, track.Track.ArtistNames(), track.CoverSource)
 		}
 	}
 

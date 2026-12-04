@@ -85,14 +85,35 @@ The other files and hashes are in `build/musme-2.0-dev/SHA256SUMS`.
 - Rediscover lists library tracks absent from `Recent`, oldest first, and appears only after a real play.
 - Home content is capped at 1400 px and centred; Signal/Lyrics cards are cut to 100 px but remain a right rail.
 
+**PlayerDock cleanup (P3)**
+
+- Every required bar control keeps a 40 DIP hit target at 880 px logical width; a regression test measures it.
+- The quality badge is one quiet Signal icon until a stream reports a real quality, instead of an outlined "Unknown" chip.
+- An empty queue disables previous, play and next rather than leaving controls that ignore a click.
+- The bar height reads the layout token; the title keeps more room at narrow widths.
+- Frame test cropped the bar from the fixed wide sidebar, hiding the cover at 880 px; it now uses the actual navigation width.
+
+**Cinema and artist pages (P5)**
+
+- Artist Portrait rotates every verified photo of the artist: 12 s each, an 800 ms crossfade and a slow centre zoom; reduced motion cuts directly.
+- Rotation state is keyed by source and artist, so a fast change to another artist starts at their first photo; a test covers the change.
+- Minimal is now a named display mode: cover, title, artist and a quiet progress line, no transport, with Space and Escape still working and fog and smoke off.
+- The artist page shrinks its photo to 140 px below 900 px and drops the section title that repeated the chosen tab's word.
+- The tabs row is now the first thing above the list; the loading skeleton matches it.
+
+**Artist pages (P6 start)**
+
+- The artist page lists their collaborators from the real credits on their songs, once each; an entry links to the artist page when the source provides one.
+- Recording versions and album version comparison are still open.
+
 ## 4. Not accepted
 
 This build does **not** satisfy the full 2.0 release gate. Not implemented or not verified:
 
 - the Listening Journal, which needs play timestamps rather than an invented history;
 - moving the Signal/Lyrics cards fully out of the top rail;
-- the PlayerDock cleanup;
-- the Cinema artist rotation and Minimal mode;
+- Artist + Lyrics in one Cinema composition;
+- recording version comparison on artist and album pages;
 - Album Adaptive theme;
 - professional audio (exclusive mode, gapless, PEQ, CUE);
 - discovery rules and the listening journal;

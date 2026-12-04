@@ -11,7 +11,7 @@ The interface is a native desktop application, not a web page in a frame. Platfo
 
 ## 2. Colour contract
 
-The palette is defined once in `paletteFor`. A component takes colours from `a.pal`; a literal colour is a defect unless it is a platform affordance (for example the raised capsule in `segmented`).
+The palette is defined once in `paletteFor`. A component takes colours from `a.pal`; the segmented track, capsule, divider and shadows use the same semantic token source.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
@@ -25,6 +25,7 @@ The palette is defined once in `paletteFor`. A component takes colours from `a.p
 | border | `#DEDAD4` | `#3B3C3E` | hairline |
 | accent | `#A05C32` | `#D5A072` | brand, play, selection |
 | onAccent | `#FFFFFF` | `#211A15` | text on accent |
+| onSelection | derived from accent, ≥ 4.5:1 | `#D5A072` | text on selection; keeps brand hue without failing contrast |
 | selection | `#EDE0D4` | `#393027` | selected row |
 | focus | `#9A522D` | `#E2AD80` | keyboard focus ring |
 | success | `#29735C` | `#70C6A3` | measured success |
@@ -81,11 +82,11 @@ From `tokens.go`:
 | Light | IMPLEMENTED | `Appearance: light`, MyGo theme |
 | Dark | IMPLEMENTED | `Appearance: dark` |
 | System | IMPLEMENTED | default; follows desktop appearance |
-| Album Adaptive | NOT_IMPLEMENTED | planned: derive accent/backdrop from the current artwork; the cover colour extraction already exists (`dominantColor`) but the shell palette does not consume it |
+| Album Adaptive | IMPLEMENTED | `themePalette` derives restrained shell surfaces from the current cached cover, keeps the Copper action accent, and enforces measured text contrast |
 | Reduced Motion | IMPLEMENTED | desktop preference and `motionSuspended`; cuts positional animation, keeps state changes |
-| Performance Mode | PARTIAL | `LowPower` stops fog, smoke, sparks and morphs; no 2.0 frame-budget evidence |
+| Performance Mode | PARTIAL | `LowPower` stops fog, smoke, sparks and morphs; deterministic idle tests pass, but native GPU frame cost is not measured |
 
-Album Adaptive must change a small number of colour tokens, not introduce a second palette. It must preserve contrast: text on an adapted surface is chosen by computed luminance, and the copper brand accent remains for actions.
+Album Adaptive changes a small number of colour tokens, not introduce a second palette. It preserves contrast: text on an adapted surface is chosen by computed luminance, and the copper brand accent remains for actions.
 
 ## 6. Motion
 
@@ -114,8 +115,8 @@ Every interactive component supports, where applicable: Normal, Hover, Pressed, 
 
 ## 9. Adoption plan
 
-1. Migrate `albumCard` and `coverCardWithOptions` to one `AlbumCard` primitive.
+1. DONE — `albumCard` and generic cover cards now share `coverCardShell`, while navigation, menu and metadata contracts remain component-specific.
 2. Migrate `browseTitle`, `section` and page headers to one `SectionHeader`.
 3. Replace the two Home audit cards with player/Now Playing routes.
-4. Add Album Adaptive as a shell-level palette adaptation.
+4. DONE — Album Adaptive now derives contrast-safe shell tokens from the current cached cover while preserving the Copper action accent.
 5. Capture the 2.0 evidence matrix at four window sizes and four DPI scales.

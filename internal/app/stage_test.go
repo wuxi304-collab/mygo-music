@@ -1,6 +1,11 @@
 package app
 
 import (
+	"encoding/json"
+	"image"
+	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -11,24 +16,41 @@ import (
 	"musme/internal/player"
 )
 
-// Choosing a style from the stage's menu sets its lyrics in it, and
-// choosing Flow goes back to the classic.
+// Choosing a Cinema mode from the Stage menu selects it and persists the
+// choice; choosing Flow goes back to the classic lyric renderer.
 func TestStageStyleMenu(t *testing.T) {
 	a, tt, _ := playingApp()
 	a.nowPlaying, a.npPane = true, paneStage
+	a.settings.path = filepath.Join(t.TempDir(), "settings.json")
+	a.settings.StageStyle = cinemaQueueID
+	if err := a.settings.save(); err != nil {
+		t.Fatal(err)
+	}
 	a.pl.Seek(2 * time.Second)
 	tt.Move(600, 400)       // the pointer in the window shows the bar the menu is in
 	tt.Advance(time.Second) // Now Playing slides into place
-	for _, c := range []struct{ item, want string }{{"Steps", "partita"}, {"Tilt", "tilt"}, {"Flow", ""}} {
+	for _, mode := range cinemaModes {
 		if err := tt.Click("Stage Style"); err != nil {
 			t.Fatal(err)
 		}
-		if err := tt.ChooseMenuItem(c.item); err != nil {
+		if err := tt.ChooseMenuItem(T(mode.label)); err != nil {
 			t.Fatalf("%v; the menu shows %q", err, tt.Menu())
 		}
 		tt.Frame()
-		if a.settings.StageStyle != c.want {
-			t.Errorf("chose %s: style %q, want %q", c.item, a.settings.StageStyle, c.want)
+		if a.settings.StageStyle != mode.id {
+			t.Errorf("chose %s: style %q, want %q", mode.label, a.settings.StageStyle, mode.id)
+		}
+		cinemaSettingsSaves.wg.Wait()
+		b, err := os.ReadFile(a.settings.path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var saved settings
+		if err := json.Unmarshal(b, &saved); err != nil {
+			t.Fatal(err)
+		}
+		if saved.StageStyle != mode.id {
+			t.Errorf("persisted %q after choosing %s", saved.StageStyle, mode.label)
 		}
 	}
 }
@@ -85,6 +107,95 @@ func TestTimedLyricsReachTheStage(t *testing.T) {
 		if !tt.HasText(want) {
 			t.Errorf("no %q on the stage: %q", want, tt.Texts())
 		}
+	}
+}
+
+// Lines without source word timings stay visible as whole lines in every style.
+func TestUntimedLinesReachTheStage(t *testing.T) {
+	a, tt, _ := playingApp()
+	lines := []lyrics.Line{{At: 0, End: 5 * time.Second, Text: "whole line"}, {At: 10 * time.Second, End: 15 * time.Second, Text: "next line"}}
+	a.pl.SetLyrics(lines)
+	a.pl.Hold(1500 * time.Millisecond)
+	a.nowPlaying, a.npPane = true, paneStage
+	tt.SetPreferences(ui.Preferences{ReduceMotion: true})
+	for _, style := range []string{"", "partita", "tilt"} {
+		a.settings.StageStyle = style
+		settled(tt)
+		visible := tt.HasText("whole line")
+		if style == "tilt" {
+			visible = strings.Contains(strings.Join(tt.Texts(), ""), "wholeline")
+		}
+		if !visible {
+			t.Errorf("style %q hid the untimed line: %q", style, tt.Texts())
+		}
+		if got, _ := a.pl.Lyrics(); len(got[0].Words) != 0 {
+			t.Errorf("style %q mutated source timings: %+v", style, got[0].Words)
+		}
+	}
+}
+
+// A long line without source word timings shrinks to stay inside every stage style.
+func TestLongUntimedLineFitsTheStage(t *testing.T) {
+	line := lyrics.Line{At: 0, End: 8 * time.Second, Text: "And everyone stops to look at what the changing sky has quietly revealed"}
+	for _, width := range []int{880, 1280, 1440, 1920} {
+		a := newTestApp()
+		tt := ui.NewTester(func(c *ui.Context) {
+			ui.Box(c).Fill().Background(black).Children(func() {
+				a.stageLine(c, &line, 4500*time.Millisecond, min(64, max(36, float32(width)*0.045)), float32(width), 600, 1, white)
+			})
+		}, width, 600)
+		tt.SetPreferences(ui.Preferences{ReduceMotion: true})
+		for _, style := range []string{"", "partita", "tilt"} {
+			a.settings.StageStyle = style
+			tt.Frame()
+			left, right := float32(width), float32(0)
+			texts := 0
+			for _, info := range tt.AccessAll() {
+				if info.Role != ui.RoleText || info.Name == "" || info.Bounds.W <= 0 || info.Bounds.H <= 0 {
+					continue
+				}
+				texts++
+				left = min(left, info.Bounds.X)
+				right = max(right, info.Bounds.X+info.Bounds.W)
+			}
+			if texts == 0 {
+				t.Fatalf("%d/%s: long line is missing: %q", width, style, tt.Texts())
+			}
+			if left < -0.5 || right > float32(width)+0.5 {
+				t.Errorf("%d/%s: long line extends outside the stage: [%g, %g]", width, style, left, right)
+			}
+		}
+	}
+}
+
+// Tilt omits its spark overlay under Energy Saver while normal playback still draws it.
+func TestTiltSparksRespectEnergySaver(t *testing.T) {
+	line := lyrics.Line{At: 0, End: time.Second, Text: "spark", Words: []lyrics.Word{{Text: "spark", Start: 0, End: time.Second}}}
+	render := func(lowPower, sparks bool) *image.RGBA {
+		a := newTestApp()
+		a.settings.LowPower, a.settings.StageSparks, a.settings.StageStyle = lowPower, sparks, "tilt"
+		tt := ui.NewTester(func(c *ui.Context) {
+			ui.Box(c).Fill().Background(black).Children(func() {
+				a.stageLine(c, &line, 250*time.Millisecond, 72, 800, 500, 1, ui.RGB(255, 90, 30))
+			})
+		}, 800, 500)
+		tt.Frame()
+		return tt.Image()
+	}
+	different := func(a, b *image.RGBA) int {
+		n := 0
+		for i := range a.Pix {
+			if a.Pix[i] != b.Pix[i] {
+				n++
+			}
+		}
+		return n
+	}
+	if n := different(render(false, true), render(false, false)); n == 0 {
+		t.Fatal("normal Tilt playback did not draw its spark overlay")
+	}
+	if n := different(render(true, true), render(true, false)); n != 0 {
+		t.Fatalf("Energy Saver changed %d Tilt pixels when only sparks differed", n)
 	}
 }
 

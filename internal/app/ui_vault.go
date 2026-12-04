@@ -19,19 +19,20 @@ import (
 )
 
 type vaultState struct {
-	route          string
-	snapshot       *local.VaultSnapshot
-	loading        bool
-	failed         string
-	query          string
-	filter         local.VaultMetricKey
-	availability   string
-	selected       string
-	enrichmentOpen bool
-	list           ui.ListState
-	progress       local.VaultProgress
-	gen            uint64
-	cancel         func()
+	route            string
+	snapshot         *local.VaultSnapshot
+	loading          bool
+	failed           string
+	query            string
+	filter           local.VaultMetricKey
+	availability     string
+	selected         string
+	enrichmentOpen   bool
+	list             ui.ListState
+	progress         local.VaultProgress
+	gen              uint64
+	cancel           func()
+	newTracksAtStart []string
 }
 
 var saveVaultReport = func(a *app, name string) string {
@@ -67,6 +68,7 @@ func (a *app) startVault() {
 	a.vault.gen++
 	gen := a.vault.gen
 	a.vault.loading, a.vault.failed = true, ""
+	a.vault.newTracksAtStart = append([]string(nil), a.enrichment.newTracks...)
 	a.vault.progress = local.VaultProgress{}
 	go func() {
 		snapshot, err := a.local.VaultSnapshot(ctx, func(progress local.VaultProgress) {
@@ -94,6 +96,8 @@ func (a *app) finishVault(gen uint64, snapshot local.VaultSnapshot, err error) {
 		return
 	}
 	a.vault.snapshot = &snapshot
+	a.pruneMissingNewTracks(snapshot)
+	a.vault.newTracksAtStart = nil
 	if len(snapshot.Tracks) > 0 && !a.vaultHasTrack(a.vault.selected) {
 		a.vault.selected = snapshot.Tracks[0].Track.ID
 	}
@@ -103,6 +107,28 @@ func (a *app) finishVault(gen uint64, snapshot local.VaultSnapshot, err error) {
 	a.startEnrichmentMedia()
 	a.scheduleEnrichmentIdle(enrichmentIdleDelay)
 	a.resumeAutomaticEnrichment()
+}
+
+func (a *app) pruneMissingNewTracks(snapshot local.VaultSnapshot) {
+	if len(a.vault.newTracksAtStart) == 0 || len(a.enrichment.newTracks) == 0 {
+		return
+	}
+	present := make(map[string]bool, len(snapshot.Tracks))
+	for _, track := range snapshot.Tracks {
+		present[track.Track.ID] = true
+	}
+	atStart := make(map[string]bool, len(a.vault.newTracksAtStart))
+	for _, id := range a.vault.newTracksAtStart {
+		atStart[id] = true
+	}
+	kept := a.enrichment.newTracks[:0]
+	for _, id := range a.enrichment.newTracks {
+		if atStart[id] && !present[id] {
+			continue
+		}
+		kept = append(kept, id)
+	}
+	a.enrichment.newTracks = kept
 }
 
 func (a *app) cancelVault() {

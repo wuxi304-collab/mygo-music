@@ -2,6 +2,7 @@ package app
 
 import (
 	"fmt"
+	"log"
 	"runtime"
 	"time"
 
@@ -132,9 +133,9 @@ func (a *app) startSignIn() {
 				a.signIn.waiting = false
 			}
 			if err != nil {
-				log := err.Error()
+				log.Printf("signing in to %s: %v", lib.id, err)
 				if current {
-					a.signIn.err = log
+					a.signIn.err = T("We couldn't finish signing in. Please try again.")
 				}
 				return
 			}
@@ -160,7 +161,8 @@ func (a *app) signInPrompted(prompt music.SignInPrompt) {
 	if prompt.QR != "" {
 		code, err := qr.Encode(prompt.QR, qr.M)
 		if err != nil {
-			d.err = err.Error()
+			log.Printf("creating sign-in code for %s: %v", d.lib.id, err)
+			d.err = T("We couldn't create the sign-in code. Please try again.")
 			return
 		}
 		d.qr = code

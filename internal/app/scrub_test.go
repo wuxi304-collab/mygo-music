@@ -54,3 +54,38 @@ func TestScrubSeeksOnRelease(t *testing.T) {
 		t.Errorf("let go at 60%%, at %v", pos)
 	}
 }
+
+// A system-cancelled drag commits nothing and returns the preview to playback.
+func TestScrubCancelDoesNotSeek(t *testing.T) {
+	a := newTestApp()
+	a.pl.Cue([]music.Track{song("7", "宝船"), {ID: "8", Name: "下一首"}})
+	a.pl.SetLyrics(nil)
+	out := audio.NewPlayer(&silence{})
+	out.SetVolume(0)
+	out.Play()
+	a.pl.Attach(out)
+	defer out.Close()
+	a.nowPlaying = true
+	tt := ui.NewTester(a.view, 1200, 800)
+	tt.Advance(12 * time.Second)
+	tt.Frame()
+	before := a.pl.Position()
+	bar, ok := tt.Find("Progress")
+	if !ok {
+		t.Fatal("no progress bar")
+	}
+	y := bar.Y + bar.H/2
+	tt.Press(bar.X+bar.W*0.25, y)
+	tt.Frame()
+	tt.Move(bar.X+bar.W*0.75, y)
+	tt.Frame()
+	tt.CancelPress()
+	tt.Frame()
+	tt.Frame()
+	if pos := a.pl.Position(); pos != before {
+		t.Fatalf("cancelled drag sought from %v to %v", before, pos)
+	}
+	if a.pl.Current().ID != "7" {
+		t.Fatal("cancelled drag changed the song")
+	}
+}
